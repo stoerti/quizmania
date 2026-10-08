@@ -29,7 +29,8 @@ import org.quizmania.rest.adapter.`in`.rest.StartRoundRobinQuestionDto
 import org.quizmania.rest.application.domain.GameStatus
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.http.ResponseEntity
-import java.time.Instant
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
 import java.util.*
 import kotlin.time.Duration.Companion.seconds
 
@@ -234,7 +235,7 @@ class BaseGivenWhenStage : Stage<BaseGivenWhenStage>() {
       gameCommandController.answerQuestion(
         gameId,
         username,
-        AnswerDto(gameQuestionId, answer, Instant.now()),
+        AnswerDto(gameQuestionId, answer, OffsetDateTime.now(ZoneOffset.UTC)),
       )
     }
   }

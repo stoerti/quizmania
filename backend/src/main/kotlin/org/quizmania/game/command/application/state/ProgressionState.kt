@@ -8,13 +8,13 @@ import org.quizmania.game.api.*
 import org.quizmania.question.api.Question
 import org.quizmania.question.api.QuestionId
 import org.quizmania.question.api.QuestionType
-import java.time.Instant
+import java.time.OffsetDateTime
 import java.util.UUID
 
 data class PreparedQuestion(
   val question: Question,
   val gameQuestionId: GameQuestionId,
-  val askedAt: Instant,
+  val askedAt: OffsetDateTime,
 )
 
 /** Only navigation facts. Answer contents and buzzer activity never enter this boundary. */
