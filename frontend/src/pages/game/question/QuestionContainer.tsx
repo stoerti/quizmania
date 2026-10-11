@@ -211,4 +211,3 @@ export const QuestionContainer = ({gameQuestion, onAnswerQuestion}: QuestionCont
     </div>
   )
 }
-
