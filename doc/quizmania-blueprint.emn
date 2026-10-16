@@ -1088,16 +1088,16 @@
     </emn:eventType>
     <emn:eventType id="GameEndedEvent" name="GameEndedEvent">
       <emn:schema schemaFormat="application/schema+json">{
-          "$id": "GameEndedEvent",
-          "allOf": [
-            {
-              "$ref": "GameEvent"
-            },
-            {
-              "type": "object",
-              "properties": {}
-            }
-          ]
+        "$id": "GameEndedEvent",
+        "allOf": [
+        {
+        "$ref": "GameEvent"
+        },
+        {
+        "type": "object",
+        "properties": {}
+        }
+        ]
         }</emn:schema>
     </emn:eventType>
     <emn:eventType id="GameCanceledEvent" name="GameCanceledEvent">
@@ -1542,16 +1542,8 @@
     <emn:informationFlowType id="InformationFlowType_0b7ahn5" name="InformationFlow" sourceRef="PlayerJoinedGameEvent" targetRef="GameState" />
     <emn:informationFlowType id="InformationFlowType_1a77s5p" name="InformationFlow" sourceRef="StartGameCommand" targetRef="GameStartedEvent" />
     <emn:informationFlowType id="InformationFlowType_0hr9skd" name="InformationFlow" sourceRef="ViewType_1y7npw1" targetRef="StartGameCommand" />
-    <emn:automationType id="AutomationType_0xyx4ih" name="Start Round Automation" />
-    <emn:informationFlowType id="InformationFlowType_1n8zd8h" name="InformationFlow" sourceRef="StartRoundAutomationQuery" targetRef="AutomationType_0xyx4ih" />
-    <emn:informationFlowType id="InformationFlowType_09nkp5o" name="InformationFlow" sourceRef="AutomationType_0xyx4ih" targetRef="StartNextRoundCommand" />
-    <emn:informationFlowType id="InformationFlowType_1qy8bl6" name="InformationFlow" sourceRef="GameStartedEvent" targetRef="StartRoundAutomationQuery" />
-    <emn:informationFlowType id="InformationFlowType_06d34ao" name="InformationFlow" sourceRef="StartNextRoundCommand" targetRef="RoundStartedEvent" />
-    <emn:automationType id="AutomationType_1dtxp9p" name="Ask First Question Automation" />
-    <emn:informationFlowType id="InformationFlowType_08yuteh" name="InformationFlow" sourceRef="AskFirstQuestionAutomationQuery" targetRef="AutomationType_1dtxp9p" />
-    <emn:informationFlowType id="InformationFlowType_0hhb57l" name="InformationFlow" sourceRef="AutomationType_1dtxp9p" targetRef="AskNextQuestionCommand" />
-    <emn:informationFlowType id="InformationFlowType_03awjix" name="InformationFlow" sourceRef="RoundStartedEvent" targetRef="AskFirstQuestionAutomationQuery" />
-    <emn:informationFlowType id="InformationFlowType_0jqg3i4" name="InformationFlow" sourceRef="AskNextQuestionCommand" targetRef="QuestionAskedEvent" />
+    <emn:automationType id="AutomationType_0xyx4ih" />
+    <emn:automationType id="AutomationType_1dtxp9p" />
     <emn:viewType id="ViewType_13ic2sp" name="View" />
     <emn:informationFlowType id="InformationFlowType_18rvizj" name="InformationFlow" sourceRef="OpenQuestion" targetRef="ViewType_13ic2sp" />
     <emn:informationFlowType id="InformationFlowType_0imjbct" name="InformationFlow" sourceRef="QuestionAskedEvent" targetRef="OpenQuestion" />
@@ -1583,7 +1575,6 @@
         }
         }</emn:schema>
     </emn:queryType>
-    <emn:informationFlowType id="InformationFlowType_1miye9c" name="InformationFlow" sourceRef="RoundStartedEvent" targetRef="StartRoundAutomationQuery" />
     <emn:queryType id="AskFirstQuestionAutomationQuery" name="AskFirstQuestionAutomationQuery">
       <emn:schema schemaFormat="application/schema+json">{
         "type": "array",
@@ -1601,7 +1592,6 @@
         }
         }</emn:schema>
     </emn:queryType>
-    <emn:informationFlowType id="InformationFlowType_07gri34" name="InformationFlow" sourceRef="QuestionAskedEvent" targetRef="AskFirstQuestionAutomationQuery" />
     <emn:queryType id="OpenQuestion" name="OpenQuestion">
       <emn:schema schemaFormat="application/schema+json">{
         "type": "object",
@@ -1692,11 +1682,7 @@
         }
         }</emn:schema>
     </emn:queryType>
-    <emn:automationType id="AutomationType_0s3n00i" name="Automation" />
-    <emn:informationFlowType id="InformationFlowType_1hjcxvt" name="InformationFlow" sourceRef="UnscoredQuestionsQuery" targetRef="AutomationType_0s3n00i" />
-    <emn:informationFlowType id="InformationFlowType_0yp9h5x" name="InformationFlow" sourceRef="AutomationType_0s3n00i" targetRef="ScoreQuestionCommand" />
-    <emn:informationFlowType id="InformationFlowType_0fopf41" name="InformationFlow" sourceRef="ScoreQuestionCommand" targetRef="QuestionScoredEvent" />
-    <emn:informationFlowType id="InformationFlowType_0dlcdy6" name="InformationFlow" sourceRef="QuestionClosedEvent" targetRef="UnscoredQuestionsQuery" />
+    <emn:automationType id="AutomationType_0s3n00i" />
     <emn:queryType id="QuestionScoreboardQuery" name="QuestionScoreboardQuery">
       <emn:extensionElements>
         <emnic:informationCompleteness>
@@ -2302,6 +2288,10 @@
       <emn:eventTypeRef>GameStartedEvent</emn:eventTypeRef>
       <emn:eventTypeRef>RoundStartedEvent</emn:eventTypeRef>
     </emn:eventSequenceType>
+    <emn:informationFlowType id="InformationFlowType_1p97yir" name="InformationFlow" sourceRef="StartGameCommand" targetRef="RoundStartedEvent" />
+    <emn:informationFlowType id="InformationFlowType_07pzgwv" name="InformationFlow" sourceRef="StartGameCommand" targetRef="QuestionAskedEvent" />
+    <emn:informationFlowType id="InformationFlowType_0ayrvph" name="InformationFlow" sourceRef="RoundStartedEvent" targetRef="OpenQuestion" />
+    <emn:informationFlowType id="InformationFlowType_0q64fj4" name="InformationFlow" sourceRef="CloseQuestionCommand" targetRef="QuestionScoredEvent" />
   </emn:types>
   <emn:timeline id="timeline_1" name="Timeline">
     <emn:laneSet id="lanes_1">
@@ -2310,35 +2300,29 @@
           <emn:flowNodeRef>View_051r73g</emn:flowNodeRef>
           <emn:flowNodeRef>View_1lptv0b</emn:flowNodeRef>
           <emn:flowNodeRef>View_0pu9cbd</emn:flowNodeRef>
-          <emn:flowNodeRef>Automation_0t2k31x</emn:flowNodeRef>
-          <emn:flowNodeRef>Automation_0kearoh</emn:flowNodeRef>
           <emn:flowNodeRef>View_0u6nw9e</emn:flowNodeRef>
           <emn:flowNodeRef>Automation_0t61vvg</emn:flowNodeRef>
-          <emn:flowNodeRef>Automation_1n8uruh</emn:flowNodeRef>
           <emn:flowNodeRef>View_03q8ig7</emn:flowNodeRef>
         </emn:triggerLane>
       </emn:triggerLaneSet>
       <emn:interactionLane id="interaction_1" name="Interaction">
+        <emn:flowNodeRef>Query_0o0kkyc</emn:flowNodeRef>
+        <emn:flowNodeRef>Command_1701zqp</emn:flowNodeRef>
         <emn:flowNodeRef>Command_1udc34n</emn:flowNodeRef>
         <emn:flowNodeRef>Query_0d6rxc3</emn:flowNodeRef>
         <emn:flowNodeRef>Command_0sksipr</emn:flowNodeRef>
         <emn:flowNodeRef>Query_0jfwalt</emn:flowNodeRef>
         <emn:flowNodeRef>Command_0ir1eeg</emn:flowNodeRef>
-        <emn:flowNodeRef>Query_1f15fg8</emn:flowNodeRef>
-        <emn:flowNodeRef>Command_0z2emxv</emn:flowNodeRef>
-        <emn:flowNodeRef>Query_0tv24n2</emn:flowNodeRef>
-        <emn:flowNodeRef>Command_1ok5yfr</emn:flowNodeRef>
         <emn:flowNodeRef>Query_1qf95x6</emn:flowNodeRef>
         <emn:flowNodeRef>Command_10vlyt5</emn:flowNodeRef>
         <emn:flowNodeRef>Query_0pwbx98</emn:flowNodeRef>
         <emn:flowNodeRef>Command_12421i5</emn:flowNodeRef>
-        <emn:flowNodeRef>Query_0xmnv79</emn:flowNodeRef>
-        <emn:flowNodeRef>Command_1r7qil9</emn:flowNodeRef>
-        <emn:flowNodeRef>Query_0o0kkyc</emn:flowNodeRef>
-        <emn:flowNodeRef>Command_1701zqp</emn:flowNodeRef>
       </emn:interactionLane>
       <emn:conceptLaneSet>
         <emn:conceptLane id="ConceptLane_0h6eawq" name="Concept">
+          <emn:flowNodeRef>Event_0wjb7jl</emn:flowNodeRef>
+          <emn:flowNodeRef>Event_0munu7e</emn:flowNodeRef>
+          <emn:flowNodeRef>Event_14cxu6k</emn:flowNodeRef>
           <emn:flowNodeRef>Event_11cno4u</emn:flowNodeRef>
           <emn:flowNodeRef>Event_1ni18xa</emn:flowNodeRef>
           <emn:flowNodeRef>Event_1bu80i4</emn:flowNodeRef>
@@ -2346,9 +2330,6 @@
           <emn:flowNodeRef>Event_04b1upt</emn:flowNodeRef>
           <emn:flowNodeRef>Event_1ltl9h9</emn:flowNodeRef>
           <emn:flowNodeRef>Event_1li1sfm</emn:flowNodeRef>
-          <emn:flowNodeRef>Event_0wjb7jl</emn:flowNodeRef>
-          <emn:flowNodeRef>Event_0munu7e</emn:flowNodeRef>
-          <emn:flowNodeRef>Event_14cxu6k</emn:flowNodeRef>
         </emn:conceptLane>
       </emn:conceptLaneSet>
     </emn:laneSet>
@@ -2373,18 +2354,8 @@
       <emn:slice id="Slice_0visy19" name="Start Game">
         <emn:flowNodeRef>Command_0ir1eeg</emn:flowNodeRef>
         <emn:flowNodeRef>Event_1bu80i4</emn:flowNodeRef>
-      </emn:slice>
-      <emn:slice id="Slice_0a948yf" name="Automation Slice">
         <emn:flowNodeRef>Event_07hnffa</emn:flowNodeRef>
-        <emn:flowNodeRef>Query_1f15fg8</emn:flowNodeRef>
-        <emn:flowNodeRef>Automation_0t2k31x</emn:flowNodeRef>
-        <emn:flowNodeRef>Command_0z2emxv</emn:flowNodeRef>
-      </emn:slice>
-      <emn:slice id="Slice_1f2b90c" name="Automation Slice">
         <emn:flowNodeRef>Event_04b1upt</emn:flowNodeRef>
-        <emn:flowNodeRef>Query_0tv24n2</emn:flowNodeRef>
-        <emn:flowNodeRef>Automation_0kearoh</emn:flowNodeRef>
-        <emn:flowNodeRef>Command_1ok5yfr</emn:flowNodeRef>
       </emn:slice>
       <emn:slice id="Slice_0ujl0t6" name="View Slice">
         <emn:flowNodeRef>Query_1qf95x6</emn:flowNodeRef>
@@ -2394,17 +2365,12 @@
         <emn:flowNodeRef>Command_10vlyt5</emn:flowNodeRef>
         <emn:flowNodeRef>Event_1ltl9h9</emn:flowNodeRef>
       </emn:slice>
-      <emn:slice id="Slice_03d12ne" name="Automation Slice">
+      <emn:slice id="Slice_03d12ne" name="Close Question">
+        <emn:flowNodeRef>Event_0wjb7jl</emn:flowNodeRef>
         <emn:flowNodeRef>Query_0pwbx98</emn:flowNodeRef>
         <emn:flowNodeRef>Automation_0t61vvg</emn:flowNodeRef>
         <emn:flowNodeRef>Command_12421i5</emn:flowNodeRef>
         <emn:flowNodeRef>Event_1li1sfm</emn:flowNodeRef>
-      </emn:slice>
-      <emn:slice id="Slice_1lmj8g2" name="Automation Slice">
-        <emn:flowNodeRef>Query_0xmnv79</emn:flowNodeRef>
-        <emn:flowNodeRef>Automation_1n8uruh</emn:flowNodeRef>
-        <emn:flowNodeRef>Command_1r7qil9</emn:flowNodeRef>
-        <emn:flowNodeRef>Event_0wjb7jl</emn:flowNodeRef>
       </emn:slice>
       <emn:slice id="Slice_0xm0e5y" name="View Slice">
         <emn:flowNodeRef>Query_0o0kkyc</emn:flowNodeRef>
@@ -2550,40 +2516,6 @@
         }
         }</emn:value>
     </emn:event>
-    <emn:query id="Query_1f15fg8" typeRef="StartRoundAutomationQuery">
-      <emn:value>[
-        {
-        "gameId": "game1"
-        }
-        ]</emn:value>
-    </emn:query>
-    <emn:automation id="Automation_0t2k31x" typeRef="AutomationType_0xyx4ih" />
-    <emn:command id="Command_0z2emxv" typeRef="StartNextRoundCommand">
-      <emn:value>{
-        "gameId": "game1"
-        }</emn:value>
-    </emn:command>
-    <emn:informationFlow id="Flow_12ypez1" typeRef="InformationFlowType_1n8zd8h" sourceRef="Query_1f15fg8" targetRef="Automation_0t2k31x" />
-    <emn:informationFlow id="Flow_1ghsilw" typeRef="InformationFlowType_09nkp5o" sourceRef="Automation_0t2k31x" targetRef="Command_0z2emxv" />
-    <emn:informationFlow id="Flow_0iqczfw" typeRef="InformationFlowType_1qy8bl6" sourceRef="Event_1bu80i4" targetRef="Query_1f15fg8" />
-    <emn:informationFlow id="Flow_1jj7mss" typeRef="InformationFlowType_06d34ao" sourceRef="Command_0z2emxv" targetRef="Event_07hnffa" />
-    <emn:query id="Query_0tv24n2" typeRef="AskFirstQuestionAutomationQuery">
-      <emn:value>[
-        {
-        "gameId": "game1"
-        }
-        ]</emn:value>
-    </emn:query>
-    <emn:automation id="Automation_0kearoh" typeRef="AutomationType_1dtxp9p" />
-    <emn:command id="Command_1ok5yfr" typeRef="AskNextQuestionCommand">
-      <emn:value>{
-        "gameId": "game1"
-        }</emn:value>
-    </emn:command>
-    <emn:informationFlow id="Flow_158oq7v" typeRef="InformationFlowType_08yuteh" sourceRef="Query_0tv24n2" targetRef="Automation_0kearoh" />
-    <emn:informationFlow id="Flow_0nmfowa" typeRef="InformationFlowType_0hhb57l" sourceRef="Automation_0kearoh" targetRef="Command_1ok5yfr" />
-    <emn:informationFlow id="Flow_18w1xvx" typeRef="InformationFlowType_03awjix" sourceRef="Event_07hnffa" targetRef="Query_0tv24n2" />
-    <emn:informationFlow id="Flow_064f5lr" typeRef="InformationFlowType_0jqg3i4" sourceRef="Command_1ok5yfr" targetRef="Event_04b1upt" />
     <emn:query id="Query_1qf95x6" typeRef="OpenQuestion">
       <emn:value>{
         "gameId": "game1",
@@ -2627,8 +2559,6 @@
     <emn:informationFlow id="Flow_0fhi0e4" typeRef="InformationFlowType_04rn3qf" sourceRef="Command_10vlyt5" targetRef="Event_1ltl9h9" />
     <emn:informationFlow id="Flow_1prp3ar" typeRef="InformationFlowType_006mveb" sourceRef="View_0u6nw9e" targetRef="Command_10vlyt5" />
     <emn:informationFlow id="Flow_0pjwilb" typeRef="InformationFlowType_1agvh0p" sourceRef="Event_11cno4u" targetRef="Query_0jfwalt" />
-    <emn:informationFlow id="Flow_1g0tlwb" typeRef="InformationFlowType_1miye9c" sourceRef="Event_07hnffa" targetRef="Query_1f15fg8" />
-    <emn:informationFlow id="Flow_1815xh5" typeRef="InformationFlowType_07gri34" sourceRef="Event_04b1upt" targetRef="Query_0tv24n2" />
     <emn:query id="Query_0pwbx98" typeRef="CloseQuestionAutomationQuery">
       <emn:value>[
         {
@@ -2656,21 +2586,6 @@
     <emn:informationFlow id="Flow_16t5w9p" typeRef="InformationFlowType_166jlwx" sourceRef="Event_1ltl9h9" targetRef="Query_0pwbx98" />
     <emn:informationFlow id="Flow_0z2c6nt" typeRef="InformationFlowType_19qqhh5" sourceRef="Event_04b1upt" targetRef="Query_0pwbx98" />
     <emn:informationFlow id="Flow_14xvotb" typeRef="InformationFlowType_17aercp" sourceRef="Event_1ni18xa" targetRef="Query_0pwbx98" />
-    <emn:query id="Query_0xmnv79" typeRef="UnscoredQuestionsQuery">
-      <emn:value>[
-        {
-        "gameId": "game1",
-        "gameQuestionId": "gameQuestion1"
-        }
-        ]</emn:value>
-    </emn:query>
-    <emn:automation id="Automation_1n8uruh" typeRef="AutomationType_0s3n00i" />
-    <emn:command id="Command_1r7qil9" typeRef="ScoreQuestionCommand">
-      <emn:value>{
-        "gameId": "game1",
-        "gameQuestionId": "gameQuestion1"
-        }</emn:value>
-    </emn:command>
     <emn:event id="Event_0wjb7jl" typeRef="QuestionScoredEvent">
       <emn:value>{
         "gameId": "game1",
@@ -2680,10 +2595,6 @@
         }
         }</emn:value>
     </emn:event>
-    <emn:informationFlow id="Flow_1uucioa" typeRef="InformationFlowType_1hjcxvt" sourceRef="Query_0xmnv79" targetRef="Automation_1n8uruh" />
-    <emn:informationFlow id="Flow_1ui51n0" typeRef="InformationFlowType_0yp9h5x" sourceRef="Automation_1n8uruh" targetRef="Command_1r7qil9" />
-    <emn:informationFlow id="Flow_11qu72t" typeRef="InformationFlowType_0fopf41" sourceRef="Command_1r7qil9" targetRef="Event_0wjb7jl" />
-    <emn:informationFlow id="Flow_0h4ea3n" typeRef="InformationFlowType_0dlcdy6" sourceRef="Event_1li1sfm" targetRef="Query_0xmnv79" />
     <emn:query id="Query_0o0kkyc" typeRef="QuestionScoreboardQuery">
       <emn:value>{
         "gameId": "game1",
@@ -2732,6 +2643,10 @@
         }</emn:value>
     </emn:event>
     <emn:informationFlow id="Flow_0ggdw7l" typeRef="InformationFlowType_08m1xv0" sourceRef="Command_1701zqp" targetRef="Event_14cxu6k" />
+    <emn:informationFlow id="Flow_01nercz" typeRef="InformationFlowType_1p97yir" sourceRef="Command_0ir1eeg" targetRef="Event_07hnffa" />
+    <emn:informationFlow id="Flow_1rrv42c" typeRef="InformationFlowType_07pzgwv" sourceRef="Command_0ir1eeg" targetRef="Event_04b1upt" />
+    <emn:informationFlow id="Flow_07w9m7h" typeRef="InformationFlowType_0ayrvph" sourceRef="Event_07hnffa" targetRef="Query_1qf95x6" />
+    <emn:informationFlow id="Flow_106yz6d" typeRef="InformationFlowType_0q64fj4" sourceRef="Command_12421i5" targetRef="Event_0wjb7jl" />
     <emn:textAnnotation id="TextAnnotation_1frfzwi">
       <emn:text>Lists all games and questions where every player has answered the question to automatically close the question</emn:text>
     </emn:textAnnotation>
@@ -2739,7 +2654,7 @@
     <emn:textAnnotation id="TextAnnotation_14ke3x7">
       <emn:text>Lists all games and questions where the question is closed and the question type is scored automatically</emn:text>
     </emn:textAnnotation>
-    <emn:association id="Association_1oh6l5j" associationDirection="None" sourceRef="Query_0xmnv79" targetRef="TextAnnotation_14ke3x7" />
+    <emn:association id="Association_1oh6l5j" associationDirection="None" />
   </emn:timeline>
   <emn:eventSequenceDefinition id="EventSequenceDefinition_032laud" typeRef="EventSequenceType_GameWith2Players" />
   <emn:specification id="spec_createGame" name="Create a new game" sliceRef="Slice_0pmxnmh">
@@ -2868,7 +2783,7 @@
       </emn:event>
     </emn:given>
     <emn:when id="Specification_1ymg4bi_when">
-      <emn:command id="Command_1hkzmpw" typeRef="JoinGameCommand">
+      <emn:command id="Command_0dsgifh" typeRef="JoinGameCommand">
         <emn:value>{
           "gameId": "game1",
           "username": "Patrick"
@@ -3287,7 +3202,127 @@
           "gamePlayerId": "player1",
           "playerAnswerId": "answer1.1",
           "answer": "Berlin",
-          "timeToAnswer": "PT2S"
+          "timeToAnswer": 2
+          }</emn:value>
+      </emn:event>
+    </emn:then>
+  </emn:specification>
+  <emn:specification id="Specification_answered_twice" sliceRef="Slice_0sftikc">
+    <emn:given id="Specification_1cu2sac_given">
+      <emn:eventSequence id="EventSequence_1i5vp0a" definitionRef="EventSequenceDefinition_0a9dx4h" />
+      <emn:event id="Event_0in7mm7" typeRef="QuestionAskedEvent">
+        <emn:value>{
+          "gameId": "game1",
+          "gameQuestionId": "gameQuestion1",
+          "roundNumber": 1,
+          "roundQuestionNumber": 1,
+          "questionMode": "COLLECTIVE",
+          "timeToAnswer": 30,
+          "gameRoundId": "round1",
+          "eligiblePlayerIds": ["player1", "player2"],
+          "questionTimestamp": "2026-01-01T10:00:00Z",
+          "question":   {
+          "id": "choice_01",
+          "type": "CHOICE",
+          "phrase": "How many Nazgul are there?",
+          "correctAnswer": "9",
+          "answerOptions": ["3", "7", "9", "42"]
+          }
+          }</emn:value>
+      </emn:event>
+      <emn:event id="Event_1nnon8z" typeRef="QuestionAnsweredEvent">
+        <emn:value>{
+          "gameId": "game1",
+          "gameQuestionId": "gameQuestion1",
+          "gamePlayerId": "player1",
+          "playerAnswerId": "answer1.1",
+          "answer": "Berlin",
+          "timeToAnswer": 2
+          }</emn:value>
+      </emn:event>
+    </emn:given>
+    <emn:when id="Specification_1cu2sac_when">
+      <emn:command id="Command_0b859lm" typeRef="AnswerQuestionCommand">
+        <emn:value>{
+          "gameId": "game1",
+          "gameQuestionId": "gameQuestion1",
+          "username": "Patrick",
+          "answer": "Tokyo",
+          "answerTimestamp": "2026-01-01T10:00:00Z"
+          }</emn:value>
+      </emn:command>
+    </emn:when>
+    <emn:then id="Specification_1cu2sac_then">
+      <emn:error id="Error_0z7b10g" typeRef="QuestionAlreadyAnsweredProblem">
+        <emn:value>{
+          "type": "urn:quizmania:question:alreadyAnswered",
+          "category": "BUSINESS_INVALID_COMMAND",
+          "title": "Player has already answered the question",
+          "context": {
+          "gameId": "game1",
+          "gameQuestionId": "gameQuestion1",
+          "gamePlayerId": "player1"
+          }
+          }</emn:value>
+      </emn:error>
+    </emn:then>
+  </emn:specification>
+  <emn:specification id="Specification_question_closed_two_answers" name="Question with two answers closed" sliceRef="Slice_03d12ne">
+    <emn:given id="Specification_1ip8kz5_given" stateName="Answered question">
+      <emn:eventSequence id="EventSequence_1yqmohk" definitionRef="EventSequenceDefinition_0a9dx4h" />
+      <emn:event id="Event_1ov8cg3" typeRef="QuestionAskedEvent">
+        <emn:value>{
+          "gameId": "game1",
+          "gameQuestionId": "gameQuestion1",
+          "roundNumber": 1,
+          "roundQuestionNumber": 1,
+          "questionMode": "COLLECTIVE",
+          "timeToAnswer": 30,
+          "gameRoundId": "round1",
+          "eligiblePlayerIds": ["player1", "player2"],
+          "questionTimestamp": "2026-01-01T10:00:00Z",
+          "question":   {
+          "id": "choice_01",
+          "type": "CHOICE",
+          "phrase": "How many Nazgul are there?",
+          "correctAnswer": "9",
+          "answerOptions": ["3", "7", "9", "42"]
+          }
+          }</emn:value>
+      </emn:event>
+      <emn:event id="Event_09m730p" typeRef="QuestionAnsweredEvent">
+        <emn:value>{
+          "gameId": "game1",
+          "gameQuestionId": "gameQuestion1",
+          "gamePlayerId": "player1",
+          "playerAnswerId": "answer1.1",
+          "answer": "9",
+          "timeToAnswer": 2
+          }</emn:value>
+      </emn:event>
+    </emn:given>
+    <emn:when id="Specification_1ip8kz5_when">
+      <emn:command id="Command_1xxm9mz" typeRef="CloseQuestionCommand">
+        <emn:value>{
+          "gameId": "game1",
+          "gameQuestionId": "gameQuestion1"
+          }</emn:value>
+      </emn:command>
+    </emn:when>
+    <emn:then id="Specification_1ip8kz5_then">
+      <emn:event id="Event_0611ny9" typeRef="QuestionClosedEvent">
+        <emn:value>{
+          "gameId": "game1",
+          "gameQuestionId": "gameQuestion1"
+          }</emn:value>
+      </emn:event>
+      <emn:event id="Event_06ecl02" typeRef="QuestionScoredEvent">
+        <emn:value>{
+          "gameId": "game1",
+          "gameQuestionId": "gameQuestion1",
+          "points": {
+          "player1": 10
+          }
           }</emn:value>
       </emn:event>
     </emn:then>
@@ -3295,41 +3330,27 @@
   <emndi:EMNDiagram id="EMNDiagram_1">
     <emndi:EMNPlane id="EMNPlane_1" emnElement="timeline_1">
       <emndi:EMNShape id="ConceptLane_0h6eawq_di" emnElement="ConceptLane_0h6eawq" isHorizontal="true">
-        <dc:Bounds x="200" y="440" width="7020" height="160" />
+        <dc:Bounds x="200" y="440" width="6030" height="160" />
       </emndi:EMNShape>
       <emndi:EMNShape id="interaction_1_di" emnElement="interaction_1" isHorizontal="true">
-        <dc:Bounds x="200" y="280" width="7020" height="160" />
+        <dc:Bounds x="200" y="280" width="6030" height="160" />
       </emndi:EMNShape>
       <emndi:EMNShape id="triggerLane_1_di" emnElement="triggerLane_1" isHorizontal="true">
-        <dc:Bounds x="200" y="105" width="7020" height="175" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Slice_0hzvhds_di" emnElement="Slice_0hzvhds">
-        <dc:Bounds x="5110" y="72" width="570" height="555" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Slice_0xm0e5y_di" emnElement="Slice_0xm0e5y">
-        <dc:Bounds x="4790" y="72" width="300" height="555" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Slice_1lmj8g2_di" emnElement="Slice_1lmj8g2">
-        <dc:Bounds x="4210" y="72" width="550" height="555" />
+        <dc:Bounds x="200" y="105" width="6030" height="175" />
       </emndi:EMNShape>
       <emndi:EMNShape id="Slice_03d12ne_di" emnElement="Slice_03d12ne">
-        <dc:Bounds x="3640" y="72" width="550" height="555" />
+        <dc:Bounds x="2950" y="72" width="810" height="555" />
+        <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Slice_0sftikc_di" emnElement="Slice_0sftikc">
-        <dc:Bounds x="3320" y="72" width="300" height="555" />
+        <dc:Bounds x="2630" y="72" width="300" height="555" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Slice_0ujl0t6_di" emnElement="Slice_0ujl0t6">
-        <dc:Bounds x="3000" y="72" width="300" height="555" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Slice_1f2b90c_di" emnElement="Slice_1f2b90c">
-        <dc:Bounds x="2420" y="72" width="550" height="555" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Slice_0a948yf_di" emnElement="Slice_0a948yf">
-        <dc:Bounds x="1840" y="72" width="550" height="555" />
+        <dc:Bounds x="2310" y="72" width="300" height="555" />
       </emndi:EMNShape>
       <emndi:EMNShape id="Slice_0visy19_di" emnElement="Slice_0visy19">
-        <dc:Bounds x="1530" y="72" width="290" height="555" />
+        <dc:Bounds x="1530" y="72" width="760" height="555" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Slice_1im6s6g_di" emnElement="Slice_1im6s6g">
@@ -3344,6 +3365,219 @@
       </emndi:EMNShape>
       <emndi:EMNShape id="Slice_0pmxnmh_di" emnElement="Slice_0pmxnmh">
         <dc:Bounds x="250" y="72" width="300" height="555" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0wjb7jl_di" emnElement="Event_0wjb7jl">
+        <dc:Bounds x="3520" y="460" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_0hzvhds_di" emnElement="Slice_0hzvhds">
+        <dc:Bounds x="4120" y="72" width="570" height="555" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_0xm0e5y_di" emnElement="Slice_0xm0e5y">
+        <dc:Bounds x="3800" y="72" width="300" height="555" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Query_0o0kkyc_di" emnElement="Query_0o0kkyc">
+        <dc:Bounds x="3850" y="300" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="View_03q8ig7_di" emnElement="View_03q8ig7">
+        <dc:Bounds x="3930" y="173" width="40" height="40" />
+        <emndi:EMNLabel>
+          <dc:Bounds x="3938" y="155" width="24" height="14" />
+        </emndi:EMNLabel>
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_1701zqp_di" emnElement="Command_1701zqp">
+        <dc:Bounds x="4170" y="300" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0munu7e_di" emnElement="Event_0munu7e">
+        <dc:Bounds x="4170" y="460" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_14cxu6k_di" emnElement="Event_14cxu6k">
+        <dc:Bounds x="4410" y="460" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_1ip8kz5_di" emnElement="Specification_question_closed_two_answers">
+        <dc:Bounds x="2950" y="685" width="550" height="715" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_1ip8kz5_given_di" emnElement="Specification_1ip8kz5_given">
+        <dc:Bounds x="2960" y="725" width="530" height="325" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="EventSequence_1yqmohk_di" emnElement="EventSequence_1yqmohk">
+        <dc:Bounds x="2990" y="750" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_1ov8cg3_di" emnElement="Event_1ov8cg3">
+        <dc:Bounds x="3220" y="750" width="200" height="120" />
+      </emndi:EMNShape>
+
+      <emndi:EMNShape id="Specification_1ip8kz5_when_di" emnElement="Specification_1ip8kz5_when">
+        <dc:Bounds x="2960" y="1060" width="530" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_1xxm9mz_di" emnElement="Command_1xxm9mz">
+        <dc:Bounds x="2990" y="1080" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_1ip8kz5_then_di" emnElement="Specification_1ip8kz5_then">
+        <dc:Bounds x="2960" y="1230" width="530" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0611ny9_di" emnElement="Event_0611ny9">
+        <dc:Bounds x="2990" y="1250" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_06ecl02_di" emnElement="Event_06ecl02">
+        <dc:Bounds x="3220" y="1250" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_1cu2sac_di" emnElement="Specification_answered_twice">
+        <dc:Bounds x="2630" y="1405" width="300" height="825" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_1cu2sac_given_di" emnElement="Specification_1cu2sac_given">
+        <dc:Bounds x="2640" y="1445" width="280" height="435" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="EventSequence_1i5vp0a_di" emnElement="EventSequence_1i5vp0a">
+        <dc:Bounds x="2680" y="1460" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0in7mm7_di" emnElement="Event_0in7mm7">
+        <dc:Bounds x="2680" y="1600" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_1nnon8z_di" emnElement="Event_1nnon8z">
+        <dc:Bounds x="2680" y="1740" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_1cu2sac_when_di" emnElement="Specification_1cu2sac_when">
+        <dc:Bounds x="2640" y="1890" width="280" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_0b859lm_di" emnElement="Command_0b859lm">
+        <dc:Bounds x="2680" y="1910" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_1cu2sac_then_di" emnElement="Specification_1cu2sac_then">
+        <dc:Bounds x="2640" y="2060" width="280" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Error_0z7b10g_di" emnElement="Error_0z7b10g">
+        <dc:Bounds x="2680" y="2080" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_0rt35pe_di" emnElement="Specification_answer_collective_question">
+        <dc:Bounds x="2630" y="688" width="300" height="703" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_0rt35pe_given_di" emnElement="Specification_0rt35pe_given">
+        <dc:Bounds x="2640" y="728" width="280" height="313" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="EventSequence_05zbp8c_di" emnElement="EventSequence_05zbp8c">
+        <dc:Bounds x="2680" y="761" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0jsk474_di" emnElement="Event_0jsk474">
+        <dc:Bounds x="2680" y="901" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_0rt35pe_when_di" emnElement="Specification_0rt35pe_when">
+        <dc:Bounds x="2640" y="1051" width="280" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_1658f3y_di" emnElement="Command_1658f3y">
+        <dc:Bounds x="2680" y="1071" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_0rt35pe_then_di" emnElement="Specification_0rt35pe_then">
+        <dc:Bounds x="2640" y="1221" width="280" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0vofp5w_di" emnElement="Event_0vofp5w">
+        <dc:Bounds x="2680" y="1241" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_15k8ghj_di" emnElement="Specification_start_game_twice">
+        <dc:Bounds x="1530" y="1687" width="290" height="825" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Given_0boy8xi_di" emnElement="Given_0boy8xi">
+        <dc:Bounds x="1540" y="1727" width="270" height="435" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_1d3addu_di" emnElement="Event_1d3addu">
+        <dc:Bounds x="1580" y="1750" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0qd6phw_di" emnElement="Event_0qd6phw">
+        <dc:Bounds x="1580" y="1882" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_1pe1fi4_di" emnElement="Event_1pe1fi4">
+        <dc:Bounds x="1580" y="2020" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="When_1g6wksd_di" emnElement="When_1g6wksd">
+        <dc:Bounds x="1540" y="2172" width="270" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_0r5cd9h_di" emnElement="Command_0r5cd9h">
+        <dc:Bounds x="1580" y="2192" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Then_0xnxr1f_di" emnElement="Then_0xnxr1f">
+        <dc:Bounds x="1540" y="2342" width="270" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Error_game_already_started_di" emnElement="Error_game_already_started">
+        <dc:Bounds x="1580" y="2362" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_start_empty_game_di" emnElement="Specification_start_empty_game">
+        <dc:Bounds x="1835" y="685" width="305" height="830" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Given_111j8me_di" emnElement="Given_111j8me">
+        <dc:Bounds x="1845" y="725" width="285" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0mp4fe8_di" emnElement="Event_0mp4fe8">
+        <dc:Bounds x="1885" y="748" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="When_1w40o79_di" emnElement="When_1w40o79">
+        <dc:Bounds x="1845" y="895" width="285" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_0rrkcxd_di" emnElement="Command_0rrkcxd">
+        <dc:Bounds x="1885" y="915" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Then_1sogl82_di" emnElement="Then_1sogl82">
+        <dc:Bounds x="1845" y="1065" width="285" height="440" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_start_empty_game_di" emnElement="Event_start_empty_game">
+        <dc:Bounds x="1885" y="1085" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_start_empty_game_round_di" emnElement="Event_start_empty_game_round">
+        <dc:Bounds x="1885" y="1225" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_start_empty_game_question_di" emnElement="Event_start_empty_game_question">
+        <dc:Bounds x="1885" y="1365" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_0lyauec_di" emnElement="Specification_start_game">
+        <dc:Bounds x="1530" y="685" width="290" height="985" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_0lyauec_given_di" emnElement="Specification_0lyauec_given">
+        <dc:Bounds x="1540" y="725" width="270" height="315" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0yfh7ko_di" emnElement="Event_0yfh7ko">
+        <dc:Bounds x="1580" y="748" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0atj30z_di" emnElement="Event_0atj30z">
+        <dc:Bounds x="1580" y="880" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_0lyauec_when_di" emnElement="Specification_0lyauec_when">
+        <dc:Bounds x="1540" y="1050" width="270" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_08yuubu_di" emnElement="Command_08yuubu">
+        <dc:Bounds x="1580" y="1070" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_0lyauec_then_di" emnElement="Specification_0lyauec_then">
+        <dc:Bounds x="1540" y="1220" width="270" height="440" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0vw8elh_di" emnElement="Event_0vw8elh">
+        <dc:Bounds x="1580" y="1240" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_start_game_round_di" emnElement="Event_start_game_round">
+        <dc:Bounds x="1580" y="1380" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_start_game_question_di" emnElement="Event_start_game_question">
+        <dc:Bounds x="1580" y="1520" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Specification_0i04dbj_di" emnElement="Specification_player_joins_full_game">
@@ -3390,7 +3624,7 @@
       <emndi:EMNShape id="Specification_1ymg4bi_when_di" emnElement="Specification_1ymg4bi_when">
         <dc:Bounds x="900" y="1650" width="280" height="160" />
       </emndi:EMNShape>
-      <emndi:EMNShape id="Command_090bhdz_di" emnElement="Command_090bhdz">
+      <emndi:EMNShape id="Command_0dsgifh_di" emnElement="Command_0dsgifh">
         <dc:Bounds x="940" y="1670" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
@@ -3496,243 +3730,49 @@
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Event_07hnffa_di" emnElement="Event_07hnffa">
-        <dc:Bounds x="2160" y="460" width="200" height="120" />
+        <dc:Bounds x="1820" y="460" width="200" height="120" />
       </emndi:EMNShape>
       <emndi:EMNShape id="Event_04b1upt_di" emnElement="Event_04b1upt">
-        <dc:Bounds x="2740" y="460" width="200" height="120" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Query_1f15fg8_di" emnElement="Query_1f15fg8">
-        <dc:Bounds x="1870" y="300" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Automation_0t2k31x_di" emnElement="Automation_0t2k31x">
-        <dc:Bounds x="2240" y="173" width="40" height="40" />
-        <emndi:EMNLabel>
-          <dc:Bounds x="2231" y="155" width="59" height="27" />
-        </emndi:EMNLabel>
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Command_0z2emxv_di" emnElement="Command_0z2emxv">
-        <dc:Bounds x="2160" y="300" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Query_0tv24n2_di" emnElement="Query_0tv24n2">
-        <dc:Bounds x="2450" y="300" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Automation_0kearoh_di" emnElement="Automation_0kearoh">
-        <dc:Bounds x="2820" y="173" width="40" height="40" />
-        <emndi:EMNLabel>
-          <dc:Bounds x="2812" y="130" width="56" height="40" />
-        </emndi:EMNLabel>
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Command_1ok5yfr_di" emnElement="Command_1ok5yfr">
-        <dc:Bounds x="2740" y="300" width="200" height="120" />
-        <emndi:EMNLabel />
+        <dc:Bounds x="2060" y="460" width="200" height="120" />
       </emndi:EMNShape>
       <emndi:EMNShape id="Query_1qf95x6_di" emnElement="Query_1qf95x6">
-        <dc:Bounds x="3050" y="300" width="200" height="120" />
+        <dc:Bounds x="2360" y="300" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="View_0u6nw9e_di" emnElement="View_0u6nw9e">
-        <dc:Bounds x="3130" y="173" width="40" height="40" />
+        <dc:Bounds x="2440" y="173" width="40" height="40" />
         <emndi:EMNLabel>
-          <dc:Bounds x="3138" y="155" width="24" height="14" />
+          <dc:Bounds x="2448" y="155" width="24" height="14" />
         </emndi:EMNLabel>
       </emndi:EMNShape>
       <emndi:EMNShape id="Command_10vlyt5_di" emnElement="Command_10vlyt5">
-        <dc:Bounds x="3370" y="300" width="200" height="120" />
+        <dc:Bounds x="2680" y="300" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Event_1ltl9h9_di" emnElement="Event_1ltl9h9">
-        <dc:Bounds x="3370" y="460" width="200" height="120" />
+        <dc:Bounds x="2680" y="460" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Query_0pwbx98_di" emnElement="Query_0pwbx98">
-        <dc:Bounds x="3670" y="300" width="200" height="120" />
+        <dc:Bounds x="2980" y="300" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Automation_0t61vvg_di" emnElement="Automation_0t61vvg">
-        <dc:Bounds x="4040" y="173" width="40" height="40" />
+        <dc:Bounds x="3350" y="173" width="40" height="40" />
         <emndi:EMNLabel>
-          <dc:Bounds x="4032" y="155" width="56" height="14" />
+          <dc:Bounds x="3342" y="155" width="56" height="14" />
         </emndi:EMNLabel>
       </emndi:EMNShape>
       <emndi:EMNShape id="Command_12421i5_di" emnElement="Command_12421i5">
-        <dc:Bounds x="3960" y="300" width="200" height="120" />
+        <dc:Bounds x="3270" y="300" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Event_1li1sfm_di" emnElement="Event_1li1sfm">
-        <dc:Bounds x="3960" y="460" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Query_0xmnv79_di" emnElement="Query_0xmnv79">
-        <dc:Bounds x="4240" y="300" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Automation_1n8uruh_di" emnElement="Automation_1n8uruh">
-        <dc:Bounds x="4610" y="173" width="40" height="40" />
-        <emndi:EMNLabel>
-          <dc:Bounds x="4602" y="155" width="56" height="14" />
-        </emndi:EMNLabel>
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Command_1r7qil9_di" emnElement="Command_1r7qil9">
-        <dc:Bounds x="4530" y="300" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_0wjb7jl_di" emnElement="Event_0wjb7jl">
-        <dc:Bounds x="4530" y="460" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Query_0o0kkyc_di" emnElement="Query_0o0kkyc">
-        <dc:Bounds x="4840" y="300" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="View_03q8ig7_di" emnElement="View_03q8ig7">
-        <dc:Bounds x="4920" y="173" width="40" height="40" />
-        <emndi:EMNLabel>
-          <dc:Bounds x="4928" y="155" width="24" height="14" />
-        </emndi:EMNLabel>
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Command_1701zqp_di" emnElement="Command_1701zqp">
-        <dc:Bounds x="5160" y="300" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_0munu7e_di" emnElement="Event_0munu7e">
-        <dc:Bounds x="5160" y="460" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_14cxu6k_di" emnElement="Event_14cxu6k">
-        <dc:Bounds x="5400" y="460" width="200" height="120" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Specification_0lyauec_di" emnElement="Specification_start_game">
-        <dc:Bounds x="1530" y="685" width="290" height="985" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Specification_0lyauec_given_di" emnElement="Specification_0lyauec_given">
-        <dc:Bounds x="1540" y="725" width="270" height="315" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_0yfh7ko_di" emnElement="Event_0yfh7ko">
-        <dc:Bounds x="1580" y="748" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_0atj30z_di" emnElement="Event_0atj30z">
-        <dc:Bounds x="1580" y="880" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Specification_0lyauec_when_di" emnElement="Specification_0lyauec_when">
-        <dc:Bounds x="1540" y="1050" width="270" height="160" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Command_08yuubu_di" emnElement="Command_08yuubu">
-        <dc:Bounds x="1580" y="1070" width="200" height="120" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Specification_0lyauec_then_di" emnElement="Specification_0lyauec_then">
-        <dc:Bounds x="1540" y="1220" width="270" height="440" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_0vw8elh_di" emnElement="Event_0vw8elh">
-        <dc:Bounds x="1580" y="1240" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_start_game_round_di" emnElement="Event_start_game_round">
-        <dc:Bounds x="1580" y="1380" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_start_game_question_di" emnElement="Event_start_game_question">
-        <dc:Bounds x="1580" y="1520" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Specification_start_empty_game_di" emnElement="Specification_start_empty_game">
-        <dc:Bounds x="1530" y="1715" width="290" height="830" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Given_111j8me_di" emnElement="Given_111j8me">
-        <dc:Bounds x="1540" y="1755" width="270" height="160" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_0mp4fe8_di" emnElement="Event_0mp4fe8">
-        <dc:Bounds x="1580" y="1778" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="When_1w40o79_di" emnElement="When_1w40o79">
-        <dc:Bounds x="1540" y="1925" width="270" height="160" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Command_0rrkcxd_di" emnElement="Command_0rrkcxd">
-        <dc:Bounds x="1580" y="1945" width="200" height="120" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Then_1sogl82_di" emnElement="Then_1sogl82">
-        <dc:Bounds x="1540" y="2095" width="270" height="440" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_start_empty_game_di" emnElement="Event_start_empty_game">
-        <dc:Bounds x="1580" y="2115" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_start_empty_game_round_di" emnElement="Event_start_empty_game_round">
-        <dc:Bounds x="1580" y="2255" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_start_empty_game_question_di" emnElement="Event_start_empty_game_question">
-        <dc:Bounds x="1580" y="2395" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Specification_15k8ghj_di" emnElement="Specification_start_game_twice">
-        <dc:Bounds x="1530" y="2587" width="290" height="825" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Given_0boy8xi_di" emnElement="Given_0boy8xi">
-        <dc:Bounds x="1540" y="2627" width="270" height="435" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_1d3addu_di" emnElement="Event_1d3addu">
-        <dc:Bounds x="1580" y="2650" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_0qd6phw_di" emnElement="Event_0qd6phw">
-        <dc:Bounds x="1580" y="2782" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_1pe1fi4_di" emnElement="Event_1pe1fi4">
-        <dc:Bounds x="1580" y="2920" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="When_1g6wksd_di" emnElement="When_1g6wksd">
-        <dc:Bounds x="1540" y="3072" width="270" height="160" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Command_0r5cd9h_di" emnElement="Command_0r5cd9h">
-        <dc:Bounds x="1580" y="3092" width="200" height="120" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Then_0xnxr1f_di" emnElement="Then_0xnxr1f">
-        <dc:Bounds x="1540" y="3242" width="270" height="160" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Error_game_already_started_di" emnElement="Error_game_already_started">
-        <dc:Bounds x="1580" y="3262" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Specification_0rt35pe_di" emnElement="Specification_answer_collective_question">
-        <dc:Bounds x="3320" y="727" width="300" height="703" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Specification_0rt35pe_given_di" emnElement="Specification_0rt35pe_given">
-        <dc:Bounds x="3330" y="767" width="280" height="313" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_0jsk474_di" emnElement="Event_0jsk474">
-        <dc:Bounds x="3370" y="940" width="200" height="120" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="EventSequence_05zbp8c_di" emnElement="EventSequence_05zbp8c">
-        <dc:Bounds x="3370" y="800" width="200" height="120" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Specification_0rt35pe_when_di" emnElement="Specification_0rt35pe_when">
-        <dc:Bounds x="3330" y="1090" width="280" height="160" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Command_1658f3y_di" emnElement="Command_1658f3y">
-        <dc:Bounds x="3370" y="1110" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Specification_0rt35pe_then_di" emnElement="Specification_0rt35pe_then">
-        <dc:Bounds x="3330" y="1260" width="280" height="160" />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_0vofp5w_di" emnElement="Event_0vofp5w">
-        <dc:Bounds x="3370" y="1280" width="200" height="120" />
+        <dc:Bounds x="3270" y="460" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="TextAnnotation_1frfzwi_di" emnElement="TextAnnotation_1frfzwi">
-        <dc:Bounds x="3720" y="475" width="160" height="90" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="TextAnnotation_14ke3x7_di" emnElement="TextAnnotation_14ke3x7">
-        <dc:Bounds x="4290" y="475" width="160" height="90" />
+        <dc:Bounds x="3030" y="475" width="160" height="90" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNEdge id="Flow_1fcjqi5_di" emnElement="Flow_1fcjqi5">
@@ -3783,65 +3823,25 @@
         <di:waypoint x="1680" y="257" />
         <di:waypoint x="1680" y="300" />
       </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_12ypez1_di" emnElement="Flow_12ypez1">
-        <di:waypoint x="1970" y="300" />
-        <di:waypoint x="1970" y="260" />
-        <di:waypoint x="2260" y="260" />
-        <di:waypoint x="2260" y="213" />
-      </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_1ghsilw_di" emnElement="Flow_1ghsilw">
-        <di:waypoint x="2260" y="213" />
-        <di:waypoint x="2260" y="300" />
-      </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_0iqczfw_di" emnElement="Flow_0iqczfw">
-        <di:waypoint x="1680" y="460" />
-        <di:waypoint x="1680" y="440" />
-        <di:waypoint x="1970" y="440" />
-        <di:waypoint x="1970" y="420" />
-      </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_1jj7mss_di" emnElement="Flow_1jj7mss">
-        <di:waypoint x="2260" y="420" />
-        <di:waypoint x="2260" y="460" />
-      </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_158oq7v_di" emnElement="Flow_158oq7v">
-        <di:waypoint x="2550" y="300" />
-        <di:waypoint x="2550" y="260" />
-        <di:waypoint x="2840" y="260" />
-        <di:waypoint x="2840" y="213" />
-      </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_0nmfowa_di" emnElement="Flow_0nmfowa">
-        <di:waypoint x="2840" y="213" />
-        <di:waypoint x="2840" y="300" />
-      </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_18w1xvx_di" emnElement="Flow_18w1xvx">
-        <di:waypoint x="2260" y="460" />
-        <di:waypoint x="2260" y="440" />
-        <di:waypoint x="2550" y="440" />
-        <di:waypoint x="2550" y="420" />
-      </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_064f5lr_di" emnElement="Flow_064f5lr">
-        <di:waypoint x="2840" y="420" />
-        <di:waypoint x="2840" y="460" />
-      </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_0ukychc_di" emnElement="Flow_0ukychc">
-        <di:waypoint x="3150" y="300" />
-        <di:waypoint x="3150" y="213" />
+        <di:waypoint x="2460" y="300" />
+        <di:waypoint x="2460" y="213" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_1xboemf_di" emnElement="Flow_1xboemf">
-        <di:waypoint x="2840" y="460" />
-        <di:waypoint x="2840" y="440" />
-        <di:waypoint x="3150" y="440" />
-        <di:waypoint x="3150" y="420" />
+        <di:waypoint x="2160" y="460" />
+        <di:waypoint x="2160" y="440" />
+        <di:waypoint x="2460" y="440" />
+        <di:waypoint x="2460" y="420" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_0fhi0e4_di" emnElement="Flow_0fhi0e4">
-        <di:waypoint x="3470" y="420" />
-        <di:waypoint x="3470" y="460" />
+        <di:waypoint x="2780" y="420" />
+        <di:waypoint x="2780" y="460" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_1prp3ar_di" emnElement="Flow_1prp3ar">
-        <di:waypoint x="3150" y="213" />
-        <di:waypoint x="3150" y="257" />
-        <di:waypoint x="3470" y="257" />
-        <di:waypoint x="3470" y="300" />
+        <di:waypoint x="2460" y="213" />
+        <di:waypoint x="2460" y="257" />
+        <di:waypoint x="2780" y="257" />
+        <di:waypoint x="2780" y="300" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_0pjwilb_di" emnElement="Flow_0pjwilb">
         <di:waypoint x="400" y="460" />
@@ -3849,121 +3849,109 @@
         <di:waypoint x="1360" y="440" />
         <di:waypoint x="1360" y="420" />
       </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_1g0tlwb_di" emnElement="Flow_1g0tlwb">
-        <di:waypoint x="2260" y="460" />
-        <di:waypoint x="2260" y="440" />
-        <di:waypoint x="1970" y="440" />
-        <di:waypoint x="1970" y="420" />
-      </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_1815xh5_di" emnElement="Flow_1815xh5">
-        <di:waypoint x="2840" y="460" />
-        <di:waypoint x="2840" y="440" />
-        <di:waypoint x="2550" y="440" />
-        <di:waypoint x="2550" y="420" />
-      </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_1m6jq9x_di" emnElement="Flow_1m6jq9x">
-        <di:waypoint x="3770" y="300" />
-        <di:waypoint x="3770" y="260" />
-        <di:waypoint x="4060" y="260" />
-        <di:waypoint x="4060" y="213" />
+        <di:waypoint x="3080" y="300" />
+        <di:waypoint x="3080" y="260" />
+        <di:waypoint x="3370" y="260" />
+        <di:waypoint x="3370" y="213" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_09j1l86_di" emnElement="Flow_09j1l86">
-        <di:waypoint x="4060" y="213" />
-        <di:waypoint x="4060" y="300" />
+        <di:waypoint x="3370" y="213" />
+        <di:waypoint x="3370" y="300" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_1j8wdrv_di" emnElement="Flow_1j8wdrv">
-        <di:waypoint x="4060" y="420" />
-        <di:waypoint x="4060" y="460" />
+        <di:waypoint x="3370" y="420" />
+        <di:waypoint x="3370" y="460" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_16t5w9p_di" emnElement="Flow_16t5w9p">
-        <di:waypoint x="3470" y="460" />
-        <di:waypoint x="3470" y="440" />
-        <di:waypoint x="3780" y="440" />
-        <di:waypoint x="3780" y="420" />
+        <di:waypoint x="2780" y="460" />
+        <di:waypoint x="2780" y="440" />
+        <di:waypoint x="3090" y="440" />
+        <di:waypoint x="3090" y="420" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_0z2c6nt_di" emnElement="Flow_0z2c6nt">
-        <di:waypoint x="2840" y="460" />
-        <di:waypoint x="2840" y="440" />
-        <di:waypoint x="3780" y="440" />
-        <di:waypoint x="3780" y="420" />
+        <di:waypoint x="2160" y="460" />
+        <di:waypoint x="2160" y="440" />
+        <di:waypoint x="3090" y="440" />
+        <di:waypoint x="3090" y="420" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_14xvotb_di" emnElement="Flow_14xvotb">
         <di:waypoint x="1040" y="460" />
         <di:waypoint x="1040" y="440" />
-        <di:waypoint x="3780" y="440" />
-        <di:waypoint x="3780" y="420" />
-      </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_1uucioa_di" emnElement="Flow_1uucioa">
-        <di:waypoint x="4340" y="300" />
-        <di:waypoint x="4340" y="260" />
-        <di:waypoint x="4630" y="260" />
-        <di:waypoint x="4630" y="213" />
-      </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_1ui51n0_di" emnElement="Flow_1ui51n0">
-        <di:waypoint x="4630" y="213" />
-        <di:waypoint x="4630" y="300" />
-      </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_11qu72t_di" emnElement="Flow_11qu72t">
-        <di:waypoint x="4630" y="420" />
-        <di:waypoint x="4630" y="460" />
-      </emndi:EMNEdge>
-      <emndi:EMNEdge id="Flow_0h4ea3n_di" emnElement="Flow_0h4ea3n">
-        <di:waypoint x="4060" y="460" />
-        <di:waypoint x="4060" y="440" />
-        <di:waypoint x="4340" y="440" />
-        <di:waypoint x="4340" y="420" />
+        <di:waypoint x="3090" y="440" />
+        <di:waypoint x="3090" y="420" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_0ui5eyj_di" emnElement="Flow_0ui5eyj">
-        <di:waypoint x="4940" y="300" />
-        <di:waypoint x="4940" y="213" />
+        <di:waypoint x="3950" y="300" />
+        <di:waypoint x="3950" y="213" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_099gp4g_di" emnElement="Flow_099gp4g">
-        <di:waypoint x="4630" y="460" />
-        <di:waypoint x="4630" y="440" />
-        <di:waypoint x="4940" y="440" />
-        <di:waypoint x="4940" y="420" />
+        <di:waypoint x="3620" y="460" />
+        <di:waypoint x="3620" y="440" />
+        <di:waypoint x="3950" y="440" />
+        <di:waypoint x="3950" y="420" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_05mtfpb_di" emnElement="Flow_05mtfpb">
-        <di:waypoint x="3470" y="460" />
-        <di:waypoint x="3470" y="440" />
-        <di:waypoint x="4940" y="440" />
-        <di:waypoint x="4940" y="420" />
+        <di:waypoint x="2780" y="460" />
+        <di:waypoint x="2780" y="440" />
+        <di:waypoint x="3950" y="440" />
+        <di:waypoint x="3950" y="420" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_1bdqd31_di" emnElement="Flow_1bdqd31">
-        <di:waypoint x="2840" y="460" />
-        <di:waypoint x="2840" y="440" />
-        <di:waypoint x="4940" y="440" />
-        <di:waypoint x="4940" y="420" />
+        <di:waypoint x="2160" y="460" />
+        <di:waypoint x="2160" y="440" />
+        <di:waypoint x="3950" y="440" />
+        <di:waypoint x="3950" y="420" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_1slvj1a_di" emnElement="Flow_1slvj1a">
         <di:waypoint x="1040" y="460" />
         <di:waypoint x="1040" y="440" />
-        <di:waypoint x="4940" y="440" />
-        <di:waypoint x="4940" y="420" />
+        <di:waypoint x="3950" y="440" />
+        <di:waypoint x="3950" y="420" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_1ri4md9_di" emnElement="Flow_1ri4md9">
-        <di:waypoint x="5260" y="420" />
-        <di:waypoint x="5260" y="460" />
+        <di:waypoint x="4270" y="420" />
+        <di:waypoint x="4270" y="460" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_1dydqns_di" emnElement="Flow_1dydqns">
-        <di:waypoint x="4940" y="213" />
-        <di:waypoint x="4940" y="257" />
-        <di:waypoint x="5260" y="257" />
-        <di:waypoint x="5260" y="300" />
+        <di:waypoint x="3950" y="213" />
+        <di:waypoint x="3950" y="257" />
+        <di:waypoint x="4270" y="257" />
+        <di:waypoint x="4270" y="300" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_0ggdw7l_di" emnElement="Flow_0ggdw7l">
-        <di:waypoint x="5260" y="420" />
-        <di:waypoint x="5260" y="440" />
-        <di:waypoint x="5500" y="440" />
-        <di:waypoint x="5500" y="460" />
+        <di:waypoint x="4270" y="420" />
+        <di:waypoint x="4270" y="440" />
+        <di:waypoint x="4510" y="440" />
+        <di:waypoint x="4510" y="460" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_01nercz_di" emnElement="Flow_01nercz">
+        <di:waypoint x="1680" y="420" />
+        <di:waypoint x="1680" y="440" />
+        <di:waypoint x="1920" y="440" />
+        <di:waypoint x="1920" y="460" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_1rrv42c_di" emnElement="Flow_1rrv42c">
+        <di:waypoint x="1680" y="420" />
+        <di:waypoint x="1680" y="440" />
+        <di:waypoint x="2160" y="440" />
+        <di:waypoint x="2160" y="460" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_07w9m7h_di" emnElement="Flow_07w9m7h">
+        <di:waypoint x="1920" y="460" />
+        <di:waypoint x="1920" y="440" />
+        <di:waypoint x="2460" y="440" />
+        <di:waypoint x="2460" y="420" />
       </emndi:EMNEdge>
       <emndi:EMNEdge id="Association_0mbn4rh_di" emnElement="Association_0mbn4rh">
-        <di:waypoint x="3770" y="420" />
-        <di:waypoint x="3770" y="475" />
+        <di:waypoint x="3080" y="420" />
+        <di:waypoint x="3080" y="475" />
       </emndi:EMNEdge>
-      <emndi:EMNEdge id="Association_1oh6l5j_di" emnElement="Association_1oh6l5j">
-        <di:waypoint x="4340" y="420" />
-        <di:waypoint x="4340" y="475" />
+      <emndi:EMNEdge id="Flow_106yz6d_di" emnElement="Flow_106yz6d">
+        <di:waypoint x="3370" y="420" />
+        <di:waypoint x="3370" y="440" />
+        <di:waypoint x="3620" y="440" />
+        <di:waypoint x="3620" y="460" />
       </emndi:EMNEdge>
     </emndi:EMNPlane>
   </emndi:EMNDiagram>
