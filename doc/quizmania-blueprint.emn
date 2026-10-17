@@ -1169,25 +1169,25 @@
     </emn:eventType>
     <emn:eventType id="RoundScoredEvent" name="RoundScoredEvent">
       <emn:schema schemaFormat="application/schema+json">{
-        "$id": "RoundScoredEvent",
-        "allOf": [
-        {
-        "$ref": "GameEvent"
-        },
-        {
-        "type": "object",
-        "properties": {
+  "$id": "RoundScoredEvent",
+  "allOf": [
+    {
+      "$ref": "GameEvent"
+    },
+    {
+      "type": "object",
+      "properties": {
         "gameRoundId": {
-        "$ref": "GameRoundId",
-        "x-emn-tag-key": "gameRoundId"
+          "$ref": "GameRoundId",
+          "x-emn-tag-key": "gameRoundId"
         }
-        },
-        "required": [
+      },
+      "required": [
         "gameRoundId"
-        ]
-        }
-        ]
-        }</emn:schema>
+      ]
+    }
+  ]
+}</emn:schema>
     </emn:eventType>
     <emn:eventType id="RoundClosedEvent" name="RoundClosedEvent">
       <emn:schema schemaFormat="application/schema+json">{
@@ -2292,6 +2292,12 @@
     <emn:informationFlowType id="InformationFlowType_07pzgwv" name="InformationFlow" sourceRef="StartGameCommand" targetRef="QuestionAskedEvent" />
     <emn:informationFlowType id="InformationFlowType_0ayrvph" name="InformationFlow" sourceRef="RoundStartedEvent" targetRef="OpenQuestion" />
     <emn:informationFlowType id="InformationFlowType_0q64fj4" name="InformationFlow" sourceRef="CloseQuestionCommand" targetRef="QuestionScoredEvent" />
+    <emn:eventSequenceType id="EventSequenceType_0omvt3q" name="Played Question">
+      <emn:eventTypeRef>QuestionAskedEvent</emn:eventTypeRef>
+      <emn:eventTypeRef>QuestionAnsweredEvent</emn:eventTypeRef>
+      <emn:eventTypeRef>QuestionClosedEvent</emn:eventTypeRef>
+      <emn:eventTypeRef>QuestionScoredEvent</emn:eventTypeRef>
+    </emn:eventSequenceType>
   </emn:types>
   <emn:timeline id="timeline_1" name="Timeline">
     <emn:laneSet id="lanes_1">
@@ -2321,7 +2327,6 @@
       <emn:conceptLaneSet>
         <emn:conceptLane id="ConceptLane_0h6eawq" name="Concept">
           <emn:flowNodeRef>Event_0wjb7jl</emn:flowNodeRef>
-          <emn:flowNodeRef>Event_0munu7e</emn:flowNodeRef>
           <emn:flowNodeRef>Event_14cxu6k</emn:flowNodeRef>
           <emn:flowNodeRef>Event_11cno4u</emn:flowNodeRef>
           <emn:flowNodeRef>Event_1ni18xa</emn:flowNodeRef>
@@ -2330,6 +2335,7 @@
           <emn:flowNodeRef>Event_04b1upt</emn:flowNodeRef>
           <emn:flowNodeRef>Event_1ltl9h9</emn:flowNodeRef>
           <emn:flowNodeRef>Event_1li1sfm</emn:flowNodeRef>
+          <emn:flowNodeRef>Event_0munu7e</emn:flowNodeRef>
         </emn:conceptLane>
       </emn:conceptLaneSet>
     </emn:laneSet>
@@ -2376,10 +2382,10 @@
         <emn:flowNodeRef>Query_0o0kkyc</emn:flowNodeRef>
         <emn:flowNodeRef>View_03q8ig7</emn:flowNodeRef>
       </emn:slice>
-      <emn:slice id="Slice_0hzvhds" name="Command Slice">
+      <emn:slice id="Slice_0hzvhds" name="Ask Next Question">
         <emn:flowNodeRef>Command_1701zqp</emn:flowNodeRef>
-        <emn:flowNodeRef>Event_0munu7e</emn:flowNodeRef>
         <emn:flowNodeRef>Event_14cxu6k</emn:flowNodeRef>
+        <emn:flowNodeRef>Event_0munu7e</emn:flowNodeRef>
       </emn:slice>
     </emn:sliceSet>
     <emn:view id="View_051r73g" typeRef="ViewType_0203j24" />
@@ -2630,9 +2636,9 @@
     </emn:command>
     <emn:event id="Event_0munu7e" typeRef="RoundScoredEvent">
       <emn:value>{
-        "gameId": "game1",
-        "gameRoundId": "round1"
-        }</emn:value>
+  "gameId": "game1",
+  "gameRoundId": "round2"
+}</emn:value>
     </emn:event>
     <emn:informationFlow id="Flow_1ri4md9" typeRef="InformationFlowType_111cc3l" sourceRef="Command_1701zqp" targetRef="Event_0munu7e" />
     <emn:informationFlow id="Flow_1dydqns" typeRef="InformationFlowType_0xfxfkq" sourceRef="View_03q8ig7" targetRef="Command_1701zqp" />
@@ -2692,8 +2698,8 @@
           "secondsToAnswer": 30
           },
           "questions": [
-          "choice01",
-          "choice02"
+          "freeinput01",
+          "freeinput02"
           ]
           }
           ]
@@ -2721,8 +2727,8 @@
           "secondsToAnswer": 30
           },
           "questions": [
-          "choice01",
-          "choice02"
+          "freeinput01",
+          "freeinput02"
           ]
           }
           ]
@@ -2767,8 +2773,8 @@
           "secondsToAnswer": 30
           },
           "questions": [
-          "choice01",
-          "choice02"
+          "freeinput01",
+          "freeinput02"
           ]
           }
           ]
@@ -2823,8 +2829,8 @@
           "secondsToAnswer": 30
           },
           "questions": [
-          "choice01",
-          "choice02"
+          "freeinput01",
+          "freeinput02"
           ]
           }
           ]
@@ -2879,8 +2885,8 @@
           "secondsToAnswer": 30
           },
           "questions": [
-          "choice01",
-          "choice02"
+          "freeinput01",
+          "freeinput02"
           ]
           }
           ]
@@ -2918,8 +2924,8 @@
           "secondsToAnswer": 30
           },
           "questions": [
-          "choice01",
-          "choice02"
+          "freeinput01",
+          "freeinput02"
           ]
           }</emn:value>
       </emn:event>
@@ -2933,16 +2939,10 @@
           "questionTimestamp": "2026-01-01T10:00:00Z",
           "timeToAnswer": 30000,
           "question": {
-          "id": "choice01",
-          "type": "CHOICE",
+          "id": "freeinput01",
+          "type": "FREE_INPUT",
           "phrase": "How many Nazgul are there?",
-          "correctAnswer": "9",
-          "answerOptions": [
-          "3",
-          "7",
-          "9",
-          "42"
-          ]
+          "correctAnswer": "9"
           },
           "gameRoundId": "round1",
           "eligiblePlayerIds": [
@@ -2972,8 +2972,8 @@
           "secondsToAnswer": 30
           },
           "questions": [
-          "choice01",
-          "choice02"
+          "freeinput01",
+          "freeinput02"
           ]
           }
           ]
@@ -3004,8 +3004,8 @@
           "secondsToAnswer": 30
           },
           "questions": [
-          "choice01",
-          "choice02"
+          "freeinput01",
+          "freeinput02"
           ]
           }</emn:value>
       </emn:event>
@@ -3019,8 +3019,8 @@
           "questionTimestamp": "2026-01-01T10:00:00Z",
           "timeToAnswer": 30000,
           "question": {
-          "id": "choice01",
-          "type": "CHOICE",
+          "id": "freeinput01",
+          "type": "FREE_INPUT",
           "phrase": "How many Nazgul are there?",
           "correctAnswer": "9",
           "answerOptions": [
@@ -3056,8 +3056,8 @@
           "secondsToAnswer": 30
           },
           "questions": [
-          "choice01",
-          "choice02"
+          "freeinput01",
+          "freeinput02"
           ]
           }
           ]
@@ -3098,51 +3098,51 @@
   </emn:specification>
   <emn:eventSequenceDefinition id="EventSequenceDefinition_0a9dx4h" typeRef="EventSequenceType_started_round_two_players">
     <emn:variableDefinition name="GAME_ID">game1</emn:variableDefinition>
-    <emn:event id="Event_0uszgdg" typeRef="GameCreatedEvent">
+    <emn:event id="Event_05zfyc9" typeRef="GameCreatedEvent">
       <emn:value>{
-        "gameId": "${GAME_ID}",
-        "name": "My Game",
-        "creator": "Christian",
-        "moderator": "Christian",
-        "config": {
-        "maxPlayers": 10,
-        "questionSetId": "e2e_collective"
-        },
-        "rounds": [
-        {
-        "name": "Round 1",
-        "roundConfig": {
+  "gameId": "${GAME_ID}",
+  "name": "My Game",
+  "creator": "Christian",
+  "moderator": "Christian",
+  "config": {
+    "maxPlayers": 10,
+    "questionSetId": "e2e_collective"
+  },
+  "rounds": [
+    {
+      "name": "Round 1",
+      "roundConfig": {
         "useBuzzer": false,
         "secondsToAnswer": 30
-        },
-        "questions": [
-        "choice01",
-        "choice02"
-        ]
-        }
-        ]
-        }</emn:value>
+      },
+      "questions": [
+        "freeinput01",
+        "freeinput02"
+      ]
+    }
+  ]
+}</emn:value>
     </emn:event>
-    <emn:event id="Event_05okg5n" typeRef="PlayerJoinedGameEvent">
+    <emn:event id="Event_0smh9fi" typeRef="PlayerJoinedGameEvent">
       <emn:value>{
         "gameId": "${GAME_ID}",
         "username": "Patrick",
         "gamePlayerId": "player1"
         }</emn:value>
     </emn:event>
-    <emn:event id="Event_1jo7hfy" typeRef="PlayerJoinedGameEvent">
+    <emn:event id="Event_05ut2ae" typeRef="PlayerJoinedGameEvent">
       <emn:value>{
         "gameId": "${GAME_ID}",
         "username": "Simon",
         "gamePlayerId": "player2"
         }</emn:value>
     </emn:event>
-    <emn:event id="Event_15wseek" typeRef="GameStartedEvent">
+    <emn:event id="Event_1rlfuo6" typeRef="GameStartedEvent">
       <emn:value>{
         "gameId": "${GAME_ID}"
         }</emn:value>
     </emn:event>
-    <emn:event id="Event_1uvnasy" typeRef="RoundStartedEvent">
+    <emn:event id="Event_0ikjyxp" typeRef="RoundStartedEvent">
       <emn:value>{
         "gameId": "${GAME_ID}",
         "gameRoundId": "round1",
@@ -3153,8 +3153,8 @@
         "secondsToAnswer": 30
         },
         "questions": [
-        "choice01",
-        "choice02"
+        "freeinput01",
+        "freeinput02"
         ]
         }</emn:value>
     </emn:event>
@@ -3174,11 +3174,10 @@
           "eligiblePlayerIds": ["player1", "player2"],
           "questionTimestamp": "2026-01-01T10:00:00Z",
           "question":   {
-          "id": "choice_01",
-          "type": "CHOICE",
+          "id": "freeinput01",
+          "type": "FREE_INPUT",
           "phrase": "How many Nazgul are there?",
-          "correctAnswer": "9",
-          "answerOptions": ["3", "7", "9", "42"]
+          "correctAnswer": "9"
           }
           }</emn:value>
       </emn:event>
@@ -3202,7 +3201,7 @@
           "gamePlayerId": "player1",
           "playerAnswerId": "answer1.1",
           "answer": "Berlin",
-          "timeToAnswer": 2
+          "timeToAnswer": 0
           }</emn:value>
       </emn:event>
     </emn:then>
@@ -3222,11 +3221,10 @@
           "eligiblePlayerIds": ["player1", "player2"],
           "questionTimestamp": "2026-01-01T10:00:00Z",
           "question":   {
-          "id": "choice_01",
-          "type": "CHOICE",
+          "id": "freeinput01",
+          "type": "FREE_INPUT",
           "phrase": "How many Nazgul are there?",
-          "correctAnswer": "9",
-          "answerOptions": ["3", "7", "9", "42"]
+          "correctAnswer": "9"
           }
           }</emn:value>
       </emn:event>
@@ -3282,15 +3280,14 @@
           "eligiblePlayerIds": ["player1", "player2"],
           "questionTimestamp": "2026-01-01T10:00:00Z",
           "question":   {
-          "id": "choice_01",
-          "type": "CHOICE",
+          "id": "freeinput01",
+          "type": "FREE_INPUT",
           "phrase": "How many Nazgul are there?",
-          "correctAnswer": "9",
-          "answerOptions": ["3", "7", "9", "42"]
+          "correctAnswer": "9"
           }
           }</emn:value>
       </emn:event>
-      <emn:event id="Event_09m730p" typeRef="QuestionAnsweredEvent">
+      <emn:event id="Event_09yuqf5" typeRef="QuestionAnsweredEvent">
         <emn:value>{
           "gameId": "game1",
           "gameQuestionId": "gameQuestion1",
@@ -3316,17 +3313,126 @@
           "gameQuestionId": "gameQuestion1"
           }</emn:value>
       </emn:event>
-      <emn:event id="Event_06ecl02" typeRef="QuestionScoredEvent">
+    </emn:then>
+  </emn:specification>
+  <emn:specification id="Specification_ask_first_question" name="Ask first question" sliceRef="Slice_0hzvhds">
+    <emn:given id="Specification_0h9h5tx_given" stateName="Started game">
+      <emn:eventSequence id="EventSequence_1nbhb5c" definitionRef="EventSequenceDefinition_0a9dx4h" />
+    </emn:given>
+    <emn:when id="Specification_0h9h5tx_when">
+      <emn:command id="Command_10vvm54" typeRef="AskNextQuestionCommand">
+        <emn:value>{
+        "gameId": "game1"
+        }</emn:value>
+      </emn:command>
+    </emn:when>
+    <emn:then id="Specification_0h9h5tx_then">
+      <emn:event id="Event_0ocekd9" typeRef="QuestionAskedEvent">
         <emn:value>{
           "gameId": "game1",
           "gameQuestionId": "gameQuestion1",
-          "points": {
-          "player1": 10
+          "roundNumber": 1,
+          "roundQuestionNumber": 1,
+          "questionMode": "COLLECTIVE",
+          "timeToAnswer": 30000,
+          "gameRoundId": "round1",
+          "eligiblePlayerIds": ["player1", "player2"],
+          "questionTimestamp": "2026-01-01T10:00:00Z",
+          "question":   {
+          "id": "freeinput01",
+          "type": "FREE_INPUT",
+          "phrase": "How many Nazgul are there?",
+          "correctAnswer": "9"
           }
           }</emn:value>
       </emn:event>
     </emn:then>
   </emn:specification>
+  <emn:specification id="Specification_ask_second_question" name="Ask second question" sliceRef="Slice_0hzvhds">
+    <emn:given id="Specification_0nst4s0_given" stateName="Started game with one answered question">
+      <emn:eventSequence id="EventSequence_0hevczj" definitionRef="EventSequenceDefinition_0a9dx4h" />
+      <emn:eventSequence id="EventSequence_0ujv2w1" definitionRef="EventSequenceDefinition_1w0zgvf" />
+    </emn:given>
+    <emn:when id="Specification_0nst4s0_when">
+      <emn:command id="Command_1gh3wvv" typeRef="AskNextQuestionCommand">
+        <emn:value>{
+        "gameId": "game1"
+        }</emn:value>
+      </emn:command>
+    </emn:when>
+    <emn:then id="Specification_0nst4s0_then">
+      <emn:event id="Event_1mf7ma8" typeRef="QuestionAskedEvent">
+        <emn:value>{
+          "gameId": "game1",
+          "gameQuestionId": "gameQuestion1",
+          "roundNumber": 1,
+          "roundQuestionNumber": 2,
+          "questionMode": "COLLECTIVE",
+          "timeToAnswer": 30000,
+          "gameRoundId": "round1",
+          "eligiblePlayerIds": ["player1", "player2"],
+          "questionTimestamp": "2026-01-01T10:00:00Z",
+          "question":   {
+          "id": "freeinput02",
+          "type": "FREE_INPUT",
+          "phrase": "What is the capital of Germany?",
+          "correctAnswer": "Berlin"
+          }
+          }</emn:value>
+      </emn:event>
+    </emn:then>
+  </emn:specification>
+  <emn:eventSequenceDefinition id="EventSequenceDefinition_1w0zgvf" typeRef="EventSequenceType_0omvt3q">
+    <emn:variableDefinition name="GAME_ID">game1</emn:variableDefinition>
+    <emn:variableDefinition name="GAME_QUESTION_ID">gameQuestion1</emn:variableDefinition>
+    <emn:event id="Event_1pbe9kc" typeRef="QuestionAskedEvent">
+      <emn:value>{
+  "gameId": "${GAME_ID}",
+  "gameQuestionId": "${GAME_QUESTION_ID}",
+  "roundNumber": 1,
+  "roundQuestionNumber": 1,
+  "questionMode": "COLLECTIVE",
+  "timeToAnswer": 30,
+  "gameRoundId": "round1",
+  "eligiblePlayerIds": [
+    "player1",
+    "player2"
+  ],
+  "questionTimestamp": "2026-01-01T10:00:00Z",
+  "question": {
+    "id": "freeinput01",
+    "type": "FREE_INPUT",
+    "phrase": "How many Nazgul are there?",
+    "correctAnswer": "9"
+  }
+}</emn:value>
+    </emn:event>
+    <emn:event id="Event_1ygirjf" typeRef="QuestionAnsweredEvent">
+      <emn:value>{
+  "gameId": "${GAME_ID}",
+  "gameQuestionId": "${GAME_QUESTION_ID}",
+  "gamePlayerId": "player1",
+  "playerAnswerId": "answer1.1",
+  "answer": "9",
+  "timeToAnswer": 2
+}</emn:value>
+    </emn:event>
+    <emn:event id="Event_1do0xzm" typeRef="QuestionClosedEvent">
+      <emn:value>{
+  "gameId": "${GAME_ID}",
+  "gameQuestionId": "${GAME_QUESTION_ID}"
+}</emn:value>
+    </emn:event>
+    <emn:event id="Event_088a0hl" typeRef="QuestionScoredEvent">
+      <emn:value>{
+  "gameId": "${GAME_ID}",
+  "gameQuestionId": "${GAME_QUESTION_ID}",
+  "points": {
+    "gamePlayer1": 10
+  }
+}</emn:value>
+    </emn:event>
+  </emn:eventSequenceDefinition>
   <emndi:EMNDiagram id="EMNDiagram_1">
     <emndi:EMNPlane id="EMNPlane_1" emnElement="timeline_1">
       <emndi:EMNShape id="ConceptLane_0h6eawq_di" emnElement="ConceptLane_0h6eawq" isHorizontal="true">
@@ -3337,6 +3443,13 @@
       </emndi:EMNShape>
       <emndi:EMNShape id="triggerLane_1_di" emnElement="triggerLane_1" isHorizontal="true">
         <dc:Bounds x="200" y="105" width="6030" height="175" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_0hzvhds_di" emnElement="Slice_0hzvhds">
+        <dc:Bounds x="4120" y="72" width="570" height="555" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_0xm0e5y_di" emnElement="Slice_0xm0e5y">
+        <dc:Bounds x="3800" y="72" width="300" height="555" />
       </emndi:EMNShape>
       <emndi:EMNShape id="Slice_03d12ne_di" emnElement="Slice_03d12ne">
         <dc:Bounds x="2950" y="72" width="810" height="555" />
@@ -3367,36 +3480,50 @@
         <dc:Bounds x="250" y="72" width="300" height="555" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
-      <emndi:EMNShape id="Event_0wjb7jl_di" emnElement="Event_0wjb7jl">
-        <dc:Bounds x="3520" y="460" width="200" height="120" />
-        <emndi:EMNLabel />
+      <emndi:EMNShape id="Specification_0nst4s0_di" emnElement="Specification_ask_second_question">
+        <dc:Bounds x="4120" y="1305" width="570" height="550" />
       </emndi:EMNShape>
-      <emndi:EMNShape id="Slice_0hzvhds_di" emnElement="Slice_0hzvhds">
-        <dc:Bounds x="4120" y="72" width="570" height="555" />
+      <emndi:EMNShape id="Specification_0nst4s0_given_di" emnElement="Specification_0nst4s0_given">
+        <dc:Bounds x="4130" y="1345" width="550" height="160" />
       </emndi:EMNShape>
-      <emndi:EMNShape id="Slice_0xm0e5y_di" emnElement="Slice_0xm0e5y">
-        <dc:Bounds x="3800" y="72" width="300" height="555" />
+      <emndi:EMNShape id="EventSequence_0hevczj_di" emnElement="EventSequence_0hevczj">
+        <dc:Bounds x="4170" y="1370" width="200" height="120" />
       </emndi:EMNShape>
-      <emndi:EMNShape id="Query_0o0kkyc_di" emnElement="Query_0o0kkyc">
-        <dc:Bounds x="3850" y="300" width="200" height="120" />
-        <emndi:EMNLabel />
+      <emndi:EMNShape id="EventSequence_0ujv2w1_di" emnElement="EventSequence_0ujv2w1">
+        <dc:Bounds x="4420" y="1370" width="200" height="120" />
       </emndi:EMNShape>
-      <emndi:EMNShape id="View_03q8ig7_di" emnElement="View_03q8ig7">
-        <dc:Bounds x="3930" y="173" width="40" height="40" />
-        <emndi:EMNLabel>
-          <dc:Bounds x="3938" y="155" width="24" height="14" />
-        </emndi:EMNLabel>
+      <emndi:EMNShape id="Specification_0nst4s0_when_di" emnElement="Specification_0nst4s0_when">
+        <dc:Bounds x="4130" y="1515" width="550" height="160" />
       </emndi:EMNShape>
-      <emndi:EMNShape id="Command_1701zqp_di" emnElement="Command_1701zqp">
-        <dc:Bounds x="4170" y="300" width="200" height="120" />
-        <emndi:EMNLabel />
+      <emndi:EMNShape id="Command_1gh3wvv_di" emnElement="Command_1gh3wvv">
+        <dc:Bounds x="4170" y="1535" width="200" height="120" />
       </emndi:EMNShape>
-      <emndi:EMNShape id="Event_0munu7e_di" emnElement="Event_0munu7e">
-        <dc:Bounds x="4170" y="460" width="200" height="120" />
-        <emndi:EMNLabel />
+      <emndi:EMNShape id="Specification_0nst4s0_then_di" emnElement="Specification_0nst4s0_then">
+        <dc:Bounds x="4130" y="1685" width="550" height="160" />
       </emndi:EMNShape>
-      <emndi:EMNShape id="Event_14cxu6k_di" emnElement="Event_14cxu6k">
-        <dc:Bounds x="4410" y="460" width="200" height="120" />
+      <emndi:EMNShape id="Event_1mf7ma8_di" emnElement="Event_1mf7ma8">
+        <dc:Bounds x="4170" y="1710" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_0h9h5tx_di" emnElement="Specification_ask_first_question">
+        <dc:Bounds x="4120" y="727" width="570" height="550" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_0h9h5tx_given_di" emnElement="Specification_0h9h5tx_given">
+        <dc:Bounds x="4130" y="767" width="550" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="EventSequence_1nbhb5c_di" emnElement="EventSequence_1nbhb5c">
+        <dc:Bounds x="4170" y="790" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_0h9h5tx_when_di" emnElement="Specification_0h9h5tx_when">
+        <dc:Bounds x="4130" y="937" width="550" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_10vvm54_di" emnElement="Command_10vvm54">
+        <dc:Bounds x="4170" y="957" width="200" height="120" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_0h9h5tx_then_di" emnElement="Specification_0h9h5tx_then">
+        <dc:Bounds x="4130" y="1107" width="550" height="160" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0ocekd9_di" emnElement="Event_0ocekd9">
+        <dc:Bounds x="4170" y="1130" width="200" height="120" />
       </emndi:EMNShape>
       <emndi:EMNShape id="Specification_1ip8kz5_di" emnElement="Specification_question_closed_two_answers">
         <dc:Bounds x="2950" y="685" width="550" height="715" />
@@ -3410,7 +3537,9 @@
       <emndi:EMNShape id="Event_1ov8cg3_di" emnElement="Event_1ov8cg3">
         <dc:Bounds x="3220" y="750" width="200" height="120" />
       </emndi:EMNShape>
-
+      <emndi:EMNShape id="Event_09yuqf5_di" emnElement="Event_09yuqf5">
+        <dc:Bounds x="2990" y="900" width="200" height="120" />
+      </emndi:EMNShape>
       <emndi:EMNShape id="Specification_1ip8kz5_when_di" emnElement="Specification_1ip8kz5_when">
         <dc:Bounds x="2960" y="1060" width="530" height="160" />
       </emndi:EMNShape>
@@ -3423,10 +3552,6 @@
       </emndi:EMNShape>
       <emndi:EMNShape id="Event_0611ny9_di" emnElement="Event_0611ny9">
         <dc:Bounds x="2990" y="1250" width="200" height="120" />
-        <emndi:EMNLabel />
-      </emndi:EMNShape>
-      <emndi:EMNShape id="Event_06ecl02_di" emnElement="Event_06ecl02">
-        <dc:Bounds x="3220" y="1250" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Specification_1cu2sac_di" emnElement="Specification_answered_twice">
@@ -3608,31 +3733,31 @@
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Specification_1ymg4bi_di" emnElement="Specification_player_joins_game_twice">
-        <dc:Bounds x="890" y="1295" width="300" height="695" />
+        <dc:Bounds x="890" y="1295" width="300" height="705" />
       </emndi:EMNShape>
       <emndi:EMNShape id="Specification_1ymg4bi_given_di" emnElement="Specification_1ymg4bi_given">
-        <dc:Bounds x="900" y="1335" width="280" height="305" />
+        <dc:Bounds x="900" y="1335" width="280" height="315" />
       </emndi:EMNShape>
       <emndi:EMNShape id="Event_0n04g6w_di" emnElement="Event_0n04g6w">
-        <dc:Bounds x="940" y="1350" width="200" height="120" />
+        <dc:Bounds x="930" y="1360" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Event_1203ni7_di" emnElement="Event_1203ni7">
-        <dc:Bounds x="940" y="1500" width="200" height="120" />
+        <dc:Bounds x="930" y="1490" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Specification_1ymg4bi_when_di" emnElement="Specification_1ymg4bi_when">
-        <dc:Bounds x="900" y="1650" width="280" height="160" />
+        <dc:Bounds x="900" y="1660" width="280" height="160" />
       </emndi:EMNShape>
       <emndi:EMNShape id="Command_0dsgifh_di" emnElement="Command_0dsgifh">
-        <dc:Bounds x="940" y="1670" width="200" height="120" />
+        <dc:Bounds x="940" y="1680" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Specification_1ymg4bi_then_di" emnElement="Specification_1ymg4bi_then">
-        <dc:Bounds x="900" y="1820" width="280" height="160" />
+        <dc:Bounds x="900" y="1830" width="280" height="160" />
       </emndi:EMNShape>
       <emndi:EMNShape id="Error_11pma4m_di" emnElement="Error_11pma4m">
-        <dc:Bounds x="940" y="1840" width="200" height="120" />
+        <dc:Bounds x="940" y="1850" width="200" height="120" />
         <emndi:EMNLabel />
       </emndi:EMNShape>
       <emndi:EMNShape id="Specification_1b8bhtp_di" emnElement="Specification_player_joins">
@@ -3770,6 +3895,31 @@
       <emndi:EMNShape id="Event_1li1sfm_di" emnElement="Event_1li1sfm">
         <dc:Bounds x="3270" y="460" width="200" height="120" />
         <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0wjb7jl_di" emnElement="Event_0wjb7jl">
+        <dc:Bounds x="3520" y="460" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Query_0o0kkyc_di" emnElement="Query_0o0kkyc">
+        <dc:Bounds x="3850" y="300" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="View_03q8ig7_di" emnElement="View_03q8ig7">
+        <dc:Bounds x="3930" y="173" width="40" height="40" />
+        <emndi:EMNLabel>
+          <dc:Bounds x="3938" y="155" width="24" height="14" />
+        </emndi:EMNLabel>
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_1701zqp_di" emnElement="Command_1701zqp">
+        <dc:Bounds x="4170" y="300" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_0munu7e_di" emnElement="Event_0munu7e">
+        <dc:Bounds x="4170" y="460" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_14cxu6k_di" emnElement="Event_14cxu6k">
+        <dc:Bounds x="4410" y="460" width="200" height="120" />
       </emndi:EMNShape>
       <emndi:EMNShape id="TextAnnotation_1frfzwi_di" emnElement="TextAnnotation_1frfzwi">
         <dc:Bounds x="3030" y="475" width="160" height="90" />
@@ -3943,15 +4093,15 @@
         <di:waypoint x="2460" y="440" />
         <di:waypoint x="2460" y="420" />
       </emndi:EMNEdge>
-      <emndi:EMNEdge id="Association_0mbn4rh_di" emnElement="Association_0mbn4rh">
-        <di:waypoint x="3080" y="420" />
-        <di:waypoint x="3080" y="475" />
-      </emndi:EMNEdge>
       <emndi:EMNEdge id="Flow_106yz6d_di" emnElement="Flow_106yz6d">
         <di:waypoint x="3370" y="420" />
         <di:waypoint x="3370" y="440" />
         <di:waypoint x="3620" y="440" />
         <di:waypoint x="3620" y="460" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Association_0mbn4rh_di" emnElement="Association_0mbn4rh">
+        <di:waypoint x="3080" y="420" />
+        <di:waypoint x="3080" y="475" />
       </emndi:EMNEdge>
     </emndi:EMNPlane>
   </emndi:EMNDiagram>

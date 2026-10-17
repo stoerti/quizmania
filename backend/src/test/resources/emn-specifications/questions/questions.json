@@ -12,5 +12,17 @@
     "phrase": "What is the capital of Germany?",
     "correctAnswer": "Berlin",
     "answerOptions": ["Hamburg", "Berlin", "Munich", "Frankfurt"]
+  },
+  {
+    "id": "freeinput01",
+    "type": "FREE_INPUT",
+    "phrase": "How many Nazgul are there?",
+    "correctAnswer": "9"
+  },
+  {
+    "id": "freeinput02",
+    "type": "FREE_INPUT",
+    "phrase": "What is the capital of Germany?",
+    "correctAnswer": "Berlin"
   }
 ]

@@ -9,8 +9,8 @@
         "secondsToAnswer": 30
       },
       "questions": [
-        "choice01",
-        "choice02"
+        "freeinput01",
+        "freeinput02"
       ]
     }
   ]
