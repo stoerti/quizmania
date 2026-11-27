@@ -1,0 +1,17 @@
+{
+  "id": "e2e_buzzer",
+  "name": "EMN Buzzer Questions",
+  "rounds": [
+    {
+      "name": "Round 1",
+      "roundConfig": {
+        "useBuzzer": true,
+        "secondsToAnswer": 30
+      },
+      "questions": [
+        "freeinput01",
+        "freeinput02"
+      ]
+    }
+  ]
+}
