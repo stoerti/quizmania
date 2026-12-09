@@ -296,5 +296,13 @@ class QuestionFixtures {
         correctAnswer = "100"
       )
     }
+
+    fun roundRobinQuestion(questionId: QuestionId = UUID.randomUUID().toString()): RoundRobinQuestion {
+      return RoundRobinQuestion(
+        id = questionId,
+        phrase = "Name a country",
+        answerOptions = listOf("Germany", "France", "Spain", "Austria", "Belgium", "Italy", "Netherlands", "Portugal"),
+      )
+    }
   }
 }

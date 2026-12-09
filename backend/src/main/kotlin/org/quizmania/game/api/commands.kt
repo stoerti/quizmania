@@ -72,6 +72,26 @@ data class AnswerQuestionCommand(
     val answerTimestamp: Instant,
 ): GameCommand
 
+data class StartRoundRobinQuestionCommand(
+  @TargetEntityId
+  override val gameId: GameId,
+  val gameQuestionId: GameQuestionId,
+  val moderatorUsername: String,
+  val playerOrder: List<GamePlayerId>,
+) : GameCommand
+
+enum class RoundRobinTurnOutcome { ACCEPT_ANSWER, ELIMINATE }
+
+data class ResolveRoundRobinTurnCommand(
+  @TargetEntityId
+  override val gameId: GameId,
+  val gameQuestionId: GameQuestionId,
+  val moderatorUsername: String,
+  val turnNumber: Int,
+  val outcome: RoundRobinTurnOutcome,
+  val answerId: String? = null,
+) : GameCommand
+
 data class OverrideAnswerCommand(
     @TargetEntityId
     override val gameId: UUID,

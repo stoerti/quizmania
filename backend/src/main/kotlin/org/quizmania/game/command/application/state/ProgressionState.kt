@@ -7,6 +7,7 @@ import org.axonframework.extension.spring.stereotype.EventSourced
 import org.quizmania.game.api.*
 import org.quizmania.question.api.Question
 import org.quizmania.question.api.QuestionId
+import org.quizmania.question.api.QuestionType
 import java.time.Instant
 import java.util.UUID
 
@@ -148,18 +149,30 @@ data class ProgressionState private constructor(
     round: RoundStartedEvent,
     index: Int,
     prepared: PreparedQuestion,
-  ): QuestionAskedEvent = QuestionAskedEvent(
-    gameId = game.gameId,
-    gameQuestionId = prepared.gameQuestionId,
-    roundNumber = round.roundNumber,
-    roundQuestionNumber = index + 1,
-    questionMode = if (round.roundConfig.useBuzzer) GameQuestionMode.BUZZER else GameQuestionMode.COLLECTIVE,
-    questionTimestamp = prepared.askedAt,
-    timeToAnswer = round.roundConfig.secondsToAnswer * 1000,
-    question = prepared.question,
-    gameRoundId = round.gameRoundId,
-    eligiblePlayerIds = game.activePlayerIds,
-  )
+  ): QuestionAskedEvent {
+    if (prepared.question.type == QuestionType.ROUND_ROBIN) {
+      if (game.moderatorUsername == null)
+        throw InvalidConfigProblem(game.gameId, "Round-robin questions require a moderator")
+      if (game.activePlayerIds.size < QuestionType.ROUND_ROBIN.minPlayers)
+        throw InvalidConfigProblem(game.gameId, "Round-robin questions require at least two players")
+    }
+    return QuestionAskedEvent(
+      gameId = game.gameId,
+      gameQuestionId = prepared.gameQuestionId,
+      roundNumber = round.roundNumber,
+      roundQuestionNumber = index + 1,
+      questionMode = when {
+        prepared.question.type == QuestionType.ROUND_ROBIN -> GameQuestionMode.ROUND_ROBIN
+        round.roundConfig.useBuzzer -> GameQuestionMode.BUZZER
+        else -> GameQuestionMode.COLLECTIVE
+      },
+      questionTimestamp = prepared.askedAt,
+      timeToAnswer = round.roundConfig.secondsToAnswer * 1000,
+      question = prepared.question,
+      gameRoundId = round.gameRoundId,
+      eligiblePlayerIds = game.activePlayerIds,
+    )
+  }
 
   companion object {
     @JvmStatic

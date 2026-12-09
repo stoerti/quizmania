@@ -86,6 +86,13 @@ class BaseThenStage : Stage<BaseThenStage>() {
     }
   }
 
+  fun `the current question is still open`() = step {
+    val questionClosed = gameEventsController.getGameEvents(gameId.toString(), 0).body!!
+      .filter { it.eventType == "QuestionClosedEvent" }
+      .any { it.payload.contains(gameQuestionId.toString()) }
+    assertThat(questionClosed).isFalse()
+  }
+
   fun `the current question has no answers`() = step {
     assertThat(questionEvents("QuestionAnsweredEvent")).isEmpty()
   }

@@ -19,6 +19,7 @@ sealed interface GameQuestionEvent : GameEvent {
 enum class GameQuestionMode {
   COLLECTIVE,
   BUZZER,
+  ROUND_ROBIN,
 }
 
 data class GameCreatedEvent(
@@ -110,6 +111,23 @@ data class QuestionAnsweredEvent(
   val playerAnswerId: UUID,
   val answer: String,
   val timeToAnswer: Long,
+) : GameQuestionEvent
+
+data class RoundRobinQuestionStartedEvent(
+  @field:EventTag(key = "gameId")
+  override val gameId: GameId,
+  @field:EventTag(key = "gameQuestionId")
+  override val gameQuestionId: GameQuestionId,
+  val playerOrder: List<GamePlayerId>,
+) : GameQuestionEvent
+
+data class RoundRobinPlayerEliminatedEvent(
+  @field:EventTag(key = "gameId")
+  override val gameId: GameId,
+  @field:EventTag(key = "gameQuestionId")
+  override val gameQuestionId: GameQuestionId,
+  val gamePlayerId: GamePlayerId,
+  val turnNumber: Int,
 ) : GameQuestionEvent
 
 data class QuestionAnswerOverriddenEvent(

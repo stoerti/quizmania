@@ -51,7 +51,6 @@ class GameCommandController(
         )
       )
     }
-
     return ResponseEntity.ok(gameId.toString())
   }
 
@@ -146,6 +145,30 @@ class GameCommandController(
     return ResponseEntity.ok().build()
   }
 
+  @PostMapping("/{gameId}/question/{gameQuestionId}/round-robin/start")
+  fun startRoundRobinQuestion(
+    @PathVariable("gameId") gameId: GameId,
+    @PathVariable("gameQuestionId") gameQuestionId: GameQuestionId,
+    @CookieValue(name = "username", defaultValue = "someUser") username: String,
+    @RequestBody request: StartRoundRobinQuestionDto,
+  ): ResponseEntity<Void> {
+    commandGateway.sendAndWait(StartRoundRobinQuestionCommand(gameId, gameQuestionId, username, request.playerOrder))
+    return ResponseEntity.ok().build()
+  }
+
+  @PostMapping("/{gameId}/question/{gameQuestionId}/round-robin/turn")
+  fun resolveRoundRobinTurn(
+    @PathVariable("gameId") gameId: GameId,
+    @PathVariable("gameQuestionId") gameQuestionId: GameQuestionId,
+    @CookieValue(name = "username", defaultValue = "someUser") username: String,
+    @RequestBody request: ResolveRoundRobinTurnDto,
+  ): ResponseEntity<Void> {
+    commandGateway.sendAndWait(ResolveRoundRobinTurnCommand(
+      gameId, gameQuestionId, username, request.turnNumber, request.outcome, request.answerId,
+    ))
+    return ResponseEntity.ok().build()
+  }
+
   @PostMapping("/{gameId}/override-answer")
   fun overrideAnswer(
     @PathVariable("gameId") gameId: UUID,
@@ -224,4 +247,14 @@ data class AnswerOverrideDto(
   val gamePlayerId: GamePlayerId,
   val playerAnswerId: UUID,
   val answer: String
+)
+
+data class StartRoundRobinQuestionDto(
+  val playerOrder: List<GamePlayerId>,
+)
+
+data class ResolveRoundRobinTurnDto(
+  val turnNumber: Int,
+  val outcome: RoundRobinTurnOutcome,
+  val answerId: String? = null,
 )

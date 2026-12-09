@@ -160,10 +160,73 @@ class GameITest : AbstractSpringIntegrationTest() {
       .`user $ receives $ points for the current question`(USERNAME, 15)
   }
 
+  @Test
+  fun `round robin question follows the issue example`() {
+    GIVEN
+      .`a round robin game is created by moderator $`(MODERATOR)
+      .`user $ joins the game`(MAX)
+      .`user $ joins the game`(PAUL)
+      .`user $ joins the game`(JOHN)
+      .`the game starts`()
+      .`the moderator starts round robin in order $`(listOf(MAX, PAUL, JOHN))
+
+    WHEN
+      .`the moderator accepts round robin answer $`("Germany")
+      .`the moderator accepts round robin answer $`("France")
+      .`the moderator accepts round robin answer $`("Spain")
+      .`the moderator accepts round robin answer $`("Netherlands")
+      .`the moderator eliminates the current round robin player`()
+      .`the moderator accepts round robin answer $`("Belgium")
+      .`the moderator accepts round robin answer $`("Austria")
+      .`the moderator eliminates the current round robin player`()
+
+    THEN
+      .`the current question is closed`()
+      .`user $ receives $ points for the current question`(MAX, 25)
+      .`user $ receives $ points for the current question`(JOHN, 10)
+      .`user $ receives $ points for the current question`(PAUL, 5)
+  }
+  lxGqEQ3zr9MslE8dzPkH
+  @Test
+  fun `last round robin player must answer until taking the lead`() {
+    GIVEN
+      .`a round robin game is created by moderator $`(MODERATOR)
+      .`user $ joins the game`(MAX)
+      .`user $ joins the game`(PAUL)
+      .`user $ joins the game`(JOHN)
+      .`the game starts`()
+      .`the moderator starts round robin in order $`(listOf(MAX, PAUL, JOHN))
+
+    WHEN
+      .`the moderator accepts round robin answer $`("Germany")
+      .`the moderator accepts round robin answer $`("France")
+      .`the moderator accepts round robin answer $`("Spain")
+      .`the moderator accepts round robin answer $`("Austria")
+      .`the moderator accepts round robin answer $`("Belgium")
+      .`the moderator accepts round robin answer $`("Italy")
+      .`the moderator eliminates the current round robin player`()
+      .`the moderator eliminates the current round robin player`()
+
+    THEN
+      .`the current question is still open`()
+
+    WHEN
+      .`the moderator accepts round robin answer $`("Netherlands")
+
+    THEN
+      .`the current question is closed`()
+      .`user $ receives $ points for the current question`(JOHN, 25)
+      .`user $ receives $ points for the current question`(MAX, 10)
+      .`user $ receives $ points for the current question`(PAUL, 10)
+  }
+
   companion object {
     private const val USERNAME = "test-user"
     private const val OTHER_USERNAME = "other-test-user"
     private const val MODERATOR = "test-moderator"
     private const val SORTING_ANSWER = "Mercury, Venus, Earth, Mars"
+    private const val MAX = "Max"
+    private const val PAUL = "Paul"
+    private const val JOHN = "John"
   }
 }

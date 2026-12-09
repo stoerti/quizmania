@@ -11,7 +11,8 @@ enum class QuestionType(
     MULTIPLE_CHOICE(1, false),
     FREE_INPUT(1, true),
     ESTIMATE(2, false),
-    SORT(1, false)
+    SORT(1, false),
+    ROUND_ROBIN(2, false)
 }
 
 @JsonTypeInfo(
@@ -25,7 +26,8 @@ enum class QuestionType(
     JsonSubTypes.Type(value = MultipleChoiceQuestion::class, name = "MULTIPLE_CHOICE"),
     JsonSubTypes.Type(value = FreeInputQuestion::class, name = "FREE_INPUT"),
     JsonSubTypes.Type(value = EstimateQuestion::class, name = "ESTIMATE"),
-    JsonSubTypes.Type(value = SortQuestion::class, name = "SORT")
+    JsonSubTypes.Type(value = SortQuestion::class, name = "SORT"),
+    JsonSubTypes.Type(value = RoundRobinQuestion::class, name = "ROUND_ROBIN")
 )
 interface Question {
     val type: QuestionType
@@ -86,3 +88,12 @@ data class SortQuestion(
   override val correctAnswer: String,
   val answerOptions: List<String>
 ) : AbstractQuestion(QuestionType.SORT)
+
+data class RoundRobinQuestion(
+  override val id: QuestionId,
+  override val phrase: String,
+  override val imagePath: String? = null,
+  override val answerImagePath: String? = null,
+  override val correctAnswer: String = "",
+  val answerOptions: List<String>,
+) : AbstractQuestion(QuestionType.ROUND_ROBIN)
