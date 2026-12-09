@@ -1,0 +1,14 @@
+{
+  "id": "e2e_round_robin",
+  "name": "Round Robin E2E",
+  "rounds": [
+    {
+      "name": "Round Robin",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 0
+      },
+      "questions": ["round_robin_eu_members"]
+    }
+  ]
+}
