@@ -186,7 +186,7 @@ class GameITest : AbstractSpringIntegrationTest() {
       .`user $ receives $ points for the current question`(JOHN, 10)
       .`user $ receives $ points for the current question`(PAUL, 5)
   }
-  lxGqEQ3zr9MslE8dzPkH
+
   @Test
   fun `last round robin player must answer until taking the lead`() {
     GIVEN
@@ -218,6 +218,27 @@ class GameITest : AbstractSpringIntegrationTest() {
       .`user $ receives $ points for the current question`(JOHN, 25)
       .`user $ receives $ points for the current question`(MAX, 10)
       .`user $ receives $ points for the current question`(PAUL, 10)
+  }
+
+  @Test
+  fun `round robin closes without a bonus when the last contender leaves`() {
+    GIVEN
+      .`a round robin game is created by moderator $`(MODERATOR)
+      .`user $ joins the game`(MAX)
+      .`user $ joins the game`(PAUL)
+      .`user $ joins the game`(JOHN)
+      .`the game starts`()
+      .`the moderator starts round robin in order $`(listOf(MAX, PAUL, JOHN))
+
+    WHEN
+      .`the moderator eliminates the current round robin player`()
+      .`the moderator eliminates the current round robin player`()
+      .`user $ leaves the game`(JOHN)
+
+    THEN
+      .`the current question is closed`()
+      .`user $ receives no points for the current question`(MAX)
+      .`user $ receives no points for the current question`(PAUL)
   }
 
   companion object {

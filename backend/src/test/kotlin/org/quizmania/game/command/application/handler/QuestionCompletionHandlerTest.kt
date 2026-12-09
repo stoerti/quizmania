@@ -15,6 +15,7 @@ import org.quizmania.game.GameEventFixtures.Companion.questionAnswerOverridden
 import org.quizmania.game.GameEventFixtures.Companion.questionAsked
 import org.quizmania.game.GameEventFixtures.Companion.roundStarted
 import org.quizmania.game.QuestionFixtures.Companion.freeInputQuestion
+import org.quizmania.game.QuestionFixtures.Companion.roundRobinQuestion
 import org.quizmania.game.api.*
 import java.util.UUID
 
@@ -45,6 +46,41 @@ class QuestionCompletionHandlerTest : GameCommandHandlerTest() {
       .then()
       .success()
       .noEvents()
+  }
+
+  @Test
+  fun completeQuestionIfReady_closesRoundRobinWithoutBonusWhenNoContenderRemains() {
+    fixture
+      .given()
+      .events(
+        gameCreated(moderator = "Moderator"),
+        playerAdded(USERNAME_1, GAME_PLAYER_1),
+        playerAdded(USERNAME_2, GAME_PLAYER_2),
+        playerAdded(USERNAME_3, GAME_PLAYER_3),
+        gameStarted(),
+        roundStarted(),
+        questionAsked(
+          GAME_QUESTION_1, 1, question = roundRobinQuestion(), mode = GameQuestionMode.ROUND_ROBIN,
+        ).copy(eligiblePlayerIds = setOf(GAME_PLAYER_1, GAME_PLAYER_2, GAME_PLAYER_3)),
+        RoundRobinQuestionStartedEvent(
+          GAME_UUID, GAME_QUESTION_1, listOf(GAME_PLAYER_1, GAME_PLAYER_2, GAME_PLAYER_3),
+        ),
+        questionAnswered(GAME_QUESTION_1, GAME_PLAYER_1, PLAYER_ANSWER_1, "Germany"),
+        questionAnswered(GAME_QUESTION_1, GAME_PLAYER_2, PLAYER_ANSWER_2, "France"),
+        RoundRobinPlayerEliminatedEvent(GAME_UUID, GAME_QUESTION_1, GAME_PLAYER_1, 3),
+        RoundRobinPlayerEliminatedEvent(GAME_UUID, GAME_QUESTION_1, GAME_PLAYER_2, 4),
+        playerRemoved(USERNAME_3, GAME_PLAYER_3),
+      )
+      .`when`()
+      .command(CompleteQuestionIfReadyCommand(GAME_UUID, GAME_QUESTION_1))
+      .then()
+      .events(
+        QuestionClosedEvent(GAME_UUID, GAME_QUESTION_1),
+        QuestionScoredEvent(GAME_UUID, GAME_QUESTION_1, mapOf(
+          GAME_PLAYER_1 to 5,
+          GAME_PLAYER_2 to 5,
+        )),
+      )
   }
 
   @Test
