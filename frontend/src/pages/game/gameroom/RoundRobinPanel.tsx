@@ -2,10 +2,11 @@ import {Autocomplete, Box, Button, IconButton, Paper, Stack, Table, TableBody, T
 import ArrowDownward from '@mui/icons-material/ArrowDownward'
 import ArrowUpward from '@mui/icons-material/ArrowUpward'
 import Cancel from '@mui/icons-material/Cancel'
-import React, {useEffect, useState} from 'react'
+import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {Game, GameQuestion, QuestionStatus} from '../../../domain/GameModel'
 import {gameCommandService, RoundRobinAnswer} from '../../../services/GameCommandService'
 import {QuestionPhrasePanel} from '../question/QuestionPhrasePanel'
+import {reconcileRoundRobinPlayerOrder} from './RoundRobinPlayerOrder'
 
 type RoundRobinPanelProps = {
   game: Game,
@@ -15,16 +16,28 @@ type RoundRobinPanelProps = {
 }
 
 export const RoundRobinPanel = ({game, question, moderator = false, playerId}: RoundRobinPanelProps) => {
-  const [playerOrder, setPlayerOrder] = useState(
-    game.players.filter(player => question.eligiblePlayerIds.includes(player.id)).map(player => player.id),
-  )
+  const eligibleJoinedPlayerIds = useMemo(() => game.players
+    .filter(player => question.eligiblePlayerIds.includes(player.id))
+    .map(player => player.id), [game.players, question.eligiblePlayerIds])
+  const [playerOrder, setPlayerOrder] = useState(eligibleJoinedPlayerIds)
   const [answers, setAnswers] = useState<RoundRobinAnswer[]>([])
   const [selectedAnswer, setSelectedAnswer] = useState<RoundRobinAnswer | null>(null)
+  const latestAnswerRequest = useRef(0)
+
+  useEffect(() => {
+    setPlayerOrder(current => reconcileRoundRobinPlayerOrder(current, eligibleJoinedPlayerIds))
+  }, [eligibleJoinedPlayerIds])
+
+  const loadAnswers = useCallback(async (query: string) => {
+    const request = ++latestAnswerRequest.current
+    const result = await gameCommandService.findRoundRobinAnswers(game.id, question.gameQuestionId, query)
+    if (request === latestAnswerRequest.current) setAnswers(result)
+  }, [game.id, question.gameQuestionId])
 
   useEffect(() => {
     if (!moderator || question.roundRobinPlayerOrder.length === 0) return
-    gameCommandService.findRoundRobinAnswers(game.id, question.gameQuestionId, '').then(setAnswers)
-  }, [game.id, moderator, question.gameQuestionId, question.roundRobinPlayerOrder.length, question.answers.length])
+    void loadAnswers('')
+  }, [loadAnswers, moderator, question.roundRobinPlayerOrder.length, question.answers.length])
 
   const move = (index: number, offset: number) => {
     const next = [...playerOrder]
@@ -70,9 +83,7 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
           isOptionEqualToValue={(option, value) => option.id === value.id}
           getOptionDisabled={option => option.used}
           onChange={(_, value) => setSelectedAnswer(value)}
-          onInputChange={(_, value) => gameCommandService
-            .findRoundRobinAnswers(game.id, question.gameQuestionId, value)
-            .then(setAnswers)}
+          onInputChange={(_, value) => void loadAnswers(value)}
           renderOption={(props, option) => <li {...props}>{option.label}{option.used ? ' (already used)' : ''}</li>}
           renderInput={params => <TextField {...params} label="Correct answer"/>}
         />
