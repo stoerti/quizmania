@@ -132,10 +132,7 @@ data class ExpireQuestionCommand(
     val gameQuestionId: UUID,
 ): GameCommand
 
-/**
- * Idempotent workflow command that closes a collective question only when every
- * player who is still eligible has answered it.
- */
+/** Idempotent workflow command that closes a question when its mode-specific completion condition is met. */
 data class CompleteQuestionIfReadyCommand(
     @TargetEntityId
     override val gameId: UUID,

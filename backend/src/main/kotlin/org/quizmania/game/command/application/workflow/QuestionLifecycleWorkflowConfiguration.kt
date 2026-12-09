@@ -73,7 +73,30 @@ class QuestionLifecycleWorkflowConfiguration {
       }
       .withoutHistory()
 
-    return GameWorkflowModulesConfigurer(listOf(questionLifecycleModule, buzzerCollectionModule))
+    val roundRobinQuestionLifecycleModule = WorkflowModule.defaults(
+      "RoundRobinQuestionLifecycle", WorkflowKontext::class.java,
+    )
+      .definition { definition ->
+        definition.autodetected { axonConfiguration ->
+          RoundRobinQuestionLifecycleWorkflow(
+            axonConfiguration.getComponent(CommandGateway::class.java),
+            axonConfiguration.getComponent(EventConverter::class.java),
+          )
+        }
+      }
+      .contextFactory { WorkflowKontextFactory() }
+      .processorConfiguration { processor ->
+        processor
+          .tokenStore(tokenStore)
+          .initialSegmentCount(1)
+      }
+      .withoutHistory()
+
+    return GameWorkflowModulesConfigurer(listOf(
+      questionLifecycleModule,
+      buzzerCollectionModule,
+      roundRobinQuestionLifecycleModule,
+    ))
   }
 
   /**

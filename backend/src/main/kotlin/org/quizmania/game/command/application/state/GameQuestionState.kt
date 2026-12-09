@@ -253,10 +253,19 @@ data class GameQuestionState private constructor(
       asked.questionMode == GameQuestionMode.COLLECTIVE) close(game)
     else emptyList()
 
-  fun decide(command: CompleteQuestionIfReadyCommand, game: GameState): List<GameEvent> =
-    if (game.status == GameStatus.STARTED && asked.gameId == command.gameId && isOpen &&
-      asked.questionMode == GameQuestionMode.COLLECTIVE && answeredPlayers.containsAll(eligiblePlayers(game))) close(game)
-    else emptyList()
+  fun decide(command: CompleteQuestionIfReadyCommand, game: GameState): List<GameEvent> {
+    if (game.status != GameStatus.STARTED || asked.gameId != command.gameId || !isOpen) return emptyList()
+    if (asked.questionMode == GameQuestionMode.COLLECTIVE && answeredPlayers.containsAll(eligiblePlayers(game)))
+      return close(game)
+    if (asked.questionMode == GameQuestionMode.ROUND_ROBIN && roundRobinPlayerOrder != null &&
+      activeRoundRobinPlayers(game).isEmpty()) {
+      return listOf(
+        QuestionClosedEvent(asked.gameId, asked.gameQuestionId),
+        score(survivor = null),
+      )
+    }
+    return emptyList()
+  }
 
   fun decide(command: OverrideAnswerCommand, game: GameState): List<GameEvent> {
     game.assertStarted()

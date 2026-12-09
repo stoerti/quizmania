@@ -10,6 +10,7 @@ import org.assertj.core.api.Assertions.assertThat
 import org.awaitility.kotlin.atMost
 import org.awaitility.kotlin.await
 import org.awaitility.kotlin.untilAsserted
+import org.awaitility.kotlin.untilNotNull
 import org.quizmania.game.api.GameConfig
 import org.quizmania.game.api.GameId
 import org.quizmania.game.api.GameQuestionId
@@ -147,6 +148,10 @@ class BaseGivenWhenStage : Stage<BaseGivenWhenStage>() {
     }
   }
 
+  fun `user $ leaves the game`(@Quoted username: String) = step {
+    executeSuccessfully { gameCommandController.leaveGame(gameId, username) }
+  }
+
   fun `user $ answers the current question`(@Quoted username: String) = step {
     answerCurrentQuestion(username, "integration answer")
   }
@@ -207,8 +212,11 @@ class BaseGivenWhenStage : Stage<BaseGivenWhenStage>() {
 
   private fun moderatorUsername(): String = gameReadController.get(gameId).body!!.moderator!!
 
-  private fun playerId(username: String): GamePlayerId = gameReadController.get(gameId).body!!.players
-    .single { it.name == username }.id
+  private fun playerId(username: String): GamePlayerId = await atMost 10.seconds untilNotNull {
+    gameReadController.get(gameId).body!!.players
+      .singleOrNull { it.name == username }
+      ?.id
+  }
 
   private fun nextRoundRobinTurn(): Int {
     val events = gameEventsController.getGameEvents(gameId.toString(), 0).body.orEmpty()
