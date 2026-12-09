@@ -5,7 +5,6 @@ import org.quizmania.game.api.GameId
 import org.quizmania.game.api.GameQuestionId
 import org.quizmania.question.api.QuestionType
 import org.quizmania.question.api.RoundRobinQuestion
-import org.quizmania.question.port.`in`.FindQuestionPort
 import org.quizmania.rest.port.`in`.FindGamePort
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
@@ -22,7 +21,6 @@ import org.springframework.web.server.ResponseStatusException
 @RequestMapping(value = ["/api/game"], produces = [MediaType.APPLICATION_JSON_VALUE])
 class RoundRobinAnswerController(
   private val games: FindGamePort,
-  private val questions: FindQuestionPort,
   private val gameEvents: GameEventsController,
   private val objectMapper: ObjectMapper,
 ) {
@@ -46,7 +44,7 @@ class RoundRobinAnswerController(
     if (questionAsked.path("question").path("type").asText() != QuestionType.ROUND_ROBIN.name)
       throw ResponseStatusException(HttpStatus.BAD_REQUEST)
 
-    val question = questions.getQuestion(questionAsked.path("question").path("id").asText()) as RoundRobinQuestion
+    val question = objectMapper.treeToValue(questionAsked.path("question"), RoundRobinQuestion::class.java)
     val usedAnswers = events.asSequence()
       .filter { it.eventType == "QuestionAnsweredEvent" }
       .map { objectMapper.readTree(it.payload) }
