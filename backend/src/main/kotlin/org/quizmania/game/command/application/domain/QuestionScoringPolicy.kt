@@ -11,6 +11,7 @@ class QuestionScoringPolicy(
   private val question: Question,
   private val questionMode: GameQuestionMode,
   private val playerAnswers: List<PlayerAnswer>,
+  private val roundRobinSurvivor: GamePlayerId? = null,
 ) {
   companion object {
     internal fun cleanupAnswerString(answerString: String): String {
@@ -29,6 +30,7 @@ class QuestionScoringPolicy(
       QuestionType.FREE_INPUT -> resolvePointsFreeInputQuestion()
       QuestionType.ESTIMATE -> resolvePointsEstimateQuestion()
       QuestionType.SORT -> resolvePointsSortQuestion()
+      QuestionType.ROUND_ROBIN -> resolvePointsRoundRobinQuestion()
     }
   }
 
@@ -95,6 +97,14 @@ class QuestionScoringPolicy(
       val distance = calculateSortDistance(playerOrder, correctOrder)
       playerAnswer.gamePlayerId to calculatePoints(distance, maxDistance)
     }
+  }
+
+  internal fun resolvePointsRoundRobinQuestion(): Map<GamePlayerId, Int> {
+    val points = playerAnswers.groupingBy { it.gamePlayerId }.eachCount()
+      .mapValues { (_, answers) -> answers * 5 }
+      .toMutableMap()
+    roundRobinSurvivor?.let { points[it] = (points[it] ?: 0) + 10 }
+    return points
   }
 
   internal fun calculateMaxDistance(n: Int): Int {

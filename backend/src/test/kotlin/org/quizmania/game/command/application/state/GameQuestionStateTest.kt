@@ -17,6 +17,7 @@ import org.quizmania.game.GameEventFixtures.Companion.questionBuzzerReopened
 import org.quizmania.game.GameEventFixtures.Companion.questionBuzzerWon
 import org.quizmania.game.QuestionFixtures.Companion.choiceQuestion
 import org.quizmania.game.QuestionFixtures.Companion.freeInputQuestion
+import org.quizmania.game.QuestionFixtures.Companion.roundRobinQuestion
 import org.quizmania.game.api.*
 import java.time.Instant
 import java.util.UUID
@@ -173,7 +174,154 @@ class GameQuestionStateTest {
       .isInstanceOf(QuestionAlreadyRatedProblem::class.java)
   }
 
-  private fun startedGame(): GameState = GameState(gameCreated())
+  @Test
+  fun roundRobin_reusesAnswerCloseAndScoreEvents() {
+    val game = startedGame("Moderator").evolve(playerAdded(USERNAME_3, GAME_PLAYER_3))
+    val asked = questionAsked(
+      GAME_QUESTION_1, 1, question = roundRobinQuestion(), mode = GameQuestionMode.ROUND_ROBIN,
+    ).copy(eligiblePlayerIds = setOf(GAME_PLAYER_1, GAME_PLAYER_2, GAME_PLAYER_3))
+    var state = GameQuestionState(asked)
+    val start = state.decide(
+      StartRoundRobinQuestionCommand(GAME_UUID, GAME_QUESTION_1, "Moderator", listOf(GAME_PLAYER_1, GAME_PLAYER_2, GAME_PLAYER_3)),
+      game,
+    ).single() as RoundRobinQuestionStartedEvent
+    state = state.evolve(start)
+
+    val firstAnswer = state.decide(
+      ResolveRoundRobinTurnCommand(GAME_UUID, GAME_QUESTION_1, "Moderator", 1, RoundRobinTurnOutcome.ACCEPT_ANSWER, "Germany"),
+      game, UUID.randomUUID(),
+    ).single() as QuestionAnsweredEvent
+    state = state.evolve(firstAnswer)
+    state = state.evolve(RoundRobinPlayerEliminatedEvent(GAME_UUID, GAME_QUESTION_1, GAME_PLAYER_2, 2))
+
+    val terminalEvents = state.decide(
+      ResolveRoundRobinTurnCommand(GAME_UUID, GAME_QUESTION_1, "Moderator", 3, RoundRobinTurnOutcome.ELIMINATE),
+      game, UUID.randomUUID(),
+    )
+
+    assertThat(terminalEvents.map { it::class }).containsExactly(
+      RoundRobinPlayerEliminatedEvent::class,
+      QuestionClosedEvent::class,
+      QuestionScoredEvent::class,
+    )
+    assertThat((terminalEvents.last() as QuestionScoredEvent).points)
+      .containsExactlyInAnyOrderEntriesOf(mapOf(GAME_PLAYER_1 to 15))
+  }
+
+  @Test
+  fun roundRobin_lastPlayerMustTakeTheStrictLeadToWinTheBonus() {
+    val game = startedRoundRobinGame()
+    var state = roundRobinStateWithTwoAnswersEach(game)
+
+    val firstElimination = state.decide(
+      ResolveRoundRobinTurnCommand(GAME_UUID, GAME_QUESTION_1, "Moderator", 7, RoundRobinTurnOutcome.ELIMINATE),
+      game, UUID.randomUUID(),
+    ).single() as RoundRobinPlayerEliminatedEvent
+    state = state.evolve(firstElimination)
+    val secondElimination = state.decide(
+      ResolveRoundRobinTurnCommand(GAME_UUID, GAME_QUESTION_1, "Moderator", 8, RoundRobinTurnOutcome.ELIMINATE),
+      game, UUID.randomUUID(),
+    )
+
+    assertThat(secondElimination).hasSize(1)
+    state = state.evolve(secondElimination.single() as RoundRobinPlayerEliminatedEvent)
+
+    val winningAnswer = state.decide(
+      ResolveRoundRobinTurnCommand(
+        GAME_UUID, GAME_QUESTION_1, "Moderator", 9, RoundRobinTurnOutcome.ACCEPT_ANSWER, "Netherlands",
+      ),
+      game, UUID.randomUUID(),
+    )
+
+    assertThat(winningAnswer.map { it::class }).containsExactly(
+      QuestionAnsweredEvent::class,
+      QuestionClosedEvent::class,
+      QuestionScoredEvent::class,
+    )
+    assertThat((winningAnswer.last() as QuestionScoredEvent).points)
+      .containsExactlyInAnyOrderEntriesOf(mapOf(GAME_PLAYER_1 to 10, GAME_PLAYER_2 to 10, GAME_PLAYER_3 to 25))
+  }
+
+  @Test
+  fun roundRobin_strictLeaderWinsAsSoonAsOnlyOnePlayerRemains() {
+    val game = startedRoundRobinGame()
+    var state = roundRobinStateWithTwoAnswersEach(game)
+    state = state.evolve(state.decide(
+      ResolveRoundRobinTurnCommand(
+        GAME_UUID, GAME_QUESTION_1, "Moderator", 7, RoundRobinTurnOutcome.ACCEPT_ANSWER, "Netherlands",
+      ),
+      game, UUID.randomUUID(),
+    ).single() as QuestionAnsweredEvent)
+    state = state.evolve(state.decide(
+      ResolveRoundRobinTurnCommand(GAME_UUID, GAME_QUESTION_1, "Moderator", 8, RoundRobinTurnOutcome.ELIMINATE),
+      game, UUID.randomUUID(),
+    ).single() as RoundRobinPlayerEliminatedEvent)
+
+    val terminalEvents = state.decide(
+      ResolveRoundRobinTurnCommand(GAME_UUID, GAME_QUESTION_1, "Moderator", 9, RoundRobinTurnOutcome.ELIMINATE),
+      game, UUID.randomUUID(),
+    )
+
+    assertThat(terminalEvents.map { it::class }).containsExactly(
+      RoundRobinPlayerEliminatedEvent::class,
+      QuestionClosedEvent::class,
+      QuestionScoredEvent::class,
+    )
+    assertThat((terminalEvents.last() as QuestionScoredEvent).points)
+      .containsExactlyInAnyOrderEntriesOf(mapOf(GAME_PLAYER_1 to 25, GAME_PLAYER_2 to 10, GAME_PLAYER_3 to 10))
+  }
+
+  @Test
+  fun roundRobin_awardsNoBonusWhenTheLastPlayerAlsoFails() {
+    val game = startedRoundRobinGame()
+    var state = roundRobinStateWithTwoAnswersEach(game)
+    repeat(2) { offset ->
+      state = state.evolve(state.decide(
+        ResolveRoundRobinTurnCommand(
+          GAME_UUID, GAME_QUESTION_1, "Moderator", 7 + offset, RoundRobinTurnOutcome.ELIMINATE,
+        ),
+        game, UUID.randomUUID(),
+      ).single() as RoundRobinPlayerEliminatedEvent)
+    }
+
+    val terminalEvents = state.decide(
+      ResolveRoundRobinTurnCommand(GAME_UUID, GAME_QUESTION_1, "Moderator", 9, RoundRobinTurnOutcome.ELIMINATE),
+      game, UUID.randomUUID(),
+    )
+
+    assertThat(terminalEvents.map { it::class }).containsExactly(
+      RoundRobinPlayerEliminatedEvent::class,
+      QuestionClosedEvent::class,
+      QuestionScoredEvent::class,
+    )
+    assertThat((terminalEvents.last() as QuestionScoredEvent).points)
+      .containsExactlyInAnyOrderEntriesOf(mapOf(GAME_PLAYER_1 to 10, GAME_PLAYER_2 to 10, GAME_PLAYER_3 to 10))
+  }
+
+  private fun startedRoundRobinGame(): GameState =
+    startedGame("Moderator").evolve(playerAdded(USERNAME_3, GAME_PLAYER_3))
+
+  private fun roundRobinStateWithTwoAnswersEach(game: GameState): GameQuestionState {
+    val asked = questionAsked(
+      GAME_QUESTION_1, 1, question = roundRobinQuestion(), mode = GameQuestionMode.ROUND_ROBIN,
+    ).copy(eligiblePlayerIds = setOf(GAME_PLAYER_1, GAME_PLAYER_2, GAME_PLAYER_3))
+    var state = GameQuestionState(asked).evolve(RoundRobinQuestionStartedEvent(
+      GAME_UUID, GAME_QUESTION_1, listOf(GAME_PLAYER_1, GAME_PLAYER_2, GAME_PLAYER_3),
+    ))
+    listOf(
+      GAME_PLAYER_1 to "Germany",
+      GAME_PLAYER_2 to "France",
+      GAME_PLAYER_3 to "Spain",
+      GAME_PLAYER_1 to "Austria",
+      GAME_PLAYER_2 to "Belgium",
+      GAME_PLAYER_3 to "Italy",
+    ).forEach { (player, answer) ->
+      state = state.evolve(questionAnswered(GAME_QUESTION_1, player, UUID.randomUUID(), answer))
+    }
+    return state
+  }
+
+  private fun startedGame(moderator: String? = null): GameState = GameState(gameCreated(moderator = moderator))
     .evolve(playerAdded(USERNAME_1, GAME_PLAYER_1))
     .evolve(playerAdded(USERNAME_2, GAME_PLAYER_2))
     .evolve(gameStarted())

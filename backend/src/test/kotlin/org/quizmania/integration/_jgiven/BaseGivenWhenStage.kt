@@ -13,6 +13,8 @@ import org.awaitility.kotlin.untilAsserted
 import org.quizmania.game.api.GameConfig
 import org.quizmania.game.api.GameId
 import org.quizmania.game.api.GameQuestionId
+import org.quizmania.game.api.GamePlayerId
+import org.quizmania.game.api.RoundRobinTurnOutcome
 import org.quizmania.question.api.QuestionSetId
 import org.quizmania.rest.adapter.`in`.rest.AnswerDto
 import org.quizmania.rest.adapter.`in`.rest.BuzzDto
@@ -21,6 +23,8 @@ import org.quizmania.rest.adapter.`in`.rest.GameCommandController
 import org.quizmania.rest.adapter.`in`.rest.GameEventsController
 import org.quizmania.rest.adapter.`in`.rest.GameReadController
 import org.quizmania.rest.adapter.`in`.rest.NewGameDto
+import org.quizmania.rest.adapter.`in`.rest.ResolveRoundRobinTurnDto
+import org.quizmania.rest.adapter.`in`.rest.StartRoundRobinQuestionDto
 import org.quizmania.rest.application.domain.GameStatus
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.http.ResponseEntity
@@ -85,6 +89,12 @@ class BaseGivenWhenStage : Stage<BaseGivenWhenStage>() {
     gameConfig = GameConfig(maxPlayers = 1, questionSetId = TestFixtures.QUESTION_SET_E2E_SORT),
   )
 
+  fun `a round robin game is created by moderator $`(@Quoted username: String) = `a game is created`(
+    username = username,
+    gameConfig = GameConfig(maxPlayers = 3, questionSetId = TestFixtures.QUESTION_SET_E2E_ROUND_ROBIN),
+    moderated = true,
+  )
+
   fun `a game is created`(
     username: String,
     gameConfig: GameConfig,
@@ -97,7 +107,7 @@ class BaseGivenWhenStage : Stage<BaseGivenWhenStage>() {
           UUID.randomUUID().toString(),
           gameConfig,
           moderated
-        )
+        ),
       )
     }.let { UUID.fromString(it) }
 
@@ -167,6 +177,48 @@ class BaseGivenWhenStage : Stage<BaseGivenWhenStage>() {
     executeSuccessfully {
       gameCommandController.buzzerAnswerQuestion(gameId, BuzzerAnswerDto(gameQuestionId, answerCorrect))
     }
+  }
+
+  fun `the moderator starts round robin in order $`(@Quoted usernames: List<String>) = step {
+    executeSuccessfully {
+      gameCommandController.startRoundRobinQuestion(
+        gameId, gameQuestionId, moderatorUsername(), StartRoundRobinQuestionDto(usernames.map(::playerId)),
+      )
+    }
+  }
+
+  fun `the moderator accepts round robin answer $`(@Quoted answer: String) = step {
+    executeSuccessfully {
+      gameCommandController.resolveRoundRobinTurn(
+        gameId, gameQuestionId, moderatorUsername(),
+        ResolveRoundRobinTurnDto(nextRoundRobinTurn(), RoundRobinTurnOutcome.ACCEPT_ANSWER, answer),
+      )
+    }
+  }
+
+  fun `the moderator eliminates the current round robin player`() = step {
+    executeSuccessfully {
+      gameCommandController.resolveRoundRobinTurn(
+        gameId, gameQuestionId, moderatorUsername(),
+        ResolveRoundRobinTurnDto(nextRoundRobinTurn(), RoundRobinTurnOutcome.ELIMINATE),
+      )
+    }
+  }
+
+  private fun moderatorUsername(): String = gameReadController.get(gameId).body!!.moderator!!
+
+  private fun playerId(username: String): GamePlayerId = gameReadController.get(gameId).body!!.players
+    .single { it.name == username }.id
+
+  private fun nextRoundRobinTurn(): Int {
+    val events = gameEventsController.getGameEvents(gameId.toString(), 0).body.orEmpty()
+    return events.count {
+      if (it.eventType == "RoundRobinPlayerEliminatedEvent") {
+        objectMapper.readTree(it.payload).path("gameQuestionId").asText() == gameQuestionId.toString()
+      } else if (it.eventType == "QuestionAnsweredEvent") {
+        objectMapper.readTree(it.payload).path("gameQuestionId").asText() == gameQuestionId.toString()
+      } else false
+    } + 1
   }
 
   private fun answerCurrentQuestion(username: String, answer: String) {

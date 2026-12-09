@@ -61,6 +61,12 @@ class SubscribingGameEventListener(
   fun on(event: QuestionAnsweredEvent, token: TrackingToken, @Timestamp timestamp: Instant) = forward(event, token.position().orElseThrow(), timestamp)
 
   @EventHandler
+  fun on(event: RoundRobinQuestionStartedEvent, token: TrackingToken, @Timestamp timestamp: Instant) = forward(event, token.position().orElseThrow(), timestamp)
+
+  @EventHandler
+  fun on(event: RoundRobinPlayerEliminatedEvent, token: TrackingToken, @Timestamp timestamp: Instant) = forward(event, token.position().orElseThrow(), timestamp)
+
+  @EventHandler
   fun on(event: QuestionAnswerOverriddenEvent, token: TrackingToken, @Timestamp timestamp: Instant) = forward(event, token.position().orElseThrow(), timestamp)
 
   @EventHandler

@@ -69,3 +69,6 @@ class NoBuzzerWinnerProblem(gameId: UUID, gameQuestionId: UUID) :
 
 class QuestionAlreadyRatedProblem(gameId: UUID, gameQuestionId: UUID) :
   GameProblem(gameId, "urn:quizmania:question:alreadyRated", "Question is already rated", null, mapOf("gameQuestionId" to gameQuestionId))
+
+class RoundRobinProblem(gameId: UUID, gameQuestionId: UUID, detail: String) :
+  GameProblem(gameId, "urn:quizmania:question:roundRobin", "Invalid round-robin operation", detail, mapOf("gameQuestionId" to gameQuestionId))

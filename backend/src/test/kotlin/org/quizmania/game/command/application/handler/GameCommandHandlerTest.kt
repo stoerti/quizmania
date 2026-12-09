@@ -33,6 +33,7 @@ abstract class GameCommandHandlerTest {
           .autodetectedCommandHandlingComponent { CollectiveAnswerHandler() }
           .autodetectedCommandHandlingComponent { QuestionCompletionHandler() }
           .autodetectedCommandHandlingComponent { BuzzerHandler() }
+          .autodetectedCommandHandlingComponent { RoundRobinHandler() }
       )
       .componentRegistry { it.registerComponent(QuestionPort::class.java) { questionPort } }
 
