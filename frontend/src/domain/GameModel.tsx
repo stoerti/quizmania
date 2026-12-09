@@ -9,6 +9,7 @@ import {
   QuestionAskedEvent, QuestionBuzzedEvent, QuestionBuzzerReopenedEvent, QuestionBuzzerWonEvent,
   QuestionClosedEvent,
   QuestionScoredEvent,
+  RoundRobinPlayerEliminatedEvent, RoundRobinQuestionStartedEvent,
   PlayerJoinedGameEvent,
   PlayerLeftGameEvent, RoundStartedEvent, RoundConfig, RoundScoredEvent, RoundClosedEvent
 } from "../services/GameEventTypes";
@@ -84,6 +85,10 @@ export class Game {
         return this.onQuestionAsked(event as QuestionAskedEvent)
       case "QuestionAnsweredEvent":
         return this.onQuestionAnswered(event as QuestionAnsweredEvent)
+      case "RoundRobinQuestionStartedEvent":
+        return this.onRoundRobinQuestionStarted(event as RoundRobinQuestionStartedEvent)
+      case "RoundRobinPlayerEliminatedEvent":
+        return this.onRoundRobinPlayerEliminated(event as RoundRobinPlayerEliminatedEvent)
       case "QuestionAnswerOverriddenEvent":
         return this.onQuestionAnswerOverridden(event as QuestionAnswerOverriddenEvent)
       case "QuestionBuzzedEvent":
@@ -199,6 +204,14 @@ export class Game {
     return game.copyWith({
       players: newPlayers
     })
+  }
+
+  public onRoundRobinQuestionStarted(event: RoundRobinQuestionStartedEvent): Game {
+    return this.updateQuestion(event.gameQuestionId, question => question.onRoundRobinQuestionStarted(event))
+  }
+
+  public onRoundRobinPlayerEliminated(event: RoundRobinPlayerEliminatedEvent): Game {
+    return this.updateQuestion(event.gameQuestionId, question => question.onRoundRobinPlayerEliminated(event))
   }
 
   public onQuestionAnswerOverridden(event: QuestionAnswerOverriddenEvent): Game {
@@ -320,6 +333,10 @@ export class GameQuestion {
   readonly status: QuestionStatus;
   readonly questionAsked: Date;
   readonly questionTimeout: number;
+  readonly roundRobinPlayerOrder: string[] = [];
+  readonly roundRobinEliminatedPlayerIds: string[] = [];
+  readonly roundRobinResolvedPlayerIds: string[] = [];
+  readonly scoredPoints: Record<string, number> = {};
 
   constructor(event: QuestionAskedEvent) {
     this.eligiblePlayerIds = event.eligiblePlayerIds
@@ -345,8 +362,40 @@ export class GameQuestion {
       answers: [
         ...this.answers,
         new Answer(event)
-      ]
+      ],
+      roundRobinResolvedPlayerIds: this.questionMode === GameQuestionMode.ROUND_ROBIN
+        ? [...this.roundRobinResolvedPlayerIds, event.gamePlayerId]
+        : this.roundRobinResolvedPlayerIds,
     })
+  }
+
+  public onRoundRobinQuestionStarted(event: RoundRobinQuestionStartedEvent): GameQuestion {
+    return this.copyWith({roundRobinPlayerOrder: event.playerOrder})
+  }
+
+  public onRoundRobinPlayerEliminated(event: RoundRobinPlayerEliminatedEvent): GameQuestion {
+    return this.copyWith({
+      roundRobinEliminatedPlayerIds: [...this.roundRobinEliminatedPlayerIds, event.gamePlayerId],
+      roundRobinResolvedPlayerIds: [...this.roundRobinResolvedPlayerIds, event.gamePlayerId],
+    })
+  }
+
+  public roundRobinCurrentPlayerId(currentlyActivePlayerIds: string[] = this.roundRobinPlayerOrder): string | undefined {
+    const active = this.roundRobinPlayerOrder.filter(id =>
+      currentlyActivePlayerIds.includes(id) && !this.roundRobinEliminatedPlayerIds.includes(id))
+    if (active.length === 0) return undefined
+    const last = this.roundRobinResolvedPlayerIds[this.roundRobinResolvedPlayerIds.length - 1]
+    if (last === undefined) return active[0]
+    const lastIndex = this.roundRobinPlayerOrder.indexOf(last)
+    for (let offset = 1; offset <= this.roundRobinPlayerOrder.length; offset++) {
+      const candidate = this.roundRobinPlayerOrder[(lastIndex + offset) % this.roundRobinPlayerOrder.length]
+      if (active.includes(candidate)) return candidate
+    }
+    return undefined
+  }
+
+  public roundRobinTurnNumber(): number {
+    return this.roundRobinResolvedPlayerIds.length + 1
   }
 
   public onQuestionAnswerOverridden(event: QuestionAnswerOverriddenEvent): GameQuestion {
@@ -397,7 +446,8 @@ export class GameQuestion {
 
     return this.copyWith({
       status: QuestionStatus.SCORED,
-      answers: newAnswers
+      answers: newAnswers,
+      scoredPoints: event.points,
     })
   }
 

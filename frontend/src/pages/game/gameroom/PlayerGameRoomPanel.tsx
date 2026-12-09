@@ -14,6 +14,7 @@ import {useUsername} from "../../../hooks/useUsername.ts";
 import {StartRoundPanel} from "./StartRoundPanel.tsx";
 import {ScoredQuestionResult} from "./ScoredQuestionResult.tsx";
 import {formatAnswerForDisplay} from "../../../utils/answerFormatter.ts";
+import {RoundRobinPanel} from "./RoundRobinPanel.tsx";
 
 export type PlayerGameRoomPanelProps = {
   game: Game,
@@ -36,6 +37,9 @@ export const PlayerGameRoomPanel = ({game, player}: PlayerGameRoomPanelProps) =>
     } else if (question.status === QuestionStatus.OPEN) {
       if (!question.eligiblePlayerIds.includes(player.id)) {
         return <Typography>Waiting for the next question</Typography>
+      }
+      if (question.questionMode === GameQuestionMode.ROUND_ROBIN) {
+        return <RoundRobinPanel game={game} question={question} playerId={player.id}/>
       }
       if (question.hasPlayerAlreadyAnswered(player.id)) {
         return <Stack spacing={2} alignItems={"center"}>
@@ -87,6 +91,9 @@ export const PlayerGameRoomPanel = ({game, player}: PlayerGameRoomPanelProps) =>
         }
       }
     } else if (question.status === QuestionStatus.CLOSED) {
+      if (question.questionMode === GameQuestionMode.ROUND_ROBIN) {
+        return <RoundRobinPanel game={game} question={question} playerId={player.id}/>
+      }
       return <Stack spacing={2} alignItems={"center"}>
         <QuestionPhrasePanel gameQuestion={question}/>
         <CorrectAnswerContainer correctAnswer={question.question.correctAnswer}/>
@@ -138,7 +145,8 @@ export const PlayerGameRoomPanel = ({game, player}: PlayerGameRoomPanelProps) =>
       }
       return <Stack spacing={2} alignItems={"center"}>
         <QuestionPhrasePanel gameQuestion={question}/>
-        <CorrectAnswerContainer correctAnswer={question.question.correctAnswer}/>
+        {question.questionMode !== GameQuestionMode.ROUND_ROBIN &&
+          <CorrectAnswerContainer correctAnswer={question.question.correctAnswer}/>}
         {nextButton}
         <Scoreboard game={game} mode={ScoreboardMode.QUESTION}/>
       </Stack>

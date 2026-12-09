@@ -36,6 +36,14 @@ export type AnswerBuzzerQuestionCommand = {
   answerCorrect: boolean
 }
 
+export type RoundRobinTurnOutcome = 'ACCEPT_ANSWER' | 'ELIMINATE'
+
+export type RoundRobinAnswer = {
+  id: string,
+  label: string,
+  used: boolean,
+}
+
 export class GameException extends Error {}
 
 export class GameAlreadyFullException extends GameException {
@@ -114,6 +122,30 @@ export class GameCommandService {
 
   public async answerBuzzerQuestion(answer: AnswerBuzzerQuestionCommand) {
     await this.genericPost('/api/game/' + answer.gameId + '/buzzer-answer-question', JSON.stringify(answer))
+  }
+
+  public async startRoundRobinQuestion(gameId: string, gameQuestionId: string, playerOrder: string[]) {
+    await this.genericPost(`/api/game/${gameId}/question/${gameQuestionId}/round-robin/start`,
+      JSON.stringify({playerOrder}))
+  }
+
+  public async resolveRoundRobinTurn(
+    gameId: string,
+    gameQuestionId: string,
+    turnNumber: number,
+    outcome: RoundRobinTurnOutcome,
+    answerId?: string,
+  ) {
+    await this.genericPost(`/api/game/${gameId}/question/${gameQuestionId}/round-robin/turn`,
+      JSON.stringify({turnNumber, outcome, answerId}))
+  }
+
+  public async findRoundRobinAnswers(gameId: string, gameQuestionId: string, query: string) {
+    const response = await fetch(
+      `/api/game/${gameId}/question/${gameQuestionId}/round-robin/answers?q=${encodeURIComponent(query)}`,
+    )
+    if (!response.ok) throw Error('Could not load round-robin answers')
+    return await response.json() as RoundRobinAnswer[]
   }
 
   private async genericPost(path: string, body?: BodyInit | null | undefined) {

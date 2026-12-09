@@ -23,6 +23,10 @@ export const ScoredQuestionResult = ({game}: ScoredQuestionResultProps) => {
     return null;
   }
 
+  if (question.question.type === QuestionType.ROUND_ROBIN) {
+    return <Scoreboard game={game} mode={ScoreboardMode.QUESTION}/>;
+  }
+
   // For SORT questions, use two-column layout
   if (question.question.type === QuestionType.SORT) {
     const correctAnswers = splitAnswerItems(question.question.correctAnswer);

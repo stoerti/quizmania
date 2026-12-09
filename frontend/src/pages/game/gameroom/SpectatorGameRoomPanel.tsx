@@ -13,6 +13,7 @@ import {PlayerAnswerLog} from "./PlayerAnswerLog.tsx";
 import {StartRoundPanel} from "./StartRoundPanel.tsx";
 import {ScoredQuestionResult} from "./ScoredQuestionResult.tsx";
 import {formatAnswerForDisplay} from "../../../utils/answerFormatter.ts";
+import {RoundRobinPanel} from "./RoundRobinPanel.tsx";
 
 export type SpectatorGameRoomPanelProps = {
   game: Game,
@@ -56,6 +57,8 @@ export const SpectatorGameRoomPanel = ({game}: SpectatorGameRoomPanelProps) => {
             </Box>
           </Stack>
         </Box>
+      } else if (question.questionMode === GameQuestionMode.ROUND_ROBIN) {
+        return <RoundRobinPanel game={game} question={question}/>
       } else if (question.questionMode === GameQuestionMode.BUZZER) {
         let answerContainer;
         let buzzerContainer;
@@ -105,6 +108,9 @@ export const SpectatorGameRoomPanel = ({game}: SpectatorGameRoomPanelProps) => {
         return <div>Unknown GameQuestionMode {question.questionMode}</div>
       }
     } else if (question.status === QuestionStatus.CLOSED) {
+      if (question.questionMode === GameQuestionMode.ROUND_ROBIN) {
+        return <RoundRobinPanel game={game} question={question}/>
+      }
       return (
         <Stack spacing={2}>
           <QuestionPhrasePanel gameQuestion={question}/>
