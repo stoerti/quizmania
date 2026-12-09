@@ -1,0 +1,13 @@
+[
+  {
+    "id": "round_robin_eu_members",
+    "type": "ROUND_ROBIN",
+    "phrase": "Name an EU member state",
+    "answerOptions": [
+      "Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czechia", "Denmark", "Estonia",
+      "Finland", "France", "Germany", "Greece", "Hungary", "Ireland", "Italy", "Latvia",
+      "Lithuania", "Luxembourg", "Malta", "Netherlands", "Poland", "Portugal", "Romania",
+      "Slovakia", "Slovenia", "Spain", "Sweden"
+    ]
+  }
+]

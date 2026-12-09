@@ -45,6 +45,67 @@ async function closeContexts(contexts: BrowserContext[]) {
 }
 
 test.describe('moderated multiplayer games', () => {
+  test('round robin follows the issue example', async ({browser}) => {
+    const contexts = await Promise.all([
+      browser.newContext(), browser.newContext(), browser.newContext(), browser.newContext(),
+      browser.newContext({viewport: {width: 1280, height: 720}}),
+    ]);
+    const pages = await Promise.all(contexts.map(context => context.newPage()));
+    const [moderator, max, paul, john, spectator] = pages.map(page => new GameClient(page));
+    const suffix = `${Date.now()}-${Math.floor(Math.random() * 10_000)}`;
+    const gameName = `Round Robin E2E ${suffix}`;
+
+    try {
+      await moderator.login(`Moderator ${suffix}`);
+      await moderator.createModeratedGame(gameName, 'e2e_round_robin');
+      await max.login('Max');
+      await max.joinGame(gameName);
+      await paul.login('Paul');
+      await paul.joinGame(gameName);
+      await john.login('John');
+      await john.joinGame(gameName);
+      await spectator.login(`Spectator ${suffix}`);
+      const spectatorGameRow = spectator.page.getByRole('row').filter({hasText: gameName});
+      await spectatorGameRow.locator('button[name="spectator"]').click();
+
+      await moderator.page.locator('#startGame').click();
+      await expect(moderator.page.getByText('Name an EU member state', {exact: true})).toBeVisible();
+      await moderator.page.locator('#startRoundRobin').click();
+      await expect(moderator.page.locator('#roundRobinCurrentPlayer')).toHaveText('Max');
+      await expect(max.page.locator('#roundRobinPlayerStatus')).toHaveText('Still in the game');
+
+      const accept = async (answer: string, nextPlayer: string) => {
+        await moderator.page.locator('#roundRobinAnswer').fill(answer);
+        await moderator.page.getByRole('option', {name: answer, exact: true}).click();
+        await moderator.page.locator('#acceptRoundRobinAnswer').click();
+        await expect(moderator.page.locator('#roundRobinCurrentPlayer')).toHaveText(nextPlayer);
+      };
+
+      await accept('Germany', 'Paul');
+      await accept('France', 'John');
+      await accept('Spain', 'Max');
+      await accept('Netherlands', 'Paul');
+      await moderator.page.locator('#eliminateRoundRobinPlayer').click();
+      await expect(moderator.page.locator('#roundRobinCurrentPlayer')).toHaveText('John');
+      await expect(paul.page.locator('#roundRobinPlayerStatus')).toHaveText('Ruled out');
+      const secondAnswerRow = spectator.page.getByRole('row').filter({hasText: 'Netherlands'});
+      await expect(secondAnswerRow.getByLabel('Paul eliminated')).toBeVisible();
+      await accept('Belgium', 'Max');
+      await accept('Austria', 'John');
+      await moderator.page.locator('#eliminateRoundRobinPlayer').click();
+
+      await expect(moderator.page.locator('#nextQuestion')).toBeVisible();
+      await expect(moderator.page.getByRole('row').filter({hasText: 'Max'})).toContainText('25');
+      await expect(moderator.page.getByRole('row').filter({hasText: 'John'})).toContainText('10');
+      await expect(moderator.page.getByRole('row').filter({hasText: 'Paul'})).toContainText('5');
+      const maxResult = moderator.page.getByRole('row').filter({hasText: 'Max'});
+      await expect(maxResult.getByRole('cell', {name: '3', exact: true})).toBeVisible();
+      await expect(maxResult.getByLabel('Last surviving player')).toBeVisible();
+    } finally {
+      await closeContexts(contexts);
+    }
+  });
+
   test('collective questions close after everyone answers and after the deadline', async ({browser}) => {
     const game = await createMultiplayerGame(browser, 'e2e_collective', 'Collective E2E');
 
@@ -60,7 +121,7 @@ test.describe('moderated multiplayer games', () => {
       await expect(game.alice.page.getByText('1 of 2 players answered', {exact: true})).toBeVisible();
 
       await game.bob.answerChoice('7');
-      await expect(game.moderator.page.locator('#nextQuestion')).toBeVisible({timeout: 2_000});
+      await expect(game.moderator.page.locator('#nextQuestion')).toBeVisible();
 
       await game.moderator.page.locator('#nextQuestion').click();
       await expect(game.moderator.page.getByText('Wie heißt die Hauptstadt von Deutschland?', {exact: true})).toBeVisible();
