@@ -17,6 +17,7 @@ import {PlayerAnswerLog} from "./PlayerAnswerLog.tsx";
 import {StartRoundPanel} from "./StartRoundPanel.tsx";
 import {formatAnswerForDisplay} from "../../../utils/answerFormatter.ts";
 import {BuzzerList} from "./BuzzerList.tsx";
+import {RoundRobinPanel} from "./RoundRobinPanel.tsx";
 
 export type ModeratorGameRoomPanelProps = {
   game: Game,
@@ -66,6 +67,8 @@ export const ModeratorGameRoomPanel = ({game}: ModeratorGameRoomPanelProps) => {
             <PlayerAnswerLog game={game}/>
           </Stack>
         </Box>
+      } else if (question.questionMode === GameQuestionMode.ROUND_ROBIN) {
+        return <RoundRobinPanel game={game} question={question} moderator/>
       } else if (question.questionMode === GameQuestionMode.BUZZER) {
         let container;
         if (question.currentBuzzWinnerId == null) {
@@ -137,6 +140,9 @@ export const ModeratorGameRoomPanel = ({game}: ModeratorGameRoomPanelProps) => {
         return <div>Unknown GameQuestionMode {question.questionMode}</div>
       }
     } else if (question.status === QuestionStatus.CLOSED) {
+      if (question.questionMode === GameQuestionMode.ROUND_ROBIN) {
+        return <RoundRobinPanel game={game} question={question} moderator/>
+      }
       return (
         <Stack spacing={2}>
           <QuestionPhrasePanel gameQuestion={question}/>
@@ -202,7 +208,8 @@ export const ModeratorGameRoomPanel = ({game}: ModeratorGameRoomPanelProps) => {
       return (
         <Stack spacing={2} alignItems={"center"}>
           <QuestionPhrasePanel gameQuestion={question}/>
-          <CorrectAnswerContainer correctAnswer={question.question.correctAnswer}/>
+          {question.questionMode !== GameQuestionMode.ROUND_ROBIN &&
+            <CorrectAnswerContainer correctAnswer={question.question.correctAnswer}/>}
           <div style={{display: "flex", alignItems: "center"}}>
             <Button id="nextQuestion" sx={{margin: 'auto'}} startIcon={<PlayArrow/>} variant="contained"
                     onClick={

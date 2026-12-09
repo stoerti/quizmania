@@ -3,10 +3,11 @@ import {Box, IconButton, Stack, Table, TableBody, TableCell, TableHead, TableRow
 import CheckCircle from "@mui/icons-material/CheckCircle";
 import Cancel from "@mui/icons-material/Cancel";
 import React, {useState} from "react";
-import {ArrowBack, ArrowForward} from "@mui/icons-material";
+import {ArrowBack, ArrowForward, EmojiEvents} from "@mui/icons-material";
 import useWindowDimensions from "../../../hooks/useWindowDimensions.tsx";
 import {useUsername} from "../../../hooks/useUsername.ts";
 import {formatAnswerForDisplay} from "../../../utils/answerFormatter.ts";
+import {QuestionType} from "../../../services/GameEventTypes.tsx";
 
 
 const comparePlayersByPointsAndAnswerTime = function (p1: Player, p2: Player): number {
@@ -46,12 +47,19 @@ const ScoreboardPage = ({game, mode, page, pageSize}: ScoreboardPageProps) => {
   const last = (page + 1) * pageSize
 
   if (mode === ScoreboardMode.QUESTION && lastQuestion !== undefined) {
+    const roundRobin = lastQuestion.question.type === QuestionType.ROUND_ROBIN
+    const survivingPlayerIds = roundRobin
+      ? lastQuestion.roundRobinPlayerOrder.filter(id =>
+        game.players.some(player => player.id === id) && !lastQuestion.roundRobinEliminatedPlayerIds.includes(id))
+      : []
+    const survivorId = survivingPlayerIds.length === 1 ? survivingPlayerIds[0] : undefined
+
     return <Table style={{width: '100%', minWidth: 400, maxWidth: 1000, margin: 'auto'}} size={"small"} aria-label="simple table">
       <TableHead>
         <TableRow>
           <TableCell></TableCell>
           <TableCell>Username</TableCell>
-          <TableCell>Answer</TableCell>
+          <TableCell>{roundRobin ? 'Correct answers' : 'Answer'}</TableCell>
           <TableCell align="right" colSpan={2}>Points</TableCell>
         </TableRow>
       </TableHead>
@@ -60,21 +68,31 @@ const ScoreboardPage = ({game, mode, page, pageSize}: ScoreboardPageProps) => {
           .slice(first, last)
           .map((player, index) => {
             let icon
+            let winnerIcon
             let questionPoints
-            const playerAnswer = lastQuestion?.answers.find(p => p.gamePlayerId === player.id)
+            const playerAnswers = lastQuestion.answers.filter(answer => answer.gamePlayerId === player.id)
+            const playerAnswer = playerAnswers[0]
 
-            if (playerAnswer !== undefined) {
-              if (playerAnswer.points > 0) {
+            const scoredPoints = lastQuestion.scoredPoints[player.id] ?? playerAnswer?.points ?? 0
+            if (scoredPoints !== 0 || playerAnswer !== undefined) {
+              if (scoredPoints > 0) {
                 icon = <CheckCircle sx={{verticalAlign: 'bottom'}} color='success'/>
-                questionPoints = <Typography color={theme.palette.text.primary}>+{playerAnswer.points}</Typography>
-              } else if (playerAnswer.points < 0) {
+                questionPoints = <Typography color={theme.palette.text.primary}>+{scoredPoints}</Typography>
+              } else if (scoredPoints < 0) {
                 icon = <Cancel sx={{verticalAlign: 'bottom'}} color='error'/>
-                questionPoints = <Typography color={theme.palette.error.main}>{playerAnswer.points}</Typography>
+                questionPoints = <Typography color={theme.palette.error.main}>{scoredPoints}</Typography>
               } else {
-                questionPoints = <Typography color={theme.palette.error.main}>+{playerAnswer.points}</Typography>
+                questionPoints = <Typography color={theme.palette.error.main}>+{scoredPoints}</Typography>
               }
             } else {
               questionPoints = "+0"
+            }
+
+            if (roundRobin) {
+              winnerIcon = survivorId === player.id
+                ? <EmojiEvents aria-label="Last surviving player" sx={{verticalAlign: 'bottom', color: '#d4af37'}}/>
+                : undefined
+              icon = undefined
             }
 
             const fontWeight = player.name === username ? 'bold' : 'normal'
@@ -89,10 +107,17 @@ const ScoreboardPage = ({game, mode, page, pageSize}: ScoreboardPageProps) => {
                 </TableCell>
                 <TableCell>
                   <Typography variant="body1" sx={{fontWeight: fontWeight}}>
-                    {icon} {playerAnswer ? formatAnswerForDisplay(playerAnswer.answer, lastQuestion.question.type) : ''}
+                    {icon} {roundRobin
+                      ? playerAnswers.length
+                      : playerAnswer ? formatAnswerForDisplay(playerAnswer.answer, lastQuestion.question.type) : ''}
                   </Typography>
                 </TableCell>
-                <TableCell width={10} align="right" sx={{fontWeight: fontWeight}}>{questionPoints}</TableCell>
+                <TableCell width={10} align="right" sx={{fontWeight: fontWeight}}>
+                  <Box sx={{display: 'inline-flex', alignItems: 'center', gap: 0.5}}>
+                    {questionPoints}
+                    {winnerIcon}
+                  </Box>
+                </TableCell>
                 <TableCell width={10} align="right" sx={{fontWeight: fontWeight}}>{player.points}</TableCell>
               </TableRow>
             )

@@ -17,6 +17,7 @@ export type Round = {
 export enum GameQuestionMode {
   BUZZER = 'BUZZER',
   COLLECTIVE = 'COLLECTIVE',
+  ROUND_ROBIN = 'ROUND_ROBIN',
 }
 
 export enum QuestionType {
@@ -25,6 +26,7 @@ export enum QuestionType {
   FREE_INPUT = 'FREE_INPUT',
   ESTIMATE = 'ESTIMATE',
   SORT = 'SORT',
+  ROUND_ROBIN = 'ROUND_ROBIN',
 }
 
 export type Question = {
@@ -106,6 +108,19 @@ export type QuestionAnsweredEvent = {
   playerAnswerId: string,
   answer: string,
   timeToAnswer: number
+}
+
+export type RoundRobinQuestionStartedEvent = {
+  gameId: string,
+  gameQuestionId: string,
+  playerOrder: string[],
+}
+
+export type RoundRobinPlayerEliminatedEvent = {
+  gameId: string,
+  gameQuestionId: string,
+  gamePlayerId: string,
+  turnNumber: number,
 }
 
 export type QuestionAnswerOverriddenEvent = {

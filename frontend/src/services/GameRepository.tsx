@@ -16,6 +16,8 @@ export type GameEventType =
   | 'PlayerLeftGameEvent'
   | 'QuestionAskedEvent'
   | 'QuestionAnsweredEvent'
+  | 'RoundRobinQuestionStartedEvent'
+  | 'RoundRobinPlayerEliminatedEvent'
   | 'QuestionAnswerOverriddenEvent'
   | 'QuestionBuzzedEvent'
   | 'QuestionBuzzerWonEvent'
