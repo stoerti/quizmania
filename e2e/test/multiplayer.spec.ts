@@ -49,9 +49,10 @@ test.describe('moderated multiplayer games', () => {
     const contexts = await Promise.all([
       browser.newContext(), browser.newContext(), browser.newContext(), browser.newContext(),
       browser.newContext({viewport: {width: 1280, height: 720}}),
+      browser.newContext(),
     ]);
     const pages = await Promise.all(contexts.map(context => context.newPage()));
-    const [moderator, max, paul, john, spectator] = pages.map(page => new GameClient(page));
+    const [moderator, max, paul, john, spectator, leaver] = pages.map(page => new GameClient(page));
     const suffix = `${Date.now()}-${Math.floor(Math.random() * 10_000)}`;
     const gameName = `Round Robin E2E ${suffix}`;
 
@@ -64,15 +65,45 @@ test.describe('moderated multiplayer games', () => {
       await paul.joinGame(gameName);
       await john.login('John');
       await john.joinGame(gameName);
+      await leaver.login('Leaver');
+      await leaver.joinGame(gameName);
       await spectator.login(`Spectator ${suffix}`);
       const spectatorGameRow = spectator.page.getByRole('row').filter({hasText: gameName});
       await spectatorGameRow.locator('button[name="spectator"]').click();
 
       await moderator.page.locator('#startGame').click();
       await expect(moderator.page.getByText('Name an EU member state', {exact: true})).toBeVisible();
+      await leaver.page.getByRole('button', {name: 'Leave game'}).click();
+      await leaver.page.getByRole('dialog').getByRole('button', {name: 'Leave game'}).click();
+      await expect(moderator.page.getByText('Leaver', {exact: true})).not.toBeVisible();
+
+      let markInitialAnswersRequested!: () => void;
+      let releaseInitialAnswers!: () => void;
+      const initialAnswersRequested = new Promise<void>(resolve => { markInitialAnswersRequested = resolve; });
+      const releaseInitialAnswersResponse = new Promise<void>(resolve => { releaseInitialAnswers = resolve; });
+      let delayFirstEmptySearch = true;
+      await moderator.page.route('**/round-robin/answers*', async route => {
+        const query = new URL(route.request().url()).searchParams.get('q');
+        if (query === '' && delayFirstEmptySearch) {
+          delayFirstEmptySearch = false;
+          markInitialAnswersRequested();
+          await releaseInitialAnswersResponse;
+        }
+        await route.continue();
+      });
       await moderator.page.locator('#startRoundRobin').click();
       await expect(moderator.page.locator('#roundRobinCurrentPlayer')).toHaveText('Max');
       await expect(max.page.locator('#roundRobinPlayerStatus')).toHaveText('Still in the game');
+      await initialAnswersRequested;
+      await moderator.page.locator('#roundRobinAnswer').fill('Spain');
+      await expect(moderator.page.getByRole('option', {name: 'Spain', exact: true})).toBeVisible();
+      const initialAnswersResponse = moderator.page.waitForResponse(response => {
+        const url = new URL(response.url());
+        return url.pathname.endsWith('/round-robin/answers') && url.searchParams.get('q') === '';
+      });
+      releaseInitialAnswers();
+      await initialAnswersResponse;
+      await expect(moderator.page.getByRole('option', {name: 'Spain', exact: true})).toBeVisible();
 
       const accept = async (answer: string, nextPlayer: string) => {
         await moderator.page.locator('#roundRobinAnswer').fill(answer);
