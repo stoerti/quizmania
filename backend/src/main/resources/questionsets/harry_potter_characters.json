@@ -1,0 +1,14 @@
+{
+  "id": "harry_potter_characters",
+  "name": "Figuren aus den sieben ursprünglichen Harry-Potter-Romanen (deutsche Namen)",
+  "rounds": [
+    {
+      "name": "Reihum",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 0
+      },
+      "questions": ["round_robin_harry_potter_characters"]
+    }
+  ]
+}

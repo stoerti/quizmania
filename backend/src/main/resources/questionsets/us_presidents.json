@@ -1,0 +1,14 @@
+{
+  "id": "us_presidents",
+  "name": "Präsidenten der Vereinigten Staaten",
+  "rounds": [
+    {
+      "name": "Reihum",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 0
+      },
+      "questions": ["round_robin_us_presidents"]
+    }
+  ]
+}

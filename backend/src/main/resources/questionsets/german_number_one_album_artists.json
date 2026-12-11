@@ -1,0 +1,14 @@
+{
+  "id": "german_number_one_album_artists",
+  "name": "Künstlerinnen und Künstler mit Nummer-eins-Alben in Deutschland",
+  "rounds": [
+    {
+      "name": "Reihum",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 0
+      },
+      "questions": ["round_robin_german_number_one_album_artists"]
+    }
+  ]
+}

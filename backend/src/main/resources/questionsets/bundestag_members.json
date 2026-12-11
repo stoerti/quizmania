@@ -1,0 +1,14 @@
+{
+  "id": "bundestag_members",
+  "name": "Aktuelle Mitglieder des Deutschen Bundestages",
+  "rounds": [
+    {
+      "name": "Reihum",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 0
+      },
+      "questions": ["round_robin_bundestag_members"]
+    }
+  ]
+}

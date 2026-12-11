@@ -1,9 +1,9 @@
 {
   "id": "e2e_round_robin",
-  "name": "Round Robin E2E",
+  "name": "Reihum E2E",
   "rounds": [
     {
-      "name": "Round Robin",
+      "name": "Reihum",
       "roundConfig": {
         "useBuzzer": false,
         "secondsToAnswer": 0

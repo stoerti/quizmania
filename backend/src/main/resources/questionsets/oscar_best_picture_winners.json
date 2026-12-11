@@ -1,0 +1,14 @@
+{
+  "id": "oscar_best_picture_winners",
+  "name": "Oscar-Gewinner in der Kategorie Bester Film (deutsche Titel)",
+  "rounds": [
+    {
+      "name": "Reihum",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 0
+      },
+      "questions": ["round_robin_oscar_best_picture_winners"]
+    }
+  ]
+}

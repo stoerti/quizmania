@@ -1,0 +1,14 @@
+{
+  "id": "stephen_king_books",
+  "name": "Romane und Sammlungen von Stephen King (deutsche Titel)",
+  "rounds": [
+    {
+      "name": "Reihum",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 0
+      },
+      "questions": ["round_robin_stephen_king_books"]
+    }
+  ]
+}
