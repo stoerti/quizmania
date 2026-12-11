@@ -73,7 +73,7 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
       </Stack>
     </Paper>
   } else if (moderator) {
-    moderatorControls = <Paper sx={{p: 2}}>
+    moderatorControls = <Paper id="roundRobinModeratorControls" sx={{p: 2}}>
       <Stack spacing={2}>
         <Autocomplete
           id="roundRobinAnswer"
@@ -87,18 +87,20 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
           renderOption={(props, option) => <li {...props}>{option.label}{option.used ? ' (already used)' : ''}</li>}
           renderInput={params => <TextField {...params} label="Correct answer"/>}
         />
-        <Stack direction={{xs: 'column', sm: 'row'}} spacing={2}>
+        <Stack id="roundRobinResolutionActions" direction="row" spacing={1}>
           <Button id="acceptRoundRobinAnswer" variant="contained" color="success" disabled={selectedAnswer === null}
+                  sx={{flex: '7 1 0', minWidth: 0, whiteSpace: 'nowrap'}}
                   onClick={async () => {
                     await gameCommandService.resolveRoundRobinTurn(
                       game.id, question.gameQuestionId, question.roundRobinTurnNumber(), 'ACCEPT_ANSWER', selectedAnswer!.id,
                     )
                     setSelectedAnswer(null)
-                  }}>Select answer</Button>
+                  }}>Accept answer</Button>
           <Button id="eliminateRoundRobinPlayer" variant="contained" color="error"
+                  sx={{flex: '3 1 0', minWidth: 0, whiteSpace: 'nowrap'}}
                   onClick={() => gameCommandService.resolveRoundRobinTurn(
                     game.id, question.gameQuestionId, question.roundRobinTurnNumber(), 'ELIMINATE',
-                  )}>No / wrong answer</Button>
+                  )}>No answer</Button>
         </Stack>
       </Stack>
     </Paper>
