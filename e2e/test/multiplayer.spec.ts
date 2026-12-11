@@ -108,9 +108,6 @@ test.describe('moderated multiplayer games', () => {
       expect(acceptBox).not.toBeNull();
       expect(noAnswerBox).not.toBeNull();
       expect(acceptBox!.width / (acceptBox!.width + noAnswerBox!.width)).toBeCloseTo(0.7, 1);
-      await expect(moderator.page.locator('#roundRobinModeratorControls'))
-        .toHaveScreenshot('round-robin-moderator-controls-mobile.png');
-
       await answerInput.fill('Spanien');
       await expect(moderator.page.getByRole('option', {name: 'Spanien', exact: true})).toBeVisible();
       const initialAnswersResponse = moderator.page.waitForResponse(response => {

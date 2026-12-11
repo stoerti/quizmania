@@ -171,13 +171,13 @@ class GameITest : AbstractSpringIntegrationTest() {
       .`the moderator starts round robin in order $`(listOf(MAX, PAUL, JOHN))
 
     WHEN
-      .`the moderator accepts round robin answer $`("Germany")
-      .`the moderator accepts round robin answer $`("France")
-      .`the moderator accepts round robin answer $`("Spain")
-      .`the moderator accepts round robin answer $`("Netherlands")
+      .`the moderator accepts round robin answer $`("Deutschland")
+      .`the moderator accepts round robin answer $`("Frankreich")
+      .`the moderator accepts round robin answer $`("Spanien")
+      .`the moderator accepts round robin answer $`("Niederlande")
       .`the moderator eliminates the current round robin player`()
-      .`the moderator accepts round robin answer $`("Belgium")
-      .`the moderator accepts round robin answer $`("Austria")
+      .`the moderator accepts round robin answer $`("Belgien")
+      .`the moderator accepts round robin answer $`("Österreich")
       .`the moderator eliminates the current round robin player`()
 
     THEN
@@ -198,12 +198,12 @@ class GameITest : AbstractSpringIntegrationTest() {
       .`the moderator starts round robin in order $`(listOf(MAX, PAUL, JOHN))
 
     WHEN
-      .`the moderator accepts round robin answer $`("Germany")
-      .`the moderator accepts round robin answer $`("France")
-      .`the moderator accepts round robin answer $`("Spain")
-      .`the moderator accepts round robin answer $`("Austria")
-      .`the moderator accepts round robin answer $`("Belgium")
-      .`the moderator accepts round robin answer $`("Italy")
+      .`the moderator accepts round robin answer $`("Deutschland")
+      .`the moderator accepts round robin answer $`("Frankreich")
+      .`the moderator accepts round robin answer $`("Spanien")
+      .`the moderator accepts round robin answer $`("Österreich")
+      .`the moderator accepts round robin answer $`("Belgien")
+      .`the moderator accepts round robin answer $`("Italien")
       .`the moderator eliminates the current round robin player`()
       .`the moderator eliminates the current round robin player`()
 
@@ -211,7 +211,7 @@ class GameITest : AbstractSpringIntegrationTest() {
       .`the current question is still open`()
 
     WHEN
-      .`the moderator accepts round robin answer $`("Netherlands")
+      .`the moderator accepts round robin answer $`("Niederlande")
 
     THEN
       .`the current question is closed`()
