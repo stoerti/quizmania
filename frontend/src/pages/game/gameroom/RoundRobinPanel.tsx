@@ -22,6 +22,8 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
   const [playerOrder, setPlayerOrder] = useState(eligibleJoinedPlayerIds)
   const [answers, setAnswers] = useState<RoundRobinAnswer[]>([])
   const [selectedAnswer, setSelectedAnswer] = useState<RoundRobinAnswer | null>(null)
+  const [answerMenuOpen, setAnswerMenuOpen] = useState(false)
+  const answerInput = useRef<HTMLInputElement>(null)
   const latestAnswerRequest = useRef(0)
 
   useEffect(() => {
@@ -38,6 +40,29 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
     if (!moderator || question.roundRobinPlayerOrder.length === 0) return
     void loadAnswers('')
   }, [loadAnswers, moderator, question.roundRobinPlayerOrder.length, question.answers.length])
+
+  useEffect(() => {
+    if (!moderator || question.roundRobinPlayerOrder.length === 0) return
+    answerInput.current?.focus()
+  }, [moderator, question.roundRobinPlayerOrder.length, question.answers.length,
+    question.roundRobinEliminatedPlayerIds.length])
+
+  const acceptSelectedAnswer = useCallback(async () => {
+    if (selectedAnswer === null) return
+    await gameCommandService.resolveRoundRobinTurn(
+      game.id, question.gameQuestionId, question.roundRobinTurnNumber(), 'ACCEPT_ANSWER', selectedAnswer.id,
+    )
+    setSelectedAnswer(null)
+    answerInput.current?.focus()
+  }, [game.id, question, selectedAnswer])
+
+  const eliminateCurrentPlayer = useCallback(async () => {
+    await gameCommandService.resolveRoundRobinTurn(
+      game.id, question.gameQuestionId, question.roundRobinTurnNumber(), 'ELIMINATE',
+    )
+    setSelectedAnswer(null)
+    answerInput.current?.focus()
+  }, [game.id, question])
 
   const move = (index: number, offset: number) => {
     const next = [...playerOrder]
@@ -83,24 +108,27 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
           isOptionEqualToValue={(option, value) => option.id === value.id}
           getOptionDisabled={option => option.used}
           onChange={(_, value) => setSelectedAnswer(value)}
-          onInputChange={(_, value) => void loadAnswers(value)}
+          onInputChange={(_, value, reason) => {
+            if (reason === 'input') setSelectedAnswer(null)
+            void loadAnswers(value)
+          }}
+          onOpen={() => setAnswerMenuOpen(true)}
+          onClose={() => setAnswerMenuOpen(false)}
+          onKeyDown={event => {
+            if (event.key !== 'Enter' || selectedAnswer === null || answerMenuOpen) return
+            event.preventDefault()
+            void acceptSelectedAnswer()
+          }}
           renderOption={(props, option) => <li {...props}>{option.label}{option.used ? ' (already used)' : ''}</li>}
-          renderInput={params => <TextField {...params} label="Correct answer"/>}
+          renderInput={params => <TextField {...params} inputRef={answerInput} autoFocus label="Correct answer"/>}
         />
         <Stack id="roundRobinResolutionActions" direction="row" spacing={1}>
           <Button id="acceptRoundRobinAnswer" variant="contained" color="success" disabled={selectedAnswer === null}
                   sx={{flex: '7 1 0', minWidth: 0, whiteSpace: 'nowrap'}}
-                  onClick={async () => {
-                    await gameCommandService.resolveRoundRobinTurn(
-                      game.id, question.gameQuestionId, question.roundRobinTurnNumber(), 'ACCEPT_ANSWER', selectedAnswer!.id,
-                    )
-                    setSelectedAnswer(null)
-                  }}>Accept answer</Button>
+                  onClick={() => void acceptSelectedAnswer()}>Accept answer</Button>
           <Button id="eliminateRoundRobinPlayer" variant="contained" color="error"
                   sx={{flex: '3 1 0', minWidth: 0, whiteSpace: 'nowrap'}}
-                  onClick={() => gameCommandService.resolveRoundRobinTurn(
-                    game.id, question.gameQuestionId, question.roundRobinTurnNumber(), 'ELIMINATE',
-                  )}>No answer</Button>
+                  onClick={() => void eliminateCurrentPlayer()}>No answer</Button>
         </Stack>
       </Stack>
     </Paper>

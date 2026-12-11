@@ -96,8 +96,10 @@ test.describe('moderated multiplayer games', () => {
       await expect(moderator.page.locator('#roundRobinCurrentPlayer')).toHaveText('Max');
       await expect(max.page.locator('#roundRobinPlayerStatus')).toHaveText('Still in the game');
       await initialAnswersRequested;
+      const answerInput = moderator.page.getByRole('combobox', {name: 'Correct answer'});
       const acceptAnswerButton = moderator.page.locator('#acceptRoundRobinAnswer');
       const noAnswerButton = moderator.page.locator('#eliminateRoundRobinPlayer');
+      await expect(answerInput).toBeFocused();
       await expect(acceptAnswerButton).toBeDisabled();
       const [acceptBox, noAnswerBox] = await Promise.all([
         acceptAnswerButton.boundingBox(),
@@ -109,7 +111,7 @@ test.describe('moderated multiplayer games', () => {
       await expect(moderator.page.locator('#roundRobinModeratorControls'))
         .toHaveScreenshot('round-robin-moderator-controls-mobile.png');
 
-      await moderator.page.locator('#roundRobinAnswer').fill('Spanien');
+      await answerInput.fill('Spanien');
       await expect(moderator.page.getByRole('option', {name: 'Spanien', exact: true})).toBeVisible();
       const initialAnswersResponse = moderator.page.waitForResponse(response => {
         const url = new URL(response.url());
@@ -119,20 +121,31 @@ test.describe('moderated multiplayer games', () => {
       await initialAnswersResponse;
       await expect(moderator.page.getByRole('option', {name: 'Spanien', exact: true})).toBeVisible();
 
+      await answerInput.fill('Deutsch');
+      await expect(moderator.page.getByRole('option', {name: 'Deutschland', exact: true})).toBeVisible();
+      await answerInput.press('ArrowDown');
+      await answerInput.press('Enter');
+      await expect(acceptAnswerButton).toBeEnabled();
+      await expect(answerInput).toBeFocused();
+      await answerInput.press('Enter');
+      await expect(moderator.page.locator('#roundRobinCurrentPlayer')).toHaveText('Paul');
+      await expect(answerInput).toBeFocused();
+
       const accept = async (answer: string, nextPlayer: string) => {
-        await moderator.page.locator('#roundRobinAnswer').fill(answer);
+        await answerInput.fill(answer);
         await moderator.page.getByRole('option', {name: answer, exact: true}).click();
         await expect(acceptAnswerButton).toBeEnabled();
         await moderator.page.locator('#acceptRoundRobinAnswer').click();
         await expect(moderator.page.locator('#roundRobinCurrentPlayer')).toHaveText(nextPlayer);
+        await expect(answerInput).toBeFocused();
       };
 
-      await accept('Deutschland', 'Paul');
       await accept('Frankreich', 'John');
       await accept('Spanien', 'Max');
       await accept('Niederlande', 'Paul');
       await moderator.page.locator('#eliminateRoundRobinPlayer').click();
       await expect(moderator.page.locator('#roundRobinCurrentPlayer')).toHaveText('John');
+      await expect(answerInput).toBeFocused();
       await expect(paul.page.locator('#roundRobinPlayerStatus')).toHaveText('Ruled out');
       const secondAnswerRow = spectator.page.getByRole('row').filter({hasText: 'Niederlande'});
       await expect(secondAnswerRow.getByLabel('Paul eliminated')).toBeVisible();
