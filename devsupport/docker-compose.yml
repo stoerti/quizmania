@@ -2,7 +2,7 @@ version: '2'
 
 services:
   db:
-    image: postgres:18.1
+    image: postgres:19.0
     container_name: db
     environment:
       POSTGRES_DB: quizmania
@@ -11,7 +11,7 @@ services:
     ports:
       - '5432:5432'
   axonserver:
-    image: axoniq/axonserver:2026.1.4-jdk-21
+    image: axoniq/axonserver:2026.1.9-jdk-21
     hostname: axonserver
     environment:
       AXONIQ_AXONSERVER_STANDALONE_DCB: "true"
