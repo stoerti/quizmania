@@ -35,7 +35,7 @@ interface Question {
     val phrase: String
     val imagePath: String?
     val answerImagePath: String?
-    val correctAnswer: String
+    val correctAnswers: List<String>
 }
 
 sealed class AbstractQuestion(
@@ -47,7 +47,7 @@ data class ChoiceQuestion(
   override val phrase: String,
   override val imagePath: String? = null,
   override val answerImagePath: String? = null,
-  override val correctAnswer: String,
+  override val correctAnswers: List<String>,
   val answerOptions: List<String>
 ) : AbstractQuestion(QuestionType.CHOICE)
 
@@ -56,20 +56,16 @@ data class MultipleChoiceQuestion(
   override val phrase: String,
   override val imagePath: String? = null,
   override val answerImagePath: String? = null,
-  override val correctAnswer: String,
+  override val correctAnswers: List<String>,
   val answerOptions: List<String>
-) : AbstractQuestion(QuestionType.MULTIPLE_CHOICE) {
-  fun correctAnswers(): List<String> {
-    return correctAnswer.split(",").map { it.trim() }
-  }
-}
+) : AbstractQuestion(QuestionType.MULTIPLE_CHOICE)
 
 data class FreeInputQuestion(
   override val id: QuestionId,
   override val phrase: String,
   override val imagePath: String? = null,
   override val answerImagePath: String? = null,
-  override val correctAnswer: String,
+  override val correctAnswers: List<String>,
 ) : AbstractQuestion(QuestionType.FREE_INPUT)
 
 data class EstimateQuestion(
@@ -77,7 +73,7 @@ data class EstimateQuestion(
   override val phrase: String,
   override val imagePath: String? = null,
   override val answerImagePath: String? = null,
-  override val correctAnswer: String,
+  override val correctAnswers: List<String>,
 ) : AbstractQuestion(QuestionType.ESTIMATE)
 
 data class SortQuestion(
@@ -85,7 +81,7 @@ data class SortQuestion(
   override val phrase: String,
   override val imagePath: String? = null,
   override val answerImagePath: String? = null,
-  override val correctAnswer: String,
+  override val correctAnswers: List<String>,
   val answerOptions: List<String>
 ) : AbstractQuestion(QuestionType.SORT)
 
@@ -94,6 +90,5 @@ data class RoundRobinQuestion(
   override val phrase: String,
   override val imagePath: String? = null,
   override val answerImagePath: String? = null,
-  override val correctAnswer: String = "",
-  val answerOptions: List<String>,
+  override val correctAnswers: List<String>,
 ) : AbstractQuestion(QuestionType.ROUND_ROBIN)

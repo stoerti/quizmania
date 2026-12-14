@@ -3,42 +3,42 @@
     "id": "choice_01",
     "type": "CHOICE",
     "phrase": "How many Nazgul are there?",
-    "correctAnswer": "9",
+    "correctAnswers": ["9"],
     "answerOptions": ["3", "7", "9", "42"]
   },
   {
     "id": "choice_02",
     "type": "CHOICE",
     "phrase": "Wie heißt die Hauptstadt von Deutschland?",
-    "correctAnswer": "Berlin",
+    "correctAnswers": ["Berlin"],
     "answerOptions": ["Hamburg", "Berlin", "München", "Frankfurt"]
   },
   {
     "id": "choice_03",
     "type": "CHOICE",
     "phrase": "Was ist der größte Planet des Sonnensystems?",
-    "correctAnswer": "Jupiter",
+    "correctAnswers": ["Jupiter"],
     "answerOptions": ["Mars", "Jupiter", "Venus", "Pluto"]
   },
   {
     "id": "choice_04",
     "type": "CHOICE",
     "phrase": "Wo wurde die Currywurst erfunden?",
-    "correctAnswer": "Berlin",
+    "correctAnswers": ["Berlin"],
     "answerOptions": ["Hamburg", "Berlin", "Dortmund", "Frankfurt"]
   },
   {
     "id": "choice_05",
     "type": "CHOICE",
     "phrase": "An welchem Fluss liegt Hamburg?",
-    "correctAnswer": "Elbe",
+    "correctAnswers": ["Elbe"],
     "answerOptions": ["Donau", "Weser", "Spree", "Elbe"]
   },
   {
     "id": "choice_06",
     "type": "CHOICE",
     "phrase": "Welche Farbe hat diese Frucht?",
-    "correctAnswer": "Rot",
+    "correctAnswers": ["Rot"],
     "answerImagePath": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/320px-Red_Apple.jpg",
     "answerOptions": ["Gelb", "Grün", "Rot", "Blau"]
   }

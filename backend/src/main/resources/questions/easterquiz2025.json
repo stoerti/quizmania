@@ -3,28 +3,28 @@
     "id": "easter_geografie_01",
     "type": "FREE_INPUT",
     "phrase": "Welches Land ist das?",
-    "correctAnswer": "Chile",
+    "correctAnswers": ["Chile"],
     "imagePath": "../assets/img/chile.png"
   },
   {
     "id": "easter_geografie_02",
     "type": "FREE_INPUT",
     "phrase": "Welches Land ist das?",
-    "correctAnswer": "Vietnam",
+    "correctAnswers": ["Vietnam"],
     "imagePath": "../assets/img/vietnam.jpg"
   },
   {
     "id": "easter_geografie_03",
     "type": "FREE_INPUT",
     "phrase": "Welches Land ist das?",
-    "correctAnswer": "Südafrika",
+    "correctAnswers": ["Südafrika"],
     "imagePath": "../assets/img/southafrica.jpg"
   },
   {
     "id": "easter_geografie_04",
     "type": "FREE_INPUT",
     "phrase": "Welches Land ist das?",
-    "correctAnswer": "Schweiz",
+    "correctAnswers": ["Schweiz"],
     "imagePath": "../assets/img/switzerland.jpg"
   },
 
@@ -32,35 +32,35 @@
     "id": "easter_geografie_11",
     "type": "FREE_INPUT",
     "phrase": "Welches Gewässer ist das?",
-    "correctAnswer": "Nil",
+    "correctAnswers": ["Nil"],
     "imagePath": "../assets/img/nile.jpg"
   },
   {
     "id": "easter_geografie_12",
     "type": "FREE_INPUT",
     "phrase": "Welches Gewässer ist das?",
-    "correctAnswer": "Bodensee",
+    "correctAnswers": ["Bodensee"],
     "imagePath": "../assets/img/bodensee.jpg"
   },
   {
     "id": "easter_geografie_13",
     "type": "FREE_INPUT",
     "phrase": "Welches Gewässer ist das?",
-    "correctAnswer": "Ostsee",
+    "correctAnswers": ["Ostsee"],
     "imagePath": "../assets/img/ostsee.jpg"
   },
   {
     "id": "easter_geografie_14",
     "type": "FREE_INPUT",
     "phrase": "Welches Gewässer ist das?",
-    "correctAnswer": "Lake Superior",
+    "correctAnswers": ["Lake Superior"],
     "imagePath": "../assets/img/lake-superior.jpg"
   },
   {
     "id": "easter_geografie_21",
     "type": "MULTIPLE_CHOICE",
     "phrase": "Welche Länder sind Monarchien?",
-    "correctAnswer": "Luxemburg, Kanada, Marokko, Kambodscha",
+    "correctAnswers": ["Luxemburg", "Kanada", "Marokko", "Kambodscha"],
     "answerOptions": ["Luxemburg", "Chile", "Tunesien", "Kanada", "Nepal", "Marokko", "Vietnam", "Kambodscha"]
   },
 
@@ -69,98 +69,98 @@
     "id": "quizmas_filmrollen_01",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "John McClane",
+    "correctAnswers": ["John McClane"],
     "imagePath": "../assets/img/film-roles/john-mcclane.jpg"
   },
   {
     "id": "quizmas_filmrollen_02",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "Jack O'Neill",
+    "correctAnswers": ["Jack O'Neill"],
     "imagePath": "../assets/img/film-roles/jack-oneill.jpg"
   },
   {
     "id": "quizmas_filmrollen_03",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "Katniss Everdeen",
+    "correctAnswers": ["Katniss Everdeen"],
     "imagePath": "../assets/img/film-roles/katniss-everdeen.jpg"
   },
   {
     "id": "quizmas_filmrollen_04",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "Pete Mitchell",
+    "correctAnswers": ["Pete Mitchell"],
     "imagePath": "../assets/img/film-roles/pete-mitchell.webp"
   },
   {
     "id": "quizmas_filmrollen_05",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "William Turner",
+    "correctAnswers": ["William Turner"],
     "imagePath": "../assets/img/film-roles/will-turner.webp"
   },
   {
     "id": "quizmas_filmrollen_06",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "Fry Farnsworth",
+    "correctAnswers": ["Fry Farnsworth"],
     "imagePath": "../assets/img/film-roles/fry-farnsworth.webp"
   },
   {
     "id": "quizmas_filmrollen_07",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "Natasha Romanoff",
+    "correctAnswers": ["Natasha Romanoff"],
     "imagePath": "../assets/img/film-roles/natasha-romanoff.jpg"
   },
   {
     "id": "quizmas_filmrollen_08",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "Dominic Toretto",
+    "correctAnswers": ["Dominic Toretto"],
     "imagePath": "../assets/img/film-roles/dominic-toretto.webp"
   },
   {
     "id": "quizmas_filmrollen_09",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "Brienne of Tarth",
+    "correctAnswers": ["Brienne of Tarth"],
     "imagePath": "../assets/img/film-roles/brienne-of-tarth.webp"
   },
   {
     "id": "quizmas_filmrollen_10",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "Don Vito Corleone",
+    "correctAnswers": ["Don Vito Corleone"],
     "imagePath": "../assets/img/film-roles/vito-corleone.jpg"
   },
   {
     "id": "quizmas_filmrollen_11",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "Paul Atreides",
+    "correctAnswers": ["Paul Atreides"],
     "imagePath": "../assets/img/film-roles/paul-atreides.webp"
   },
   {
     "id": "quizmas_filmrollen_12",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "Kathryn Janeway",
+    "correctAnswers": ["Kathryn Janeway"],
     "imagePath": "../assets/img/film-roles/kathryn-janeway.jpg"
   },
   {
     "id": "quizmas_filmrollen_13",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "Michael Scott",
+    "correctAnswers": ["Michael Scott"],
     "imagePath": "../assets/img/film-roles/michael-scott.jpg"
   },
   {
     "id": "quizmas_filmrollen_14",
     "type": "FREE_INPUT",
     "phrase": "Wie heißt diese Filmrolle mit vollem Namen?",
-    "correctAnswer": "Monica Geller",
+    "correctAnswers": ["Monica Geller"],
     "imagePath": "../assets/img/film-roles/monica-geller.webp"
   },
 
@@ -168,55 +168,55 @@
     "id": "easter_random_01",
     "type": "CHOICE",
     "phrase": "Welcher Kontinent wurde nach einem Eroberer benannt?",
-    "correctAnswer": "Afrika",
+    "correctAnswers": ["Afrika"],
     "answerOptions": ["Asien", "Australien", "Amerika", "Afrika"]
   },
   {
     "id": "easter_random_02",
     "type": "FREE_INPUT",
     "phrase": "Wie viele Fenster hat die Burg im Hamburger Stadtwappen?",
-    "correctAnswer": "0"
+    "correctAnswers": ["0"]
   },
   {
     "id": "easter_random_03",
     "type": "CHOICE",
     "phrase": "Welcher Herrscher erhob eine Steuer für das Tragen eines Bartes?",
-    "correctAnswer": "Peter der Große",
+    "correctAnswers": ["Peter der Große"],
     "answerOptions": ["Napoleon", "Otto von Bismarck", "Adolf Hitler", "Peter der Große"]
   },
   {
     "id": "easter_random_04",
     "type": "MULTIPLE_CHOICE",
     "phrase": "Berg oder Käse? Markiere die Käsesorten",
-    "correctAnswer": "Beaufort, Taleggio, Serra da Estrela, Montasio",
+    "correctAnswers": ["Beaufort", "Taleggio", "Serra da Estrela", "Montasio"],
     "answerOptions": ["Eiger", "Beaufort", "Taleggio", "Serra da Estrela", "Grivola", "Aneto", "Montasio", "Rocciamelone"]
   },
   {
     "id": "easter_random_05",
     "type": "CHOICE",
     "phrase": "Welches Video ist mit über 15 Milliarden Aufrufen das meistgesehene Youtube Video?",
-    "correctAnswer": "Babyshark Dance",
+    "correctAnswers": ["Babyshark Dance"],
     "answerOptions": ["Babyshark Dance", "Gangnam Style", "Shape of You", "Despacito"]
   },
   {
     "id": "easter_random_06",
     "type": "CHOICE",
     "phrase": "Welches Tier gibt es nicht?",
-    "correctAnswer": "Chuck-Norris-Schabe",
+    "correctAnswers": ["Chuck-Norris-Schabe"],
     "answerOptions": ["Hitler-Käfer", "Barack-Obama-Fisch", "Beyoncé-Fliege", "Chuck-Norris-Schabe"]
   },
   {
     "id": "easter_random_07",
     "type": "CHOICE",
     "phrase": "Wofür steht das schweizer Landeskennzeichen CH?",
-    "correctAnswer": "Confoederatio Helvetica",
+    "correctAnswers": ["Confoederatio Helvetica"],
     "answerOptions": ["Campagne Helvétique", "Chwitz", "Confoederatio Helvetica", "Consiglio Helvetico"]
   },
   {
     "id": "easter_random_08",
     "type": "CHOICE",
     "phrase": "Was ist das?",
-    "correctAnswer": "Ethanol",
+    "correctAnswers": ["Ethanol"],
     "imagePath": "../assets/img/ethanol.jpg",
     "answerOptions": ["Buthan", "Ethanol", "Benzol", "Essigsäure"]
   },
@@ -224,14 +224,14 @@
     "id": "easter_random_09",
     "type": "CHOICE",
     "phrase": "Welches war noch nie Jugendwort des Jahres?",
-    "correctAnswer": "Rumoxidieren",
+    "correctAnswers": ["Rumoxidieren"],
     "answerOptions": ["Rumoxidieren", "Smombie", "Swag", "I bims"]
   },
   {
     "id": "easter_random_10",
     "type": "MULTIPLE_CHOICE",
     "phrase": "In welchen Ländern fährt man auf der linken Straßenseite?",
-    "correctAnswer": "Japan, Pakistan, Suriname",
+    "correctAnswers": ["Japan", "Pakistan", "Suriname"],
     "answerOptions": ["Oman", "Japan", "Madagaskar", "China", "Pakistan", "Suriname"]
   },
 
@@ -242,96 +242,96 @@
     "id": "easter_bonusrunde_01",
     "type": "FREE_INPUT",
     "phrase": "Wofür steht CMYK?",
-    "correctAnswer": "Cyan magenta yellow black"
+    "correctAnswers": ["Cyan magenta yellow black"]
   },
   {
     "id": "easter_bonusrunde_02",
     "type": "CHOICE",
     "phrase": "Welches ist eine Hülsenfrucht?",
-    "correctAnswer": "Erdnuss",
+    "correctAnswers": ["Erdnuss"],
     "answerOptions": ["Haselnuss", "Kastanie", "Erdnuss", "Walnuss"]
   },
   {
     "id": "easter_bonusrunde_03",
     "type": "FREE_INPUT",
     "phrase": "Welcher Nachbar eines Vokals fehlt in dieser Reihe?\n\nBF?PV",
-    "correctAnswer": "J"
+    "correctAnswers": ["J"]
   },
   {
     "id": "easter_bonusrunde_04",
     "type": "FREE_INPUT",
     "phrase": "Nenne ein Element, das nach einem Planeten benannt wurde.",
-    "correctAnswer": "Uran oder Neptunium"
+    "correctAnswers": ["Uran oder Neptunium"]
   },
   {
     "id": "easter_bonusrunde_05",
     "type": "CHOICE",
     "phrase": "Wer oder was liegt am Point Nemo begraben?",
-    "correctAnswer": "Weltraumschrott",
+    "correctAnswers": ["Weltraumschrott"],
     "answerOptions": ["Weltraumschrott", "Die Titanic", "britischer Atommüll", "Der Flug MH370"]
   },
   {
     "id": "easter_bonusrunde_06",
     "type": "CHOICE",
     "phrase": "In welchem dieser Wörter versteckt sich KEIN häufiger deutscher Vorname?",
-    "correctAnswer": "Beschichtung",
+    "correctAnswers": ["Beschichtung"],
     "answerOptions": ["Polarstation", "Atemmaske", "Verabschiedung", "Beschichtung"]
   },
   {
     "id": "easter_bonusrunde_07",
     "type": "FREE_INPUT",
     "phrase": "Was ist die Quersumme von 237562378?",
-    "correctAnswer": "43"
+    "correctAnswers": ["43"]
   },
   {
     "id": "easter_bonusrunde_08",
     "type": "FREE_INPUT",
     "phrase": "Von wem stammt der Satz \"Niemand hat die Absicht eine Mauer zu errichten\"?",
-    "correctAnswer": "Walter Ulbricht"
+    "correctAnswers": ["Walter Ulbricht"]
   },
   {
     "id": "easter_bonusrunde_09",
     "type": "FREE_INPUT",
     "phrase": "Wer hat Vorfahrt?",
     "imagePath": "../assets/img/vorfahrt.jpg",
-    "correctAnswer": "Ich"
+    "correctAnswers": ["Ich"]
   },
   {
     "id": "easter_bonusrunde_10",
     "type": "FREE_INPUT",
     "phrase": "Was ist ein Küfer?",
-    "correctAnswer": "Fassbinder"
+    "correctAnswers": ["Fassbinder"]
   },
   {
     "id": "easter_bonusrunde_11",
     "type": "CHOICE",
     "phrase": "Mit der Formel 4πr^2 berechnet man die Oberfläche welchen Körpers?",
-    "correctAnswer": "Kugel",
+    "correctAnswers": ["Kugel"],
     "answerOptions": ["Zylinder", "Kugel", "Kegel", "Pyramide"]
   },
   {
     "id": "easter_bonusrunde_12",
     "type": "FREE_INPUT",
     "phrase": "Wofür steht das I in FBI?",
-    "correctAnswer": "Investigation"
+    "correctAnswers": ["Investigation"]
   },
   {
     "id": "easter_bonusrunde_13",
     "type": "FREE_INPUT",
     "phrase": "Welche Sprache ist das?",
-    "correctAnswer": "Koreanisch",
+    "correctAnswers": ["Koreanisch"],
     "imagePath": "../assets/img/koreanisch.png"
   },
   {
     "id": "easter_bonusrunde_14",
     "type": "FREE_INPUT",
     "phrase": "In einer alphabetischen Liste aller 16 deutschen Bundesländer, welches wäre das erste?",
-    "correctAnswer": "Baden-Württemberg"
+    "correctAnswers": ["Baden-Württemberg"]
   },
   {
     "id": "easter_bonusrunde_15",
     "type": "FREE_INPUT",
     "phrase": "Das wie vielte Mal in Folge wird die SPD am 6. Mai potenziell Teil der Bundesregierung sein?",
-    "correctAnswer": "Das vierte Mal"
+    "correctAnswers": ["Das vierte Mal"]
   }
 ]

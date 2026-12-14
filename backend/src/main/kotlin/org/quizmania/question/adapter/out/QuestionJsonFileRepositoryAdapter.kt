@@ -24,7 +24,7 @@ class QuestionJsonFileRepositoryAdapter : QuestionRepository, QuestionSetReposit
 
   @PostConstruct
   fun postConstruct() {
-    PathMatchingResourcePatternResolver().getResources("classpath:questions/*.json").forEach { resource ->
+    PathMatchingResourcePatternResolver().getResources("classpath*:questions/*.json").forEach { resource ->
       val json = resource.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
       val fileQuestions = objectMapper.readValue<List<Question>>(json).map { it.id to it }
       logger.info { "Loaded ${fileQuestions.size} questions from ${resource.filename}" }
@@ -35,7 +35,7 @@ class QuestionJsonFileRepositoryAdapter : QuestionRepository, QuestionSetReposit
     logger.info {"Loaded ${questions.size} questions into the database" }
 
 
-    PathMatchingResourcePatternResolver().getResources("classpath:questionsets/*.json").forEach { resource ->
+    PathMatchingResourcePatternResolver().getResources("classpath*:questionsets/*.json").forEach { resource ->
       val json = resource.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
       val fileQuestionSet = objectMapper.readValue<QuestionSet>(json)
       logger.info { "Loaded ${fileQuestionSet.name} from ${resource.filename}" }

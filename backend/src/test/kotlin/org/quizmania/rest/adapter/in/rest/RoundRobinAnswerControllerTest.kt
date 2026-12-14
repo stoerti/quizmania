@@ -41,7 +41,7 @@ class RoundRobinAnswerControllerTest {
     val snapshot = RoundRobinQuestion(
       id = "round-robin",
       phrase = "Name one",
-      answerOptions = listOf("Snapshot answer", "Unused answer"),
+      correctAnswers = listOf("Snapshot answer", "Unused answer"),
     )
     val events = listOf(
       questionAsked(

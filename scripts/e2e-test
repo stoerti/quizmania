@@ -5,6 +5,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 E2E_DIR="$ROOT_DIR/e2e"
 OUTPUT_DIR="$E2E_DIR/output"
+TEST_RESOURCES="$ROOT_DIR/backend/src/test/resources"
 COMPOSE_FILE="$ROOT_DIR/devsupport/docker-compose-e2e.yml"
 COMPOSE_PROJECT="${QUIZMANIA_E2E_PROJECT:-quizmania-e2e}"
 DB_PORT="${QUIZMANIA_E2E_DB_PORT:-55432}"
@@ -61,7 +62,8 @@ env \
   SERVER_PORT="$APP_PORT" \
   SPRING_DATASOURCE_URL="jdbc:postgresql://127.0.0.1:$DB_PORT/quizmania" \
   AXON_AXONSERVER_SERVERS="127.0.0.1:$AXON_GRPC_PORT" \
-  java -jar "$APP_JAR" >"$OUTPUT_DIR/backend.log" 2>&1 &
+  java -Dloader.path="$TEST_RESOURCES" -cp "$APP_JAR" \
+    org.springframework.boot.loader.launch.PropertiesLauncher >"$OUTPUT_DIR/backend.log" 2>&1 &
 APP_PID=$!
 
 echo "Waiting for Quizmania readiness"

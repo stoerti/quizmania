@@ -96,7 +96,7 @@ export const PlayerGameRoomPanel = ({game, player}: PlayerGameRoomPanelProps) =>
       }
       return <Stack spacing={2} alignItems={"center"}>
         <QuestionPhrasePanel gameQuestion={question}/>
-        <CorrectAnswerContainer correctAnswer={question.question.correctAnswer}/>
+        <CorrectAnswerContainer correctAnswers={question.question.correctAnswers}/>
         <Table aria-label="simple table">
           <TableHead>
             <TableRow>
@@ -146,7 +146,7 @@ export const PlayerGameRoomPanel = ({game, player}: PlayerGameRoomPanelProps) =>
       return <Stack spacing={2} alignItems={"center"}>
         <QuestionPhrasePanel gameQuestion={question}/>
         {question.questionMode !== GameQuestionMode.ROUND_ROBIN &&
-          <CorrectAnswerContainer correctAnswer={question.question.correctAnswer}/>}
+          <CorrectAnswerContainer correctAnswers={question.question.correctAnswers}/>}
         {nextButton}
         <Scoreboard game={game} mode={ScoreboardMode.QUESTION}/>
       </Stack>

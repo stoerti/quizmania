@@ -205,8 +205,7 @@ function questionAsked(id: string, number: number, phrase: string, answer: strin
       phrase: phrase,
       imagePath: undefined,
       answerImagePath: undefined,
-      correctAnswer: answer,
-      answerOptions: []
+      correctAnswers: [answer],
     },
   }
 }

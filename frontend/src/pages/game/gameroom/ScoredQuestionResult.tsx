@@ -3,7 +3,6 @@ import {Grid, Paper, Stack, Table, TableBody, TableCell, TableHead, TableRow, Ty
 import React from "react";
 import {Scoreboard, ScoreboardMode} from "./Scoreboard";
 import {QuestionType} from "../../../services/GameEventTypes";
-import {splitAnswerItems} from "../../../utils/answerFormatter";
 import {CorrectAnswerContainer} from "../question/CorrectAnswerContainer.tsx";
 
 export type ScoredQuestionResultProps = {
@@ -29,7 +28,7 @@ export const ScoredQuestionResult = ({game}: ScoredQuestionResultProps) => {
 
   // For SORT questions, use two-column layout
   if (question.question.type === QuestionType.SORT) {
-    const correctAnswers = splitAnswerItems(question.question.correctAnswer);
+    const correctAnswers = question.question.correctAnswers;
 
     return (
       <Grid container spacing={2} sx={{width: '100%', maxWidth: 1200}}>
@@ -72,7 +71,7 @@ export const ScoredQuestionResult = ({game}: ScoredQuestionResultProps) => {
               Answer
             </Typography>
             <Typography variant="h4" component="div" sx={{marginBottom: 2}}>
-              {question.question.correctAnswer}
+              {question.question.correctAnswers.join(', ')}
             </Typography>
             <img
               src={question.question.answerImagePath}
@@ -91,7 +90,7 @@ export const ScoredQuestionResult = ({game}: ScoredQuestionResultProps) => {
   // For other question types, use standard layout
   return (
     <Stack spacing={2} sx={{width: '100%'}} alignItems={"center"}>
-      <CorrectAnswerContainer correctAnswer={question.question.correctAnswer} />
+      <CorrectAnswerContainer correctAnswers={question.question.correctAnswers} />
       <Scoreboard game={game} mode={ScoreboardMode.QUESTION}/>
     </Stack>
   );

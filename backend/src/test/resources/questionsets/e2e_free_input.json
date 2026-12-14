@@ -1,0 +1,14 @@
+{
+  "id": "e2e_free_input",
+  "name": "E2E Free Input",
+  "rounds": [
+    {
+      "name": "Free input",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 10
+      },
+      "questions": ["e2e_freeinput_01"]
+    }
+  ]
+}

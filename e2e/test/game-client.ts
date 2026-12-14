@@ -31,6 +31,20 @@ export class GameClient {
     await this.page.getByRole('button', {name: answer, exact: true}).click();
   }
 
+  async answerMultipleChoice(answers: string[]) {
+    for (const answer of answers) {
+      await this.answerChoice(answer);
+    }
+    await this.page.getByRole('button', {name: 'Confirm', exact: true}).click();
+  }
+
+  async answerSort(downMoves: number[]) {
+    for (const index of downMoves) {
+      await this.page.locator(`#sort-down-${index}`).click();
+    }
+    await this.page.locator('#submitSortAnswer').click();
+  }
+
   async buzz() {
     await this.page.locator('#buzzer').click();
   }

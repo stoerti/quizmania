@@ -1,0 +1,14 @@
+{
+  "id": "e2e_estimate",
+  "name": "E2E Estimate",
+  "rounds": [
+    {
+      "name": "Estimate",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 30
+      },
+      "questions": ["e2e_estimate_01"]
+    }
+  ]
+}

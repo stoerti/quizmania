@@ -42,7 +42,7 @@ export const ModeratorGameRoomPanel = ({game}: ModeratorGameRoomPanelProps) => {
         || question.question.type === QuestionType.SORT) {
         answerContainer = <Stack spacing={2} direction="column" justifyContent="center" alignItems="center" useFlexGap
                                  flexWrap="wrap">
-          {question.question.answerOptions.map((answer, index) =>
+          {question.question.answerOptions?.map((answer, index) =>
             <Button key={index} variant="contained" sx={{width: '80%', maxWidth: '300px'}}>{answer}</Button>)}
         </Stack>
       }
@@ -75,7 +75,7 @@ export const ModeratorGameRoomPanel = ({game}: ModeratorGameRoomPanelProps) => {
           container =
             <Box sx={{maxWidth: BUZZER_CONTAINER_MAX_WIDTH, width: '100%'}}>
               <Stack spacing={2}>
-                <CorrectAnswerContainer correctAnswer={question.question.correctAnswer}/>
+                <CorrectAnswerContainer correctAnswers={question.question.correctAnswers}/>
                 <Button id="closeQuestion" sx={{margin: 'auto'}} startIcon={<StopCircle/>} variant="contained"
                         onClick={() => gameCommandService.closeQuestion(game.id, question.gameQuestionId)}
                 >Close question</Button>
@@ -100,7 +100,7 @@ export const ModeratorGameRoomPanel = ({game}: ModeratorGameRoomPanelProps) => {
           container =
             <Box sx={{display: 'block', m: 'auto', alignContent: 'center', maxWidth: BUZZER_CONTAINER_MAX_WIDTH, width: '100%'}}>
               <Stack spacing={2}>
-                <CorrectAnswerContainer correctAnswer={question.question.correctAnswer}/>
+                <CorrectAnswerContainer correctAnswers={question.question.correctAnswers}/>
                 <Box sx={{marginTop: 5, marginBottom: 5}}>
                   <Typography sx={{flex: '1 1 100%', textAlign: 'center'}} variant="body1" component="div">
                     Player on the clock:
@@ -146,7 +146,7 @@ export const ModeratorGameRoomPanel = ({game}: ModeratorGameRoomPanelProps) => {
       return (
         <Stack spacing={2}>
           <QuestionPhrasePanel gameQuestion={question}/>
-          <CorrectAnswerContainer correctAnswer={question.question.correctAnswer}/>
+          <CorrectAnswerContainer correctAnswers={question.question.correctAnswers}/>
           <Button id="rateQuestion" sx={{margin: 'auto'}} startIcon={<PlayArrow/>} variant="contained"
                   onClick={() => gameCommandService.scoreQuestion(game.id, question.gameQuestionId)}
           >Rate question</Button>
@@ -161,7 +161,7 @@ export const ModeratorGameRoomPanel = ({game}: ModeratorGameRoomPanelProps) => {
             </TableHead>
             <TableBody>
               {[...question.answers].sort((a1, a2) => game.findPlayerName(a1.gamePlayerId).localeCompare(game.findPlayerName(a2.gamePlayerId))).map(answer => {
-                const answerCorrect = answer.answer.toLowerCase() === question.question.correctAnswer.toLowerCase() // TODO better check if answer is correct
+                const answerCorrect = answer.answer.toLowerCase() === question.question.correctAnswers.join(', ').toLowerCase() // TODO better check if answer is correct
                 const icon = answerCorrect ? <CheckCircle color='success'/> : <Cancel color='error'/>
                 const action = !answerCorrect ?
                   <IconButton
@@ -173,7 +173,7 @@ export const ModeratorGameRoomPanel = ({game}: ModeratorGameRoomPanelProps) => {
                             gameQuestionId: question.gameQuestionId,
                             gamePlayerId: answer.gamePlayerId,
                             playerAnswerId: answer.id,
-                            answer: question.question.correctAnswer
+                            answer: question.question.correctAnswers.join(', ')
                           })
                         } catch (error) {
                           if (error instanceof GameException) {
@@ -209,7 +209,7 @@ export const ModeratorGameRoomPanel = ({game}: ModeratorGameRoomPanelProps) => {
         <Stack spacing={2} alignItems={"center"}>
           <QuestionPhrasePanel gameQuestion={question}/>
           {question.questionMode !== GameQuestionMode.ROUND_ROBIN &&
-            <CorrectAnswerContainer correctAnswer={question.question.correctAnswer}/>}
+            <CorrectAnswerContainer correctAnswers={question.question.correctAnswers}/>}
           <div style={{display: "flex", alignItems: "center"}}>
             <Button id="nextQuestion" sx={{margin: 'auto'}} startIcon={<PlayArrow/>} variant="contained"
                     onClick={

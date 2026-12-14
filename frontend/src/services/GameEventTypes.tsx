@@ -34,8 +34,8 @@ export type Question = {
   phrase: string,
   imagePath: string | undefined,
   answerImagePath: string | undefined,
-  correctAnswer: string,
-  answerOptions: string[]
+  correctAnswers: string[],
+  answerOptions?: string[],
 }
 
 export type GameCreatedEvent = {

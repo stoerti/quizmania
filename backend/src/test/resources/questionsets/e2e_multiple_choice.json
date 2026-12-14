@@ -1,0 +1,14 @@
+{
+  "id": "e2e_multiple_choice",
+  "name": "E2E Multiple Choice",
+  "rounds": [
+    {
+      "name": "Multiple choice",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 30
+      },
+      "questions": ["e2e_multiple_choice_01"]
+    }
+  ]
+}

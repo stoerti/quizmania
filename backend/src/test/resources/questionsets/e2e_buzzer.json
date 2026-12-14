@@ -9,9 +9,9 @@
         "secondsToAnswer": 10
       },
       "questions": [
-        "choice_03",
-        "choice_04",
-        "choice_05"
+        "e2e_choice_03",
+        "e2e_choice_04",
+        "e2e_choice_05"
       ]
     }
   ]

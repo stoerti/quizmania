@@ -35,19 +35,19 @@ class QuestionScoringPolicy(
   }
 
   internal fun resolvePointsChoiceQuestion(): Map<GamePlayerId, Int> {
+    val correctAnswer = question.correctAnswers.single()
     if (questionMode == GameQuestionMode.BUZZER) {
-      return playerAnswers.associate { it.gamePlayerId to if (it.answer == question.correctAnswer) 20 else -10 }
+      return playerAnswers.associate { it.gamePlayerId to if (it.answer == correctAnswer) 20 else -10 }
     }
 
-    return playerAnswers.filter { it.answer == question.correctAnswer }
+    return playerAnswers.filter { it.answer == correctAnswer }
       .associate { it.gamePlayerId to 10 }
   }
 
   internal fun resolvePointsMultipleChoiceQuestion(): Map<GamePlayerId, Int> {
-    val correctAnswers = question.correctAnswer.split(",").map { it.trim() }
-
-    return playerAnswers.associate { it.gamePlayerId to calculateMultipleChoicePoints(it.answer, correctAnswers) }
-      .toMap()
+    return playerAnswers.associate {
+      it.gamePlayerId to calculateMultipleChoicePoints(it.answer, question.correctAnswers)
+    }
   }
 
   internal fun calculateMultipleChoicePoints(
@@ -62,18 +62,19 @@ class QuestionScoringPolicy(
   }
 
   internal fun resolvePointsFreeInputQuestion(): Map<GamePlayerId, Int> {
+    val correctAnswer = question.correctAnswers.single()
     if (questionMode == GameQuestionMode.BUZZER) {
-      return playerAnswers.associate { it.gamePlayerId to if (it.answer == question.correctAnswer) 20 else -10 }
+      return playerAnswers.associate { it.gamePlayerId to if (it.answer == correctAnswer) 20 else -10 }
     }
 
     return playerAnswers.filter {
-      cleanupAnswerString(it.answer) == cleanupAnswerString(question.correctAnswer)
+      cleanupAnswerString(it.answer) == cleanupAnswerString(correctAnswer)
     }
       .associate { it.gamePlayerId to 10 }
   }
 
   internal fun resolvePointsEstimateQuestion(): Map<GamePlayerId, Int> {
-    val correctAnswerInt = question.correctAnswer.toInt()
+    val correctAnswerInt = question.correctAnswers.single().toInt()
     return playerAnswers.map { it.gamePlayerId to (it.answer.toInt().minus(correctAnswerInt)).absoluteValue }
       .sortedWith { p1, p2 -> p2.second.compareTo(p1.second) }
       .reversed()
@@ -89,7 +90,7 @@ class QuestionScoringPolicy(
   }
 
   internal fun resolvePointsSortQuestion(): Map<GamePlayerId, Int> {
-    val correctOrder = question.correctAnswer.split(",").map { it.trim() }
+    val correctOrder = question.correctAnswers
     val maxDistance = calculateMaxDistance(correctOrder.size)
 
     return playerAnswers.associate { playerAnswer ->

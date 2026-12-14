@@ -11,15 +11,16 @@ Questions and question sets are JSON resources packaged with the backend:
 
 ### Questions
 
-Every question has an `id`, `type`, `phrase`, and `correctAnswer`. The optional `imagePath` and `answerImagePath` properties add an image to the question or answer.
+Every question has an `id`, `type`, `phrase`, and a `correctAnswers` array of strings. The optional `imagePath` and `answerImagePath` properties add an image to the question or answer.
 
-Five question types are supported:
+Six question types are supported:
 
 - `CHOICE`: one answer from `answerOptions`
 - `MULTIPLE_CHOICE`: multiple answers from `answerOptions`
 - `FREE_INPUT`: a textual answer
 - `ESTIMATE`: a numeric answer stored as a string
-- `SORT`: puts the values from `answerOptions` into the order expressed by `correctAnswer`
+- `SORT`: puts the values from `answerOptions` into the order expressed by `correctAnswers`
+- `ROUND_ROBIN`: each entry in `correctAnswers` is a valid answer that can be used once per question
 
 Example:
 
@@ -29,7 +30,7 @@ Example:
     "id": "question01",
     "type": "CHOICE",
     "phrase": "Which US president was NOT assassinated in office?",
-    "correctAnswer": "Theodore Roosevelt",
+    "correctAnswers": ["Theodore Roosevelt"],
     "answerOptions": [
       "Abraham Lincoln",
       "John F. Kennedy",
@@ -222,5 +223,7 @@ The E2E script installs its dependencies, builds the frontend and executable bac
 ```
 
 Docker, Java 21, Node.js 22 or newer, and `curl` must be available. Reports, traces, screenshots, video, and the backend log are written below `e2e/output` and `e2e/playwright-report`.
+
+The browser and backend integration tests share dedicated questions and question sets in `backend/src/test/resources`. The E2E script adds that directory to the application's classpath when it launches the server. Production artifacts come from the main source set.
 
 CI runs the Gradle build and the Playwright E2E suite as separate jobs for pull requests. A push to `main` also publishes the application image.

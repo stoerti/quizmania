@@ -200,7 +200,7 @@ class BuzzerHandlerTest : GameCommandHandlerTest() {
       .command(answerBuzzerQuestion(GAME_QUESTION_1, true))
       .then()
       .events(
-        questionAnswered(GAME_QUESTION_1, GAME_PLAYER_1, UUID.randomUUID(), question.correctAnswer),
+        questionAnswered(GAME_QUESTION_1, GAME_PLAYER_1, UUID.randomUUID(), question.correctAnswers.single()),
         QuestionClosedEvent(GAME_UUID, GAME_QUESTION_1),
         QuestionScoredEvent(GAME_UUID, GAME_QUESTION_1, mapOf(GAME_PLAYER_1 to 20)),
       )

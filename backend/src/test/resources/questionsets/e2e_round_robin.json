@@ -8,7 +8,7 @@
         "useBuzzer": false,
         "secondsToAnswer": 0
       },
-      "questions": ["round_robin_eu_members"]
+      "questions": ["e2e_round_robin_eu_members"]
     }
   ]
 }

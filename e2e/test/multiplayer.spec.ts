@@ -44,7 +44,90 @@ async function closeContexts(contexts: BrowserContext[]) {
   await Promise.all(contexts.map(context => context.close()));
 }
 
+async function expectQuestionPoints(game: MultiplayerGame, alicePoints: number, bobPoints: number) {
+  const {page} = game.moderator;
+  await expect(page.locator('#nextQuestion')).toBeVisible();
+  const aliceRow = page.getByRole('row').filter({has: page.getByRole('cell', {name: /^Alice /})});
+  const bobRow = page.getByRole('row').filter({has: page.getByRole('cell', {name: /^Bob /})});
+  await expect(aliceRow.getByRole('cell', {name: `+${alicePoints}`, exact: true})).toBeVisible();
+  await expect(bobRow.getByRole('cell', {name: `+${bobPoints}`, exact: true})).toBeVisible();
+}
+
 test.describe('moderated multiplayer games', () => {
+  test('multiple choice scores correct and incorrect selections', async ({browser}) => {
+    const game = await createMultiplayerGame(browser, 'e2e_multiple_choice', 'Multiple Choice E2E');
+
+    try {
+      await game.moderator.page.locator('#startGame').click();
+      await expect(game.alice.page.getByText('What of these is a prime number?', {exact: true})).toBeVisible();
+
+      await game.alice.answerMultipleChoice(['3', '7']);
+      await game.bob.answerMultipleChoice(['9', '3']);
+
+      await expectQuestionPoints(game, 10, 0);
+      await expect(game.moderator.page.getByText('3, 7', {exact: true})).toBeVisible();
+    } finally {
+      await closeContexts(game.contexts);
+    }
+  });
+
+  test('free input accepts a normalized answer after moderator review', async ({browser}) => {
+    const game = await createMultiplayerGame(browser, 'e2e_free_input', 'Free Input E2E');
+
+    try {
+      await game.moderator.page.locator('#startGame').click();
+      await expect(game.alice.page.getByText('Wo findet das originale Oktoberfest statt?', {exact: true})).toBeVisible();
+
+      await game.alice.page.locator('#freeChoiceAnswer').fill('Muenchen');
+      await game.alice.page.locator('#submitAnswer').click();
+      await game.bob.page.locator('#freeChoiceAnswer').fill('Berlin');
+      await game.bob.page.locator('#submitAnswer').click();
+
+      await game.moderator.page.locator('#rateQuestion').click();
+      await expectQuestionPoints(game, 10, 0);
+      await expect(game.moderator.page.getByText('München', {exact: true})).toBeVisible();
+    } finally {
+      await closeContexts(game.contexts);
+    }
+  });
+
+  test('estimate awards more points to the closer guess', async ({browser}) => {
+    const game = await createMultiplayerGame(browser, 'e2e_estimate', 'Estimate E2E');
+
+    try {
+      await game.moderator.page.locator('#startGame').click();
+      await expect(game.alice.page.getByText('Wie viele Tore fielen in der Bundesligasaison 2021/22?', {exact: true})).toBeVisible();
+
+      await game.alice.page.getByRole('spinbutton', {name: 'Answer'}).fill('1000');
+      await game.alice.page.locator('#submitAnswer').click();
+      await game.bob.page.getByRole('spinbutton', {name: 'Answer'}).fill('940');
+      await game.bob.page.locator('#submitAnswer').click();
+
+      await expectQuestionPoints(game, 10, 20);
+      await expect(game.moderator.page.getByText('954', {exact: true})).toBeVisible();
+    } finally {
+      await closeContexts(game.contexts);
+    }
+  });
+
+  test('sort scores a perfect order and an order with one swap', async ({browser}) => {
+    const game = await createMultiplayerGame(browser, 'test_sort_e2e', 'Sort E2E');
+
+    try {
+      await game.moderator.page.locator('#startGame').click();
+      await expect(game.alice.page.getByText('Sort these planets by their distance from the Sun (closest to farthest)', {exact: true})).toBeVisible();
+
+      // Initial order is Earth, Mars, Mercury, Venus.
+      await game.alice.answerSort([1, 2, 0, 1]); // Mercury, Venus, Earth, Mars
+      await game.bob.answerSort([1, 2, 0]); // Mercury, Earth, Venus, Mars
+
+      await expectQuestionPoints(game, 15, 6);
+      await expect(game.moderator.page.getByText('Mercury, Venus, Earth, Mars', {exact: true})).toBeVisible();
+    } finally {
+      await closeContexts(game.contexts);
+    }
+  });
+
   test('round robin follows the issue example', async ({browser}) => {
     const contexts = await Promise.all([
       browser.newContext({viewport: {width: 390, height: 844}}),
