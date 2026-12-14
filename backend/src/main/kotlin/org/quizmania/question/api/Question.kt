@@ -49,7 +49,11 @@ data class ChoiceQuestion(
   override val answerImagePath: String? = null,
   override val correctAnswers: List<String>,
   val answerOptions: List<String>
-) : AbstractQuestion(QuestionType.CHOICE)
+) : AbstractQuestion(QuestionType.CHOICE) {
+  init {
+    requireSingleCorrectAnswer(id, correctAnswers)
+  }
+}
 
 data class MultipleChoiceQuestion(
   override val id: QuestionId,
@@ -66,7 +70,11 @@ data class FreeInputQuestion(
   override val imagePath: String? = null,
   override val answerImagePath: String? = null,
   override val correctAnswers: List<String>,
-) : AbstractQuestion(QuestionType.FREE_INPUT)
+) : AbstractQuestion(QuestionType.FREE_INPUT) {
+  init {
+    requireSingleCorrectAnswer(id, correctAnswers)
+  }
+}
 
 data class EstimateQuestion(
   override val id: QuestionId,
@@ -74,7 +82,11 @@ data class EstimateQuestion(
   override val imagePath: String? = null,
   override val answerImagePath: String? = null,
   override val correctAnswers: List<String>,
-) : AbstractQuestion(QuestionType.ESTIMATE)
+) : AbstractQuestion(QuestionType.ESTIMATE) {
+  init {
+    requireSingleCorrectAnswer(id, correctAnswers)
+  }
+}
 
 data class SortQuestion(
   override val id: QuestionId,
@@ -92,3 +104,9 @@ data class RoundRobinQuestion(
   override val answerImagePath: String? = null,
   override val correctAnswers: List<String>,
 ) : AbstractQuestion(QuestionType.ROUND_ROBIN)
+
+private fun requireSingleCorrectAnswer(id: QuestionId, correctAnswers: List<String>) {
+  require(correctAnswers.size == 1) {
+    "Question '$id' must have exactly one correct answer, found ${correctAnswers.size}"
+  }
+}
