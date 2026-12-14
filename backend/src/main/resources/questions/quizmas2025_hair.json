@@ -5,7 +5,7 @@
     "phrase": "Welcher Film?",
     "imagePath": "../assets/img/beards/300-leonidas_crop.jpg",
     "answerImagePath": "../assets/img/beards/300-leonidas.webp",
-    "correctAnswer": "300 (Leonidas)"
+    "correctAnswers": ["300 (Leonidas)"]
   },
   {
     "id": "quizmas_bart_cast_away",
@@ -13,7 +13,7 @@
     "phrase": "Welcher Film?",
     "imagePath": "../assets/img/beards/cast-away_crop.jpg",
     "answerImagePath": "../assets/img/beards/cast-away.jpg",
-    "correctAnswer": "Cast Away"
+    "correctAnswers": ["Cast Away"]
   },
   {
     "id": "quizmas_bart_daenerys_targaryen",
@@ -21,7 +21,7 @@
     "phrase": "Wer ist das?",
     "imagePath": "../assets/img/beards/daenerys-targaryen_crop.jpg",
     "answerImagePath": "../assets/img/beards/daenerys-targaryen.jpg",
-    "correctAnswer": "Daenerys Targaryen"
+    "correctAnswers": ["Daenerys Targaryen"]
   },
   {
     "id": "quizmas_bart_davy_jones",
@@ -29,7 +29,7 @@
     "phrase": "Wer ist das?",
     "imagePath": "../assets/img/beards/davy-jones_crop.jpg",
     "answerImagePath": "../assets/img/beards/davy-jones.webp",
-    "correctAnswer": "Davy Jones"
+    "correctAnswers": ["Davy Jones"]
   },
   {
     "id": "quizmas_bart_dumbledore",
@@ -37,7 +37,7 @@
     "phrase": "Wer ist das?",
     "imagePath": "../assets/img/beards/dumbledore_crop.jpg",
     "answerImagePath": "../assets/img/beards/dumbledore.webp",
-    "correctAnswer": "Dumbledore"
+    "correctAnswers": ["Dumbledore"]
   },
   {
     "id": "quizmas_bart_fifth_element",
@@ -45,7 +45,7 @@
     "phrase": "Welcher Film?",
     "imagePath": "../assets/img/beards/fifth-element_crop.jpg",
     "answerImagePath": "../assets/img/beards/fifth-element.jpg",
-    "correctAnswer": "The Fifth Element"
+    "correctAnswers": ["The Fifth Element"]
   },
   {
     "id": "quizmas_bart_forrest-gump",
@@ -53,7 +53,7 @@
     "phrase": "Welcher Film?",
     "imagePath": "../assets/img/beards/forrest-gump_crop.jpg",
     "answerImagePath": "../assets/img/beards/forrest-gump.jpg",
-    "correctAnswer": "Forrest Gump"
+    "correctAnswers": ["Forrest Gump"]
   },
   {
     "id": "quizmas_bart_gandalf",
@@ -61,7 +61,7 @@
     "phrase": "Wer ist das?",
     "imagePath": "../assets/img/beards/gandalf_crop.jpg",
     "answerImagePath": "../assets/img/beards/gandalf.webp",
-    "correctAnswer": "Gandalf"
+    "correctAnswers": ["Gandalf"]
   },
   {
     "id": "quizmas_bart_godfather",
@@ -69,7 +69,7 @@
     "phrase": "Welcher Film?",
     "imagePath": "../assets/img/beards/godfather_crop.jpg",
     "answerImagePath": "../assets/img/beards/godfather.jpg",
-    "correctAnswer": "The Godfather"
+    "correctAnswers": ["The Godfather"]
   },
   {
     "id": "quizmas_bart_grinch",
@@ -77,7 +77,7 @@
     "phrase": "Welcher Film?",
     "imagePath": "../assets/img/beards/grinch_crop.jpg",
     "answerImagePath": "../assets/img/beards/grinch.webp",
-    "correctAnswer": "Der Grinch"
+    "correctAnswers": ["Der Grinch"]
   },
   {
     "id": "quizmas_bart_mary",
@@ -85,7 +85,7 @@
     "phrase": "Welcher Film?",
     "imagePath": "../assets/img/beards/mary_crop.jpg",
     "answerImagePath": "../assets/img/beards/mary.webp",
-    "correctAnswer": "Verrückt nach Mary"
+    "correctAnswers": ["Verrückt nach Mary"]
   },
   {
     "id": "quizmas_bart_pai_mei",
@@ -93,7 +93,7 @@
     "phrase": "Welcher Film?",
     "imagePath": "../assets/img/beards/pai-mei_crop.jpg",
     "answerImagePath": "../assets/img/beards/pai-mei.webp",
-    "correctAnswer": "Kill Bill (Pai Mei)"
+    "correctAnswers": ["Kill Bill (Pai Mei)"]
   },
   {
     "id": "quizmas_bart_pippi_langstrumpf",
@@ -101,7 +101,7 @@
     "phrase": "Wer ist das?",
     "imagePath": "../assets/img/beards/pippi-langstrumpf_crop.jpg",
     "answerImagePath": "../assets/img/beards/pippi-langstrumpf.jpeg",
-    "correctAnswer": "Pippi Langstrumpf"
+    "correctAnswers": ["Pippi Langstrumpf"]
   },
   {
     "id": "quizmas_bart_prince_of_bel_air",
@@ -109,7 +109,7 @@
     "phrase": "Wer ist das?",
     "imagePath": "../assets/img/beards/prince-of-bel-air_crop.jpg",
     "answerImagePath": "../assets/img/beards/prince-of-bel-air.jpeg",
-    "correctAnswer": "Prince of Bel-Air (Will)"
+    "correctAnswers": ["Prince of Bel-Air (Will)"]
   },
   {
     "id": "quizmas_bart_sailormoon",
@@ -117,7 +117,7 @@
     "phrase": "Wer ist das?",
     "imagePath": "../assets/img/beards/sailormoon_crop.jpg",
     "answerImagePath": "../assets/img/beards/sailormoon.webp",
-    "correctAnswer": "Sailor Moon"
+    "correctAnswers": ["Sailor Moon"]
   },
   {
     "id": "quizmas_bart_the_dicktator",
@@ -125,7 +125,7 @@
     "phrase": "Welcher Film?",
     "imagePath": "../assets/img/beards/the-dicktator_crop.jpg",
     "answerImagePath": "../assets/img/beards/the-dicktator.webp",
-    "correctAnswer": "The Dictator"
+    "correctAnswers": ["The Dictator"]
   },
   {
     "id": "quizmas_bart_the_dude",
@@ -133,7 +133,7 @@
     "phrase": "Welcher Film?",
     "imagePath": "../assets/img/beards/the-dude_crop.jpg",
     "answerImagePath": "../assets/img/beards/the-dude.jpg",
-    "correctAnswer": "The Big Lebowski (The Dude)"
+    "correctAnswers": ["The Big Lebowski (The Dude)"]
   },
   {
     "id": "quizmas_bart_wolverine",
@@ -141,7 +141,7 @@
     "phrase": "Wer ist das?",
     "imagePath": "../assets/img/beards/wolverine_crop.jpg",
     "answerImagePath": "../assets/img/beards/wolverine.jpg",
-    "correctAnswer": "Wolverine"
+    "correctAnswers": ["Wolverine"]
   },
   {
     "id": "quizmas_bart_yugioh",
@@ -149,6 +149,6 @@
     "phrase": "Welche Serie ist das?",
     "imagePath": "../assets/img/beards/yugioh_crop.jpg",
     "answerImagePath": "../assets/img/beards/yugioh.jpg",
-    "correctAnswer": "Yu-Gi-Oh!"
+    "correctAnswers": ["Yu-Gi-Oh!"]
   }
 ]

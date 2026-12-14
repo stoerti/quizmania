@@ -4,6 +4,8 @@ import io.toolisticon.testing.jgiven.GIVEN
 import io.toolisticon.testing.jgiven.THEN
 import io.toolisticon.testing.jgiven.WHEN
 import org.junit.jupiter.api.Test
+import org.quizmania.game.api.GameConfig
+import org.quizmania.question.api.QuestionType
 import org.quizmania.integration._jgiven.AbstractSpringIntegrationTest
 
 /** High-level game scenarios expressed through the controller-backed JGiven stages. */
@@ -140,6 +142,46 @@ class GameITest : AbstractSpringIntegrationTest() {
       .`the current question is closed`()
       .`user $ receives $ points for the current question`(USERNAME, -10)
       .`user $ receives $ points for the current question`(OTHER_USERNAME, 20)
+  }
+
+  @Test
+  fun `multiple choice awards points for correct selections and deducts for incorrect selections`() {
+    GIVEN
+      .`a game is created`(USERNAME, GameConfig(maxPlayers = 2, questionSetId = "e2e_multiple_choice"))
+      .`user $ joins the game`(OTHER_USERNAME)
+      .`the game starts`()
+
+    THEN
+      .`the current question is $ with correct answers $`(QuestionType.MULTIPLE_CHOICE, listOf("3", "7"))
+
+    WHEN
+      .`user $ answers the current question with $`(USERNAME, "7, 3")
+      .`user $ answers the current question with $`(OTHER_USERNAME, "3, 9")
+
+    THEN
+      .`the current question is closed`()
+      .`user $ receives $ points for the current question`(USERNAME, 10)
+      .`user $ receives $ points for the current question`(OTHER_USERNAME, 0)
+  }
+
+  @Test
+  fun `estimates are scored by distance from the correct answer`() {
+    GIVEN
+      .`a game is created`(USERNAME, GameConfig(maxPlayers = 2, questionSetId = "e2e_estimate"))
+      .`user $ joins the game`(OTHER_USERNAME)
+      .`the game starts`()
+
+    THEN
+      .`the current question is $ with correct answers $`(QuestionType.ESTIMATE, listOf("954"))
+
+    WHEN
+      .`user $ answers the current question with $`(USERNAME, "1000")
+      .`user $ answers the current question with $`(OTHER_USERNAME, "940")
+
+    THEN
+      .`the current question is closed`()
+      .`user $ receives $ points for the current question`(OTHER_USERNAME, 20)
+      .`user $ receives $ points for the current question`(USERNAME, 10)
   }
 
   @Test

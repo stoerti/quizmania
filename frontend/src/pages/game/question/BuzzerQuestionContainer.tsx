@@ -58,7 +58,7 @@ export const BuzzerQuestionContainer = ({gameQuestion, player, onBuzzQuestion}: 
   if (gameQuestion.question.type === QuestionType.CHOICE) {
     answerContainer = <Stack spacing={2} direction="column" justifyContent="center" alignItems="center" useFlexGap
                              flexWrap="wrap">
-      {gameQuestion.question.answerOptions.map((answer, index) =>
+      {gameQuestion.question.answerOptions?.map((answer, index) =>
         <Button key={index} variant="contained" sx={{width: '80%', maxWidth: '300px'}}>{answer}</Button>)}
     </Stack>
   }

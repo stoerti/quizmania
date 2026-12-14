@@ -1,0 +1,72 @@
+[
+  {
+    "id": "e2e_choice_01",
+    "type": "CHOICE",
+    "phrase": "How many Nazgul are there?",
+    "correctAnswers": [
+      "9"
+    ],
+    "answerOptions": [
+      "3",
+      "7",
+      "9",
+      "42"
+    ]
+  },
+  {
+    "id": "e2e_choice_02",
+    "type": "CHOICE",
+    "phrase": "Wie heißt die Hauptstadt von Deutschland?",
+    "correctAnswers": [
+      "Berlin"
+    ],
+    "answerOptions": [
+      "Hamburg",
+      "Berlin",
+      "München",
+      "Frankfurt"
+    ]
+  },
+  {
+    "id": "e2e_choice_03",
+    "type": "CHOICE",
+    "phrase": "Was ist der größte Planet des Sonnensystems?",
+    "correctAnswers": [
+      "Jupiter"
+    ],
+    "answerOptions": [
+      "Mars",
+      "Jupiter",
+      "Venus",
+      "Pluto"
+    ]
+  },
+  {
+    "id": "e2e_choice_04",
+    "type": "CHOICE",
+    "phrase": "Wo wurde die Currywurst erfunden?",
+    "correctAnswers": [
+      "Berlin"
+    ],
+    "answerOptions": [
+      "Hamburg",
+      "Berlin",
+      "Dortmund",
+      "Frankfurt"
+    ]
+  },
+  {
+    "id": "e2e_choice_05",
+    "type": "CHOICE",
+    "phrase": "An welchem Fluss liegt Hamburg?",
+    "correctAnswers": [
+      "Elbe"
+    ],
+    "answerOptions": [
+      "Donau",
+      "Weser",
+      "Spree",
+      "Elbe"
+    ]
+  }
+]

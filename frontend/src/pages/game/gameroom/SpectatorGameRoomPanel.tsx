@@ -36,7 +36,7 @@ export const SpectatorGameRoomPanel = ({game}: SpectatorGameRoomPanelProps) => {
         if (question.question.type === QuestionType.CHOICE || question.question.type === QuestionType.MULTIPLE_CHOICE || question.question.type === QuestionType.SORT) {
           answerContainer = <Stack spacing={2} direction="column" justifyContent="center" alignItems="center" useFlexGap
                                    flexWrap="wrap">
-            {question.question.answerOptions.map((answer, index) =>
+            {question.question.answerOptions?.map((answer, index) =>
               <Button key={index} variant="contained" sx={{width: '80%', maxWidth: '300px'}}>{answer}</Button>)}
           </Stack>
         }
@@ -65,7 +65,7 @@ export const SpectatorGameRoomPanel = ({game}: SpectatorGameRoomPanelProps) => {
         if (question.question.type === QuestionType.CHOICE || question.question.type === QuestionType.MULTIPLE_CHOICE) {
           answerContainer = <Stack spacing={2} direction="column" justifyContent="center" alignItems="center" useFlexGap
                                    flexWrap="wrap">
-            {question.question.answerOptions.map((answer, index) =>
+            {question.question.answerOptions?.map((answer, index) =>
               <Button key={index} variant="contained" sx={{width: '80%', maxWidth: '300px'}}>{answer}</Button>)}
           </Stack>
         }
@@ -114,7 +114,7 @@ export const SpectatorGameRoomPanel = ({game}: SpectatorGameRoomPanelProps) => {
       return (
         <Stack spacing={2}>
           <QuestionPhrasePanel gameQuestion={question}/>
-          <CorrectAnswerContainer correctAnswer={question.question.correctAnswer}/>
+          <CorrectAnswerContainer correctAnswers={question.question.correctAnswers}/>
           <Table aria-label="simple table">
             <TableHead>
               <TableRow>
@@ -125,7 +125,7 @@ export const SpectatorGameRoomPanel = ({game}: SpectatorGameRoomPanelProps) => {
             </TableHead>
             <TableBody>
               {[...question.answers].sort((a1, a2) => game.findPlayerName(a1.gamePlayerId).localeCompare(game.findPlayerName(a2.gamePlayerId))).map(answer => {
-                const answerCorrect = answer.answer.toLowerCase() === question.question.correctAnswer.toLowerCase() // TODO better check if answer is correct
+                const answerCorrect = answer.answer.toLowerCase() === question.question.correctAnswers.join(', ').toLowerCase() // TODO better check if answer is correct
                 const icon = answerCorrect ? <CheckCircle color='success'/> : <Cancel color='error'/>
                 return (
                   <TableRow key={answer.id} sx={{'&:last-child td, &:last-child th': {border: 0}}}>

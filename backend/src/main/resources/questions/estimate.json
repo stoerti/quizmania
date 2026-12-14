@@ -3,37 +3,37 @@
     "id": "estimate_01",
     "type": "ESTIMATE",
     "phrase": "Wie viele Tore fielen in der Bundesligasaison 2021/22?",
-    "correctAnswer": "954"
+    "correctAnswers": ["954"]
   },
   {
     "id": "estimate_02",
     "type": "ESTIMATE",
     "phrase": "Wie hoch ist der Burj Khalifa in Metern?",
-    "correctAnswer": "828"
+    "correctAnswers": ["828"]
   },
   {
     "id": "estimate_03",
     "type": "ESTIMATE",
     "phrase": "Aus wie vielen Knochen besteht ein erwachsener Mensch?",
-    "correctAnswer": "208"
+    "correctAnswers": ["208"]
   },
   {
     "id": "estimate_04",
     "type": "ESTIMATE",
     "phrase": "Wie viele Jahre dauerte der hundertjährige Krieg?",
-    "correctAnswer": "116"
+    "correctAnswers": ["116"]
   },
   {
     "id": "estimate_05",
     "type": "ESTIMATE",
     "phrase": "Wie viele Städte mit dem Namen Berlin gibt es in den USA?",
-    "correctAnswer": "31"
+    "correctAnswers": ["31"]
   },
   {
     "id": "estimate_06",
     "type": "ESTIMATE",
     "phrase": "Wie viele Stockwerke hat dieses Gebäude?",
-    "correctAnswer": "163",
+    "correctAnswers": ["163"],
     "answerImagePath": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Burj_Khalifa.jpg/320px-Burj_Khalifa.jpg"
   }
 ]

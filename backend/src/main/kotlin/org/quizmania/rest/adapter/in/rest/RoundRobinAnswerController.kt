@@ -52,7 +52,7 @@ class RoundRobinAnswerController(
       .map { it.path("answer").asText() }
       .toSet()
     val normalizedQuery = query.trim()
-    val answers = question.answerOptions.asSequence()
+    val answers = question.correctAnswers.asSequence()
       .filter { normalizedQuery.isEmpty() || it.contains(normalizedQuery, ignoreCase = true) }
       .take(limit.coerceIn(1, 100))
       .map { RoundRobinAnswerDto(id = it, label = it, used = it in usedAnswers) }

@@ -276,7 +276,7 @@ class QuestionFixtures {
       return ChoiceQuestion(
         id = questionId,
         phrase = "Question?",
-        correctAnswer = "Answer 1",
+        correctAnswers = listOf("Answer 1"),
         answerOptions = listOf("Answer 1", "Answer 2", "Answer 3", "Answer 4")
       )
     }
@@ -285,7 +285,7 @@ class QuestionFixtures {
       return FreeInputQuestion(
         id = questionId,
         phrase = "Question?",
-        correctAnswer = "Answer 1"
+        correctAnswers = listOf("Answer 1")
       )
     }
 
@@ -293,7 +293,7 @@ class QuestionFixtures {
       return EstimateQuestion(
         id = questionId,
         phrase = "Question?",
-        correctAnswer = "100"
+        correctAnswers = listOf("100")
       )
     }
 
@@ -301,7 +301,7 @@ class QuestionFixtures {
       return RoundRobinQuestion(
         id = questionId,
         phrase = "Name a country",
-        answerOptions = listOf("Germany", "France", "Spain", "Austria", "Belgium", "Italy", "Netherlands", "Portugal"),
+        correctAnswers = listOf("Germany", "France", "Spain", "Austria", "Belgium", "Italy", "Netherlands", "Portugal"),
       )
     }
   }

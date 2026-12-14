@@ -1,0 +1,10 @@
+[
+  {
+    "id": "e2e_freeinput_01",
+    "type": "FREE_INPUT",
+    "phrase": "Wo findet das originale Oktoberfest statt?",
+    "correctAnswers": [
+      "München"
+    ]
+  }
+]

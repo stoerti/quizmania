@@ -1,0 +1,10 @@
+[
+  {
+    "id": "e2e_estimate_01",
+    "type": "ESTIMATE",
+    "phrase": "Wie viele Tore fielen in der Bundesligasaison 2021/22?",
+    "correctAnswers": [
+      "954"
+    ]
+  }
+]

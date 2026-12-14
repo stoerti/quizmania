@@ -144,7 +144,7 @@ data class GameQuestionState private constructor(
     if (command.outcome == RoundRobinTurnOutcome.ACCEPT_ANSWER) {
       val question = asked.question as RoundRobinQuestion
       val selectedAnswer = command.answerId
-        ?.takeIf(question.answerOptions::contains)
+        ?.takeIf(question.correctAnswers::contains)
         ?: throw RoundRobinProblem(command.gameId, command.gameQuestionId, "Select a valid answer")
       if (answers.any { it.answer == selectedAnswer })
         throw RoundRobinProblem(command.gameId, command.gameQuestionId, "The answer was already used")
@@ -227,7 +227,7 @@ data class GameQuestionState private constructor(
       gameQuestionId = command.gameQuestionId,
       gamePlayerId = currentWinner,
       playerAnswerId = answerId,
-      answer = if (command.answerCorrect) asked.question.correctAnswer else "",
+      answer = if (command.answerCorrect) asked.question.correctAnswers.joinToString() else "",
       timeToAnswer = 0,
     )
     return buildList {

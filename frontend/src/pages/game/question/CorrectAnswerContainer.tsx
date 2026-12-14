@@ -2,10 +2,10 @@ import {Paper, Typography, useTheme} from "@mui/material";
 import React from "react";
 
 export type CorrectAnswerContainerProps = {
-  correctAnswer: string
+  correctAnswers: string[]
 }
 
-export const CorrectAnswerContainer = ({correctAnswer}: CorrectAnswerContainerProps) => {
+export const CorrectAnswerContainer = ({correctAnswers}: CorrectAnswerContainerProps) => {
   const theme = useTheme()
 
   return <Paper sx={{backgroundColor: theme.palette.secondary.main, padding: 2, maxWidth: 650, width: '100%'}} elevation={5}>
@@ -13,7 +13,7 @@ export const CorrectAnswerContainer = ({correctAnswer}: CorrectAnswerContainerPr
       Answer
     </Typography>
     <Typography variant="h4" component="div">
-      {correctAnswer}
+      {correctAnswers.join(', ')}
     </Typography>
   </Paper>
 }

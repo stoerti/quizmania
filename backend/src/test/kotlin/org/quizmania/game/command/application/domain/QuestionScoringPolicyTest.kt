@@ -9,17 +9,42 @@ import org.quizmania.game.api.GameQuestionMode
 import org.quizmania.game.command.application.state.PlayerAnswer
 import org.quizmania.question.api.EstimateQuestion
 import org.quizmania.question.api.FreeInputQuestion
+import org.quizmania.question.api.MultipleChoiceQuestion
 import org.quizmania.question.api.SortQuestion
 import java.util.*
 
 class QuestionScoringPolicyTest {
+  @Test
+  fun multipleChoiceScoresEachCorrectSelectionRegardlessOfOrder() {
+    val policy = QuestionScoringPolicy(
+      MultipleChoiceQuestion(
+        id = "primes",
+        phrase = "Which numbers are prime?",
+        correctAnswers = listOf("3", "7"),
+        answerOptions = listOf("3", "7", "9", "42"),
+      ),
+      GameQuestionMode.COLLECTIVE,
+      listOf(
+        PlayerAnswer(PLAYER_ANSWER_1, GAME_PLAYER_1, "7, 3"),
+        PlayerAnswer(PLAYER_ANSWER_2, GAME_PLAYER_2, "3, 9"),
+        PlayerAnswer(PLAYER_ANSWER_3, GAME_PLAYER_3, "7"),
+      ),
+    )
+
+    Assertions.assertThat(policy.resolvePoints()).containsExactlyInAnyOrderEntriesOf(mapOf(
+      GAME_PLAYER_1 to 10,
+      GAME_PLAYER_2 to 0,
+      GAME_PLAYER_3 to 5,
+    ))
+  }
+
   @Test
   fun estimateQuestion() {
     val gameQuestion = QuestionScoringPolicy(
       EstimateQuestion(
         id = UUID.randomUUID().toString(),
         phrase = "Question?",
-        correctAnswer = "100"
+        correctAnswers = listOf("100")
       ),
       GameQuestionMode.COLLECTIVE,
       mutableListOf(
@@ -44,7 +69,7 @@ class QuestionScoringPolicyTest {
       SortQuestion(
         id = UUID.randomUUID().toString(),
         phrase = "Sort these items?",
-        correctAnswer = "A, B, C, D",
+        correctAnswers = listOf("A", "B", "C", "D"),
         answerOptions = listOf("A", "B", "C", "D")
       ),
       GameQuestionMode.COLLECTIVE,
@@ -74,7 +99,7 @@ class QuestionScoringPolicyTest {
       SortQuestion(
         id = UUID.randomUUID().toString(),
         phrase = "Sort these items?",
-        correctAnswer = "A, B, C, D, E, F",
+        correctAnswers = listOf("A", "B", "C", "D", "E", "F"),
         answerOptions = listOf("A", "B", "C", "D", "E", "F")
       ),
       GameQuestionMode.COLLECTIVE,
@@ -106,7 +131,7 @@ class QuestionScoringPolicyTest {
       SortQuestion(
         id = UUID.randomUUID().toString(),
         phrase = "Sort these items?",
-        correctAnswer = "A, B, C, D",
+        correctAnswers = listOf("A", "B", "C", "D"),
         answerOptions = listOf("A", "B", "C", "D")
       ),
       GameQuestionMode.COLLECTIVE,
@@ -149,7 +174,7 @@ class QuestionScoringPolicyTest {
       FreeInputQuestion(
         id = UUID.randomUUID().toString(),
         phrase = "Question?",
-        correctAnswer = correctAnswer
+        correctAnswers = listOf(correctAnswer)
       ),
       GameQuestionMode.COLLECTIVE,
       mutableListOf(PlayerAnswer(PLAYER_ANSWER_1, GAME_PLAYER_1, playerAnswer)),

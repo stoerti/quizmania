@@ -16,6 +16,7 @@ import org.awaitility.kotlin.untilNotNull
 import org.quizmania.game.api.GameId
 import org.quizmania.game.api.GamePlayerId
 import org.quizmania.game.api.GameQuestionId
+import org.quizmania.question.api.QuestionType
 import org.quizmania.rest.adapter.`in`.rest.GameEventsController
 import org.quizmania.rest.adapter.`in`.rest.GameReadController
 import org.quizmania.rest.application.domain.GameStatus
@@ -105,6 +106,12 @@ class BaseThenStage : Stage<BaseThenStage>() {
       assertThat(question.get("answerOptions").map(JsonNode::asText))
         .containsExactlyInAnyOrder("Earth", "Mars", "Mercury", "Venus")
     }
+  }
+
+  fun `the current question is $ with correct answers $`(type: QuestionType, @Quoted answers: List<String>) = step {
+    val question = questionEvents("QuestionAskedEvent").single().get("question")
+    assertThat(question.path("type").asText()).isEqualTo(type.name)
+    assertThat(question.path("correctAnswers").map(JsonNode::asText)).containsExactlyElementsOf(answers)
   }
 
   fun `the current question records answer $`(@Quoted answer: String) = step {
