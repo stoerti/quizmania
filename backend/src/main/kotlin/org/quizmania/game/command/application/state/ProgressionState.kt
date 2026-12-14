@@ -151,9 +151,9 @@ data class ProgressionState private constructor(
     prepared: PreparedQuestion,
   ): QuestionAskedEvent {
     if (prepared.question.type == QuestionType.ROUND_ROBIN) {
-      if (game.moderatorUsername == null)
+      if (game.moderator == null)
         throw InvalidConfigProblem(game.gameId, "Round-robin questions require a moderator")
-      if (game.activePlayerIds.size < QuestionType.ROUND_ROBIN.minPlayers)
+      if (game.activePlayerIds.size < 2)
         throw InvalidConfigProblem(game.gameId, "Round-robin questions require at least two players")
     }
     return QuestionAskedEvent(

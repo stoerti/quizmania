@@ -239,7 +239,8 @@
         "type": "string",
         "enum": [
         "COLLECTIVE",
-        "BUZZER"
+        "BUZZER",
+        "ROUND_ROBIN"
         ]
         }</emn:schema>
     </emn:schemaDefinition>
@@ -264,7 +265,18 @@
         "MULTIPLE_CHOICE",
         "FREE_INPUT",
         "ESTIMATE",
-        "SORT"
+        "SORT",
+        "ROUND_ROBIN"
+        ]
+        }</emn:schema>
+    </emn:schemaDefinition>
+    <emn:schemaDefinition id="RoundRobinTurnOutcome" name="RoundRobinTurnOutcome">
+      <emn:schema schemaFormat="application/schema+json">{
+        "$id": "RoundRobinTurnOutcome",
+        "type": "string",
+        "enum": [
+        "ACCEPT_ANSWER",
+        "ELIMINATE"
         ]
         }</emn:schema>
     </emn:schemaDefinition>
@@ -296,15 +308,18 @@
         ],
         "default": null
         },
-        "correctAnswer": {
+        "correctAnswers": {
+        "type": "array",
+        "items": {
         "type": "string"
+        }
         }
         },
         "required": [
         "type",
         "id",
         "phrase",
-        "correctAnswer"
+        "correctAnswers"
         ],
         "discriminator": {
         "propertyName": "type",
@@ -313,7 +328,8 @@
         "MULTIPLE_CHOICE": "MultipleChoiceQuestion",
         "FREE_INPUT": "FreeInputQuestion",
         "ESTIMATE": "EstimateQuestion",
-        "SORT": "SortQuestion"
+        "SORT": "SortQuestion",
+        "ROUND_ROBIN": "RoundRobinQuestion"
         }
         }
         }</emn:schema>
@@ -330,6 +346,14 @@
         "properties": {
         "type": {
         "const": "CHOICE"
+        },
+        "correctAnswers": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "items": {
+        "type": "string"
+        }
         },
         "answerOptions": {
         "type": "array",
@@ -386,6 +410,14 @@
         "properties": {
         "type": {
         "const": "FREE_INPUT"
+        },
+        "correctAnswers": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "items": {
+        "type": "string"
+        }
         }
         }
         }
@@ -405,6 +437,14 @@
         "properties": {
         "type": {
         "const": "ESTIMATE"
+        },
+        "correctAnswers": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "items": {
+        "type": "string"
+        }
         }
         }
         }
@@ -440,6 +480,25 @@
         "unevaluatedProperties": false
         }</emn:schema>
     </emn:schemaDefinition>
+    <emn:schemaDefinition id="RoundRobinQuestion" name="RoundRobinQuestion">
+      <emn:schema schemaFormat="application/schema+json">{
+        "$id": "RoundRobinQuestion",
+        "allOf": [
+        {
+        "$ref": "Question"
+        },
+        {
+        "type": "object",
+        "properties": {
+        "type": {
+        "const": "ROUND_ROBIN"
+        }
+        }
+        }
+        ],
+        "unevaluatedProperties": false
+        }</emn:schema>
+    </emn:schemaDefinition>
     <emn:schemaDefinition id="GamePlayerScores" name="GamePlayerScores">
       <emn:schema schemaFormat="application/schema+json">{
         "$id": "GamePlayerScores",
@@ -469,6 +528,29 @@
         "required": [
         "id",
         "name"
+        ]
+        }</emn:schema>
+    </emn:schemaDefinition>
+    <emn:schemaDefinition id="RoundRobinAnswerDto" name="RoundRobinAnswerDto">
+      <emn:schema schemaFormat="application/schema+json">{
+        "$id": "RoundRobinAnswerDto",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+        "id": {
+        "type": "string"
+        },
+        "label": {
+        "type": "string"
+        },
+        "used": {
+        "type": "boolean"
+        }
+        },
+        "required": [
+        "id",
+        "label",
+        "used"
         ]
         }</emn:schema>
     </emn:schemaDefinition>
@@ -778,6 +860,79 @@
         "username",
         "answer",
         "answerTimestamp"
+        ]
+        }
+        ]
+        }</emn:schema>
+    </emn:commandType>
+    <emn:commandType id="StartRoundRobinQuestionCommand" name="StartRoundRobinQuestionCommand">
+      <emn:schema schemaFormat="application/schema+json">{
+        "$id": "StartRoundRobinQuestionCommand",
+        "allOf": [
+        {
+        "$ref": "GameCommand"
+        },
+        {
+        "type": "object",
+        "properties": {
+        "gameQuestionId": {
+        "$ref": "GameQuestionId"
+        },
+        "moderatorUsername": {
+        "type": "string"
+        },
+        "playerOrder": {
+        "type": "array",
+        "items": {
+        "$ref": "GamePlayerId"
+        }
+        }
+        },
+        "required": [
+        "gameQuestionId",
+        "moderatorUsername",
+        "playerOrder"
+        ]
+        }
+        ]
+        }</emn:schema>
+    </emn:commandType>
+    <emn:commandType id="ResolveRoundRobinTurnCommand" name="ResolveRoundRobinTurnCommand">
+      <emn:schema schemaFormat="application/schema+json">{
+        "$id": "ResolveRoundRobinTurnCommand",
+        "allOf": [
+        {
+        "$ref": "GameCommand"
+        },
+        {
+        "type": "object",
+        "properties": {
+        "gameQuestionId": {
+        "$ref": "GameQuestionId"
+        },
+        "moderatorUsername": {
+        "type": "string"
+        },
+        "turnNumber": {
+        "type": "integer",
+        "format": "int32"
+        },
+        "outcome": {
+        "$ref": "RoundRobinTurnOutcome"
+        },
+        "answerId": {
+        "type": [
+        "string",
+        "null"
+        ],
+        "default": null
+        }
+        },
+        "required": [
+        "gameQuestionId",
+        "moderatorUsername",
+        "turnNumber",
+        "outcome"
         ]
         }
         ]
@@ -1328,6 +1483,56 @@
         ]
         }</emn:schema>
     </emn:eventType>
+    <emn:eventType id="RoundRobinQuestionStartedEvent" name="RoundRobinQuestionStartedEvent">
+      <emn:schema schemaFormat="application/schema+json">{
+        "$id": "RoundRobinQuestionStartedEvent",
+        "allOf": [
+        {
+        "$ref": "GameQuestionEvent"
+        },
+        {
+        "type": "object",
+        "properties": {
+        "playerOrder": {
+        "type": "array",
+        "items": {
+        "$ref": "GamePlayerId"
+        }
+        }
+        },
+        "required": [
+        "playerOrder"
+        ]
+        }
+        ]
+        }</emn:schema>
+    </emn:eventType>
+    <emn:eventType id="RoundRobinPlayerEliminatedEvent" name="RoundRobinPlayerEliminatedEvent">
+      <emn:schema schemaFormat="application/schema+json">{
+        "$id": "RoundRobinPlayerEliminatedEvent",
+        "allOf": [
+        {
+        "$ref": "GameQuestionEvent"
+        },
+        {
+        "type": "object",
+        "properties": {
+        "gamePlayerId": {
+        "$ref": "GamePlayerId"
+        },
+        "turnNumber": {
+        "type": "integer",
+        "format": "int32"
+        }
+        },
+        "required": [
+        "gamePlayerId",
+        "turnNumber"
+        ]
+        }
+        ]
+        }</emn:schema>
+    </emn:eventType>
     <emn:eventType id="QuestionAnswerOverriddenEvent" name="QuestionAnswerOverriddenEvent">
       <emn:schema schemaFormat="application/schema+json">{
         "$id": "QuestionAnswerOverriddenEvent",
@@ -1504,6 +1709,15 @@
         "type": "array",
         "items": {
         "$ref": "GameDto"
+        }
+        }</emn:schema>
+    </emn:queryType>
+    <emn:queryType id="RoundRobinAnswers" name="RoundRobinAnswers">
+      <emn:schema schemaFormat="application/schema+json">{
+        "$id": "RoundRobinAnswers",
+        "type": "array",
+        "items": {
+        "$ref": "RoundRobinAnswerDto"
         }
         }</emn:schema>
     </emn:queryType>
@@ -2283,6 +2497,36 @@
         ]
         }</emn:schema>
     </emn:errorType>
+    <emn:errorType id="RoundRobinProblem" name="Invalid round-robin operation">
+      <emn:schema schemaFormat="application/schema+json">{
+        "$id": "RoundRobinProblem",
+        "allOf": [
+        {
+        "$ref": "CommandProblem"
+        },
+        {
+        "type": "object",
+        "properties": {
+        "type": {
+        "const": "urn:quizmania:question:roundRobin"
+        },
+        "category": {
+        "const": "BUSINESS_INVALID_COMMAND"
+        },
+        "title": {
+        "const": "Invalid round-robin operation"
+        },
+        "context": {
+        "$ref": "GameQuestionProblemContext"
+        }
+        },
+        "required": [
+        "detail"
+        ]
+        }
+        ]
+        }</emn:schema>
+    </emn:errorType>
     <emn:eventSequenceType id="EventSequenceType_started_round_two_players" name="Started Round with two Players">
       <emn:eventTypeRef>GameCreatedEvent</emn:eventTypeRef>
       <emn:eventTypeRef>PlayerJoinedGameEvent</emn:eventTypeRef>
@@ -2629,7 +2873,7 @@
         "Hamburg",
         "Munich"
         ],
-        "correctAnswer": "Berlin"
+        "correctAnswers": ["Berlin"]
         },
         "playerAnswers": [
         {
@@ -2959,7 +3203,7 @@
           "id": "freeinput01",
           "type": "FREE_INPUT",
           "phrase": "How many Nazgul are there?",
-          "correctAnswer": "9"
+          "correctAnswers": ["9"]
           },
           "gameRoundId": "round1",
           "eligiblePlayerIds": [
@@ -3039,7 +3283,7 @@
           "id": "freeinput01",
           "type": "FREE_INPUT",
           "phrase": "How many Nazgul are there?",
-          "correctAnswer": "9",
+          "correctAnswers": ["9"],
           "answerOptions": [
           "3",
           "7",
@@ -3196,7 +3440,7 @@
           "id": "freeinput01",
           "type": "FREE_INPUT",
           "phrase": "How many Nazgul are there?",
-          "correctAnswer": "9"
+          "correctAnswers": ["9"]
           }
           }</emn:value>
       </emn:event>
@@ -3243,7 +3487,7 @@
           "id": "freeinput01",
           "type": "FREE_INPUT",
           "phrase": "How many Nazgul are there?",
-          "correctAnswer": "9"
+          "correctAnswers": ["9"]
           }
           }</emn:value>
       </emn:event>
@@ -3302,7 +3546,7 @@
           "id": "freeinput01",
           "type": "FREE_INPUT",
           "phrase": "How many Nazgul are there?",
-          "correctAnswer": "9"
+          "correctAnswers": ["9"]
           }
           }</emn:value>
       </emn:event>
@@ -3361,7 +3605,7 @@
           "id": "freeinput01",
           "type": "FREE_INPUT",
           "phrase": "How many Nazgul are there?",
-          "correctAnswer": "9"
+          "correctAnswers": ["9"]
           }
           }</emn:value>
       </emn:event>
@@ -3395,7 +3639,7 @@
           "id": "freeinput02",
           "type": "FREE_INPUT",
           "phrase": "What is the capital of Germany?",
-          "correctAnswer": "Berlin"
+          "correctAnswers": ["Berlin"]
           }
           }</emn:value>
       </emn:event>
@@ -3422,7 +3666,7 @@
     "id": "freeinput01",
     "type": "FREE_INPUT",
     "phrase": "How many Nazgul are there?",
-    "correctAnswer": "9"
+    "correctAnswers": ["9"]
   }
 }</emn:value>
     </emn:event>
@@ -3544,7 +3788,7 @@
     "id": "freeinput01",
     "type": "FREE_INPUT",
     "phrase": "How many Nazgul are there?",
-    "correctAnswer": "9"
+    "correctAnswers": ["9"]
   }
 }</emn:value>
     </emn:event>
@@ -3643,7 +3887,7 @@
     "id": "freeinput01",
     "type": "FREE_INPUT",
     "phrase": "How many Nazgul are there?",
-    "correctAnswer": "9"
+    "correctAnswers": ["9"]
   }
 }</emn:value>
       </emn:event>
@@ -3701,7 +3945,7 @@
     "id": "freeinput01",
     "type": "FREE_INPUT",
     "phrase": "How many Nazgul are there?",
-    "correctAnswer": "9"
+    "correctAnswers": ["9"]
   }
 }</emn:value>
       </emn:event>

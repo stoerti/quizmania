@@ -166,16 +166,16 @@ class BaseGivenWhenStage : Stage<BaseGivenWhenStage>() {
       gameCommandController.buzzQuestion(
         gameId,
         username,
-        BuzzDto(gameQuestionId, Instant.now()),
+        BuzzDto(gameQuestionId, OffsetDateTime.now(ZoneOffset.UTC)),
       )
     }
   }
 
   fun `users $ then $ buzz the current question`(@Quoted first: String, @Quoted second: String) = step {
-    val firstTimestamp = Instant.now()
+    val firstTimestamp = OffsetDateTime.now(ZoneOffset.UTC)
     executeSuccessfully { gameCommandController.buzzQuestion(gameId, first, BuzzDto(gameQuestionId, firstTimestamp)) }
     executeSuccessfully {
-      gameCommandController.buzzQuestion(gameId, second, BuzzDto(gameQuestionId, firstTimestamp.plusMillis(100)))
+      gameCommandController.buzzQuestion(gameId, second, BuzzDto(gameQuestionId, firstTimestamp.plusNanos(100_000_000)))
     }
   }
 

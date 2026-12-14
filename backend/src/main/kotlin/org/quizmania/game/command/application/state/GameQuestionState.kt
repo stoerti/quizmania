@@ -375,7 +375,7 @@ data class GameQuestionState private constructor(
   }
 
   private fun assertModerator(game: GameState, username: String) {
-    if (game.moderatorUsername != username)
+    if (game.moderator != username)
       throw RoundRobinProblem(asked.gameId, asked.gameQuestionId, "Only the moderator can control a round-robin question")
   }
 

@@ -3,26 +3,26 @@
     "id": "choice01",
     "type": "CHOICE",
     "phrase": "How many Nazgul are there?",
-    "correctAnswer": "9",
+    "correctAnswers": ["9"],
     "answerOptions": ["3", "7", "9", "42"]
   },
   {
     "id": "choice02",
     "type": "CHOICE",
     "phrase": "What is the capital of Germany?",
-    "correctAnswer": "Berlin",
+    "correctAnswers": ["Berlin"],
     "answerOptions": ["Hamburg", "Berlin", "Munich", "Frankfurt"]
   },
   {
     "id": "freeinput01",
     "type": "FREE_INPUT",
     "phrase": "How many Nazgul are there?",
-    "correctAnswer": "9"
+    "correctAnswers": ["9"]
   },
   {
     "id": "freeinput02",
     "type": "FREE_INPUT",
     "phrase": "What is the capital of Germany?",
-    "correctAnswer": "Berlin"
+    "correctAnswers": ["Berlin"]
   }
 ]

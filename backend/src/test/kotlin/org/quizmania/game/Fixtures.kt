@@ -306,6 +306,7 @@ class QuestionFixtures {
 
     fun roundRobinQuestion(questionId: QuestionId = UUID.randomUUID().toString()): RoundRobinQuestion {
       return RoundRobinQuestion(
+        type = QuestionType.ROUND_ROBIN,
         id = questionId,
         phrase = "Name a country",
         correctAnswers = listOf("Germany", "France", "Spain", "Austria", "Belgium", "Italy", "Netherlands", "Portugal"),
