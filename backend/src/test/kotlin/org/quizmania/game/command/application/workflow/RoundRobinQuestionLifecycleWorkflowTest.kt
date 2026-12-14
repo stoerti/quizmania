@@ -20,9 +20,9 @@ import org.quizmania.game.GameEventFixtures.Companion.playerRemoved
 import org.quizmania.game.GameEventFixtures.Companion.questionAsked
 import org.quizmania.game.QuestionFixtures.Companion.roundRobinQuestion
 import org.quizmania.game.USERNAME_2
-import org.quizmania.game.api.GameQuestionMode
-import org.quizmania.game.api.QuestionClosedEvent
-import org.quizmania.game.api.RoundRobinPlayerEliminatedEvent
+import org.quizmania.api.common.GameQuestionMode
+import org.quizmania.api.event.QuestionClosedEvent
+import org.quizmania.api.event.RoundRobinPlayerEliminatedEvent
 
 class RoundRobinQuestionLifecycleWorkflowTest {
   private val workflow = RoundRobinQuestionLifecycleWorkflow(

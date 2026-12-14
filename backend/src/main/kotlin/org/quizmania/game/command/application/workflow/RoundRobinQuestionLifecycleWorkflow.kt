@@ -9,11 +9,11 @@ import io.axoniq.framework.workflow.runtime.association.PayloadPropertyValueRetr
 import org.axonframework.messaging.commandhandling.gateway.CommandGateway
 import org.axonframework.messaging.core.QualifiedName
 import org.axonframework.messaging.eventhandling.conversion.EventConverter
-import org.quizmania.game.api.CompleteQuestionIfReadyCommand
-import org.quizmania.game.api.PlayerLeftGameEvent
-import org.quizmania.game.api.QuestionAskedEvent
-import org.quizmania.game.api.QuestionClosedEvent
-import org.quizmania.game.api.RoundRobinPlayerEliminatedEvent
+import org.quizmania.api.command.CompleteQuestionIfReadyCommand
+import org.quizmania.api.event.PlayerLeftGameEvent
+import org.quizmania.api.event.QuestionAskedEvent
+import org.quizmania.api.event.QuestionClosedEvent
+import org.quizmania.api.event.RoundRobinPlayerEliminatedEvent
 import java.util.function.Predicate
 import kotlin.time.Duration.Companion.days
 

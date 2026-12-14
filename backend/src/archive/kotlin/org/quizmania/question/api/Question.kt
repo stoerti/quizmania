@@ -14,7 +14,6 @@ enum class QuestionType(
     SORT(1, false),
     ROUND_ROBIN(2, false)
 }
-
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     include = JsonTypeInfo.As.EXISTING_PROPERTY,

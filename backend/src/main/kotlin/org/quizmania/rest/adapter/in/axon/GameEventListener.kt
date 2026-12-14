@@ -1,5 +1,6 @@
 package org.quizmania.rest.adapter.`in`.axon
 
+import io.holixon.emn.verify.annotation.EmnReadModel
 import mu.KLogging
 import org.axonframework.messaging.eventhandling.annotation.EventHandler
 import org.axonframework.messaging.eventhandling.processing.streaming.token.TrackingToken
@@ -7,13 +8,17 @@ import org.axonframework.messaging.eventhandling.annotation.Timestamp
 import org.axonframework.messaging.core.annotation.SequencingPolicy
 import org.axonframework.messaging.core.sequencing.PropertySequencingPolicy
 import org.quizmania.common.EventMetaData
-import org.quizmania.game.api.*
+import org.quizmania.api.*
+import org.quizmania.api.command.*
+import org.quizmania.api.common.*
+import org.quizmania.api.event.*
 import org.quizmania.rest.port.`in`.GameEventHappenedInPort
 import org.springframework.stereotype.Component
 import java.time.Instant
 
 @Component
 @SequencingPolicy(type = PropertySequencingPolicy::class, parameters = ["gameId"])
+@EmnReadModel("SearchGames")
 class GameEventListener(
   val gameEventHappenedInPort: GameEventHappenedInPort
 ) {

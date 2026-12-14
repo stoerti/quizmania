@@ -4,17 +4,17 @@ import org.axonframework.eventsourcing.annotation.EventCriteriaBuilder
 import org.axonframework.eventsourcing.annotation.EventSourcingHandler
 import org.axonframework.eventsourcing.annotation.reflection.EntityCreator
 import org.axonframework.extension.spring.stereotype.EventSourced
-import org.quizmania.game.api.*
-import org.quizmania.question.api.Question
-import org.quizmania.question.api.QuestionId
-import org.quizmania.question.api.QuestionType
-import java.time.Instant
+import org.quizmania.api.*
+import org.quizmania.api.command.*
+import org.quizmania.api.common.*
+import org.quizmania.api.event.*
+import java.time.OffsetDateTime
 import java.util.UUID
 
 data class PreparedQuestion(
   val question: Question,
   val gameQuestionId: GameQuestionId,
-  val askedAt: Instant,
+  val askedAt: OffsetDateTime,
 )
 
 /** Only navigation facts. Answer contents and buzzer activity never enter this boundary. */
@@ -151,9 +151,9 @@ data class ProgressionState private constructor(
     prepared: PreparedQuestion,
   ): QuestionAskedEvent {
     if (prepared.question.type == QuestionType.ROUND_ROBIN) {
-      if (game.moderatorUsername == null)
+      if (game.moderator == null)
         throw InvalidConfigProblem(game.gameId, "Round-robin questions require a moderator")
-      if (game.activePlayerIds.size < QuestionType.ROUND_ROBIN.minPlayers)
+      if (game.activePlayerIds.size < 2)
         throw InvalidConfigProblem(game.gameId, "Round-robin questions require at least two players")
     }
     return QuestionAskedEvent(

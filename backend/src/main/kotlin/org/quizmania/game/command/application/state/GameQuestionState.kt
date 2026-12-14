@@ -4,11 +4,12 @@ import org.axonframework.eventsourcing.annotation.EventCriteriaBuilder
 import org.axonframework.eventsourcing.annotation.EventSourcingHandler
 import org.axonframework.eventsourcing.annotation.reflection.EntityCreator
 import org.axonframework.extension.spring.stereotype.EventSourced
-import org.quizmania.game.api.*
+import org.quizmania.api.*
+import org.quizmania.api.command.*
+import org.quizmania.api.common.*
+import org.quizmania.api.event.*
 import org.quizmania.game.command.application.domain.QuestionScoringPolicy
-import org.quizmania.question.api.RoundRobinQuestion
-import org.quizmania.question.api.QuestionType
-import java.time.Instant
+import java.time.OffsetDateTime
 import java.util.UUID
 
 enum class QuestionPhase { OPEN, CLOSED, SCORED }
@@ -21,10 +22,10 @@ data class GameQuestionState private constructor(
   val asked: QuestionAskedEvent,
   val phase: QuestionPhase,
   private val recordedAnswers: List<PlayerAnswer>,
-  private val recordedBuzzes: Map<GamePlayerId, Instant>,
+  private val recordedBuzzes: Map<GamePlayerId, OffsetDateTime>,
   val winner: GamePlayerId?,
   val windowId: UUID?,
-  val evaluateAt: Instant?,
+  val evaluateAt: OffsetDateTime?,
   val roundRobinPlayerOrder: List<GamePlayerId>?,
   val roundRobinEliminatedPlayers: Set<GamePlayerId>,
   private val roundRobinResolvedPlayers: List<GamePlayerId>,
@@ -46,7 +47,7 @@ data class GameQuestionState private constructor(
   val isOpen: Boolean get() = phase == QuestionPhase.OPEN
   val answers: List<PlayerAnswer> get() = recordedAnswers
   val answeredPlayers: Set<GamePlayerId> get() = recordedAnswers.mapTo(mutableSetOf()) { it.gamePlayerId }
-  val buzzes: Map<GamePlayerId, Instant> get() = recordedBuzzes
+  val buzzes: Map<GamePlayerId, OffsetDateTime> get() = recordedBuzzes
 
   @EventSourcingHandler
   fun evolve(event: QuestionAnsweredEvent): GameQuestionState = copy(
@@ -112,7 +113,8 @@ data class GameQuestionState private constructor(
       gamePlayerId = player,
       playerAnswerId = answerId,
       answer = command.answer,
-      timeToAnswer = command.answerTimestamp.toEpochMilli() - asked.questionTimestamp.toEpochMilli(),
+      timeToAnswer = command.answerTimestamp.toInstant().toEpochMilli() -
+        asked.questionTimestamp.toInstant().toEpochMilli(),
     ))
   }
 
@@ -142,7 +144,7 @@ data class GameQuestionState private constructor(
       throw RoundRobinProblem(command.gameId, command.gameQuestionId, "Expected turn $expectedTurnNumber")
 
     if (command.outcome == RoundRobinTurnOutcome.ACCEPT_ANSWER) {
-      val question = asked.question as RoundRobinQuestion
+      val question = asked.question
       val selectedAnswer = command.answerId
         ?.takeIf(question.correctAnswers::contains)
         ?: throw RoundRobinProblem(command.gameId, command.gameQuestionId, "Select a valid answer")
@@ -185,13 +187,14 @@ data class GameQuestionState private constructor(
     }
   }
 
-  fun decide(command: BuzzQuestionCommand, game: GameState, now: Instant, newWindowId: UUID): List<GameEvent> {
+  fun decide(command: BuzzQuestionCommand, game: GameState, now: OffsetDateTime, newWindowId: UUID): List<GameEvent> {
     game.assertStarted()
     assertInteractiveTarget(command.gameId)
     assertBuzzer()
     val player = eligiblePlayer(game, command.username)
     if (player in buzzes) throw QuestionAlreadyBuzzedProblem(command.gameId, command.gameQuestionId, player)
-    val timestamp = if (command.buzzerTimestamp.isBefore(now.minusMillis(BUZZER_WINDOW_MILLIS))) now
+    val buzzerWindow = java.time.Duration.ofMillis(BUZZER_WINDOW_MILLIS)
+    val timestamp = if (command.buzzerTimestamp.isBefore(now.minus(buzzerWindow))) now
     else command.buzzerTimestamp
     return buildList {
       add(QuestionBuzzedEvent(
@@ -204,7 +207,7 @@ data class GameQuestionState private constructor(
         gameId = command.gameId,
         gameQuestionId = command.gameQuestionId,
         windowId = newWindowId,
-        evaluateAt = now.plusMillis(BUZZER_WINDOW_MILLIS),
+        evaluateAt = now.plus(buzzerWindow),
       ))
     }
   }
@@ -296,7 +299,7 @@ data class GameQuestionState private constructor(
     assertOpen()
     return buildList {
       add(QuestionClosedEvent(asked.gameId, asked.gameQuestionId))
-      val waitsForReview = game.moderatorUsername != null &&
+      val waitsForReview = game.moderator != null &&
         asked.questionMode == GameQuestionMode.COLLECTIVE && asked.question.type == QuestionType.FREE_INPUT
       if (!waitsForReview) add(score(answers))
     }
@@ -372,7 +375,7 @@ data class GameQuestionState private constructor(
   }
 
   private fun assertModerator(game: GameState, username: String) {
-    if (game.moderatorUsername != username)
+    if (game.moderator != username)
       throw RoundRobinProblem(asked.gameId, asked.gameQuestionId, "Only the moderator can control a round-robin question")
   }
 
@@ -395,7 +398,7 @@ data class GameQuestionState private constructor(
   }
 
   private fun assertRoundRobin() {
-    if (asked.questionMode != GameQuestionMode.ROUND_ROBIN || asked.question !is RoundRobinQuestion)
+    if (asked.questionMode != GameQuestionMode.ROUND_ROBIN || asked.question.type != QuestionType.ROUND_ROBIN)
       throw RoundRobinProblem(asked.gameId, asked.gameQuestionId, "Question is not a round-robin question")
   }
 

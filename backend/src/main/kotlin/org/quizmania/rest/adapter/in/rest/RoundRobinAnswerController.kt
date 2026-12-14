@@ -1,10 +1,10 @@
 package org.quizmania.rest.adapter.`in`.rest
 
 import com.fasterxml.jackson.databind.ObjectMapper
-import org.quizmania.game.api.GameId
-import org.quizmania.game.api.GameQuestionId
-import org.quizmania.question.api.QuestionType
-import org.quizmania.question.api.RoundRobinQuestion
+import org.quizmania.api.common.GameId
+import org.quizmania.api.common.GameQuestionId
+import org.quizmania.api.common.QuestionType
+import org.quizmania.api.common.RoundRobinQuestion
 import org.quizmania.rest.port.`in`.FindGamePort
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType

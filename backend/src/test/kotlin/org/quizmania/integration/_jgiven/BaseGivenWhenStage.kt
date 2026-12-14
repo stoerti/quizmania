@@ -11,12 +11,12 @@ import org.awaitility.kotlin.atMost
 import org.awaitility.kotlin.await
 import org.awaitility.kotlin.untilAsserted
 import org.awaitility.kotlin.untilNotNull
-import org.quizmania.game.api.GameConfig
-import org.quizmania.game.api.GameId
-import org.quizmania.game.api.GameQuestionId
-import org.quizmania.game.api.GamePlayerId
-import org.quizmania.game.api.RoundRobinTurnOutcome
-import org.quizmania.question.api.QuestionSetId
+import org.quizmania.api.common.GameConfig
+import org.quizmania.api.common.GameId
+import org.quizmania.api.common.GameQuestionId
+import org.quizmania.api.common.GamePlayerId
+import org.quizmania.api.common.QuestionSetId
+import org.quizmania.api.common.RoundRobinTurnOutcome
 import org.quizmania.rest.adapter.`in`.rest.AnswerDto
 import org.quizmania.rest.adapter.`in`.rest.BuzzDto
 import org.quizmania.rest.adapter.`in`.rest.BuzzerAnswerDto
@@ -29,7 +29,8 @@ import org.quizmania.rest.adapter.`in`.rest.StartRoundRobinQuestionDto
 import org.quizmania.rest.application.domain.GameStatus
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.http.ResponseEntity
-import java.time.Instant
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
 import java.util.*
 import kotlin.time.Duration.Companion.seconds
 
@@ -165,16 +166,16 @@ class BaseGivenWhenStage : Stage<BaseGivenWhenStage>() {
       gameCommandController.buzzQuestion(
         gameId,
         username,
-        BuzzDto(gameQuestionId, Instant.now()),
+        BuzzDto(gameQuestionId, OffsetDateTime.now(ZoneOffset.UTC)),
       )
     }
   }
 
   fun `users $ then $ buzz the current question`(@Quoted first: String, @Quoted second: String) = step {
-    val firstTimestamp = Instant.now()
+    val firstTimestamp = OffsetDateTime.now(ZoneOffset.UTC)
     executeSuccessfully { gameCommandController.buzzQuestion(gameId, first, BuzzDto(gameQuestionId, firstTimestamp)) }
     executeSuccessfully {
-      gameCommandController.buzzQuestion(gameId, second, BuzzDto(gameQuestionId, firstTimestamp.plusMillis(100)))
+      gameCommandController.buzzQuestion(gameId, second, BuzzDto(gameQuestionId, firstTimestamp.plusNanos(100_000_000)))
     }
   }
 
@@ -234,7 +235,7 @@ class BaseGivenWhenStage : Stage<BaseGivenWhenStage>() {
       gameCommandController.answerQuestion(
         gameId,
         username,
-        AnswerDto(gameQuestionId, answer, Instant.now()),
+        AnswerDto(gameQuestionId, answer, OffsetDateTime.now(ZoneOffset.UTC)),
       )
     }
   }

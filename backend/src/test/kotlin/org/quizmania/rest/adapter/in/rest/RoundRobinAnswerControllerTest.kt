@@ -11,8 +11,9 @@ import org.quizmania.game.GAME_UUID
 import org.quizmania.game.PLAYER_ANSWER_1
 import org.quizmania.game.GameEventFixtures.Companion.questionAnswered
 import org.quizmania.game.GameEventFixtures.Companion.questionAsked
-import org.quizmania.game.api.GameQuestionMode
-import org.quizmania.question.api.RoundRobinQuestion
+import org.quizmania.api.common.GameQuestionMode
+import org.quizmania.api.common.RoundRobinQuestion
+import org.quizmania.api.common.QuestionType
 import org.quizmania.rest.application.domain.Game
 import org.quizmania.rest.application.domain.GameStatus
 import org.quizmania.rest.port.`in`.FindGamePort
@@ -39,6 +40,7 @@ class RoundRobinAnswerControllerTest {
       createdAt = Instant.EPOCH,
     ))
     val snapshot = RoundRobinQuestion(
+      type = QuestionType.ROUND_ROBIN,
       id = "round-robin",
       phrase = "Name one",
       correctAnswers = listOf("Snapshot answer", "Unused answer"),

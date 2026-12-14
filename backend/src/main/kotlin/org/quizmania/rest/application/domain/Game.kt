@@ -1,6 +1,9 @@
 package org.quizmania.rest.application.domain
 
-import org.quizmania.game.api.*
+import org.quizmania.api.*
+import org.quizmania.api.command.*
+import org.quizmania.api.common.*
+import org.quizmania.api.event.*
 import java.time.Instant
 
 class Game(
@@ -23,8 +26,8 @@ class Game(
     name = event.name,
     maxPlayers = event.config.maxPlayers,
     numQuestions = event.rounds.sumOf { it.questions.size },
-    creator = event.creatorUsername,
-    moderator = event.moderatorUsername,
+    creator = event.creator,
+    moderator = event.moderator,
     questionTimeout = event.rounds.firstOrNull()?.roundConfig?.secondsToAnswer ?: 10,
     status = GameStatus.CREATED,
     createdAt = timestamp,

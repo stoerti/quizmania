@@ -1,8 +1,12 @@
 package org.quizmania.game
 
-import org.quizmania.game.api.*
-import org.quizmania.question.api.*
-import java.time.Instant
+import org.quizmania.api.*
+import org.quizmania.api.command.*
+import org.quizmania.api.common.*
+import org.quizmania.api.event.*
+import org.quizmania.api.common.*
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
 import java.util.*
 
 val GAME_UUID: GameId = UUID.randomUUID()
@@ -29,7 +33,7 @@ val ROUND_ID: QuestionSetId = UUID.randomUUID().toString()
 val QUESTION_ID_1: QuestionSetId = UUID.randomUUID().toString()
 val QUESTION_ID_2: QuestionSetId = UUID.randomUUID().toString()
 
-val NOW: Instant = Instant.now()
+val NOW: OffsetDateTime = OffsetDateTime.now(ZoneOffset.UTC)
 
 class GameCommandFixtures {
   companion object {
@@ -41,8 +45,8 @@ class GameCommandFixtures {
         gameId = GAME_UUID,
         name = GAME_NAME,
         config = config,
-        creatorUsername = creator,
-        moderatorUsername = null
+        creator = creator,
+        moderator = null
       )
     }
 
@@ -120,8 +124,8 @@ class GameEventFixtures {
         gameId = GAME_UUID,
         name = GAME_NAME,
         config = config,
-        creatorUsername = creator,
-        moderatorUsername = moderator,
+        creator = creator,
+        moderator = moderator,
         rounds = listOf(
           Round(
             "Round 1",
@@ -274,6 +278,7 @@ class QuestionFixtures {
 
     fun choiceQuestion(questionId: QuestionId = UUID.randomUUID().toString()): ChoiceQuestion {
       return ChoiceQuestion(
+        type = QuestionType.CHOICE,
         id = questionId,
         phrase = "Question?",
         correctAnswers = listOf("Answer 1"),
@@ -283,6 +288,7 @@ class QuestionFixtures {
 
     fun freeInputQuestion(questionId: QuestionId = UUID.randomUUID().toString()): FreeInputQuestion {
       return FreeInputQuestion(
+        type = QuestionType.FREE_INPUT,
         id = questionId,
         phrase = "Question?",
         correctAnswers = listOf("Answer 1")
@@ -291,6 +297,7 @@ class QuestionFixtures {
 
     fun estimateQuestion(questionId: QuestionId = UUID.randomUUID().toString()): EstimateQuestion {
       return EstimateQuestion(
+        type = QuestionType.ESTIMATE,
         id = questionId,
         phrase = "Question?",
         correctAnswers = listOf("100")
@@ -299,6 +306,7 @@ class QuestionFixtures {
 
     fun roundRobinQuestion(questionId: QuestionId = UUID.randomUUID().toString()): RoundRobinQuestion {
       return RoundRobinQuestion(
+        type = QuestionType.ROUND_ROBIN,
         id = questionId,
         phrase = "Name a country",
         correctAnswers = listOf("Germany", "France", "Spain", "Austria", "Belgium", "Italy", "Netherlands", "Portugal"),

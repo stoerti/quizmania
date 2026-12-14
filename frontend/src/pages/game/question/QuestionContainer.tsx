@@ -160,7 +160,7 @@ export type QuestionContainerProps = {
 }
 
 export const QuestionContainer = ({gameQuestion, onAnswerQuestion}: QuestionContainerProps) => {
-  const {answerOptions = []} = gameQuestion.question
+  const answerOptions = 'answerOptions' in gameQuestion.question ? gameQuestion.question.answerOptions : []
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -211,4 +211,3 @@ export const QuestionContainer = ({gameQuestion, onAnswerQuestion}: QuestionCont
     </div>
   )
 }
-
