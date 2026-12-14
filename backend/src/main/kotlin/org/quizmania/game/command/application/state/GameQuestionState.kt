@@ -144,7 +144,7 @@ data class GameQuestionState private constructor(
       throw RoundRobinProblem(command.gameId, command.gameQuestionId, "Expected turn $expectedTurnNumber")
 
     if (command.outcome == RoundRobinTurnOutcome.ACCEPT_ANSWER) {
-      val question = asked.question as RoundRobinQuestion
+      val question = asked.question
       val selectedAnswer = command.answerId
         ?.takeIf(question.correctAnswers::contains)
         ?: throw RoundRobinProblem(command.gameId, command.gameQuestionId, "Select a valid answer")
@@ -398,7 +398,7 @@ data class GameQuestionState private constructor(
   }
 
   private fun assertRoundRobin() {
-    if (asked.questionMode != GameQuestionMode.ROUND_ROBIN || asked.question !is RoundRobinQuestion)
+    if (asked.questionMode != GameQuestionMode.ROUND_ROBIN || asked.question.type != QuestionType.ROUND_ROBIN)
       throw RoundRobinProblem(asked.gameId, asked.gameQuestionId, "Question is not a round-robin question")
   }
 

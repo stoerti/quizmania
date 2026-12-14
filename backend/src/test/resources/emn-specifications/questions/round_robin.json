@@ -1,0 +1,16 @@
+[
+  {
+    "id": "e2e_round_robin_eu_members",
+    "type": "ROUND_ROBIN",
+    "phrase": "Nenne einen Mitgliedstaat der Europäischen Union",
+    "correctAnswers": [
+      "Belgien",
+      "Deutschland",
+      "Frankreich",
+      "Italien",
+      "Niederlande",
+      "Österreich",
+      "Spanien"
+    ]
+  }
+]

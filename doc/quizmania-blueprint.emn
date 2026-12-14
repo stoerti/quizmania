@@ -1443,6 +1443,7 @@
       <emn:extensionElements>
         <emnic:informationCompleteness>
           <emnic:ignoredProperties>
+            <emnic:ignoredProperty name="answer" comment="Round-robin resolves the command's answerId against the question's answer pool." />
             <emnic:ignoredProperty name="gamePlayerId" comment="" />
             <emnic:ignoredProperty name="playerAnswerId" comment="" />
             <emnic:ignoredProperty name="timeToAnswer" comment="" />
@@ -1713,6 +1714,15 @@
         }</emn:schema>
     </emn:queryType>
     <emn:queryType id="RoundRobinAnswers" name="RoundRobinAnswers">
+      <emn:extensionElements>
+        <emnic:informationCompleteness>
+          <emnic:ignoredProperties>
+            <emnic:ignoredProperty name="id" comment="Derived from QuestionAskedEvent.question.correctAnswers." />
+            <emnic:ignoredProperty name="label" comment="Derived from the same answer text as id." />
+            <emnic:ignoredProperty name="used" comment="Calculated from QuestionAnsweredEvent history for the question." />
+          </emnic:ignoredProperties>
+        </emnic:informationCompleteness>
+      </emn:extensionElements>
       <emn:schema schemaFormat="application/schema+json">{
         "$id": "RoundRobinAnswers",
         "type": "array",
@@ -2559,6 +2569,20 @@
     <emn:informationFlowType id="InformationFlowType_009c6pb" name="InformationFlow" sourceRef="QuestionBuzzedEvent" targetRef="GameState" />
     <emn:informationFlowType id="InformationFlowType_0vcsw8z" name="InformationFlow" sourceRef="BuzzQuestionCommand" targetRef="QuestionBuzzedEvent" />
     <emn:informationFlowType id="InformationFlowType_0yi0f2k" name="InformationFlow" sourceRef="GameState" targetRef="ViewType_moderator" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_open_to_order_view" name="InformationFlow" sourceRef="OpenQuestion" targetRef="ViewType_moderator" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_order_view_to_start" name="InformationFlow" sourceRef="ViewType_moderator" targetRef="StartRoundRobinQuestionCommand" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_start_to_started" name="InformationFlow" sourceRef="StartRoundRobinQuestionCommand" targetRef="RoundRobinQuestionStartedEvent" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_asked_to_answers" name="InformationFlow" sourceRef="QuestionAskedEvent" targetRef="RoundRobinAnswers" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_answers_to_answer_view" name="InformationFlow" sourceRef="RoundRobinAnswers" targetRef="ViewType_moderator" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_started_to_answer_view" name="InformationFlow" sourceRef="RoundRobinQuestionStartedEvent" targetRef="ViewType_moderator" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_answer_view_to_accept" name="InformationFlow" sourceRef="ViewType_moderator" targetRef="ResolveRoundRobinTurnCommand" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_accept_to_accepted" name="InformationFlow" sourceRef="ResolveRoundRobinTurnCommand" targetRef="QuestionAnsweredEvent" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_accepted_to_used" name="InformationFlow" sourceRef="QuestionAnsweredEvent" targetRef="RoundRobinAnswers" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_used_to_used_view" name="InformationFlow" sourceRef="RoundRobinAnswers" targetRef="ViewType_moderator" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_used_view_to_eliminate" name="InformationFlow" sourceRef="ViewType_moderator" targetRef="ResolveRoundRobinTurnCommand" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_eliminate_to_eliminated" name="InformationFlow" sourceRef="ResolveRoundRobinTurnCommand" targetRef="RoundRobinPlayerEliminatedEvent" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_eliminate_to_closed" name="InformationFlow" sourceRef="ResolveRoundRobinTurnCommand" targetRef="QuestionClosedEvent" />
+    <emn:informationFlowType id="InformationFlowType_round_robin_eliminate_to_scored" name="InformationFlow" sourceRef="ResolveRoundRobinTurnCommand" targetRef="QuestionScoredEvent" />
   </emn:types>
   <emn:timeline id="timeline_1" name="Timeline">
     <emn:laneSet id="lanes_1">
@@ -3987,6 +4011,316 @@
       </emn:event>
     </emn:then>
   </emn:specification>
+  <emn:eventSequenceDefinition id="EventSequenceDefinition_round_robin_setup" typeRef="EventSequenceType_started_round_two_players">
+    <emn:event id="Event_round_robin_setup_1" typeRef="GameCreatedEvent">
+      <emn:value>{"gameId":"game1","name":"Round-robin game","creator":"Christian","moderator":"Christian","config":{"maxPlayers":10,"questionSetId":"e2e_round_robin"},"rounds":[{"name":"Reihum","roundConfig":{"useBuzzer":false,"secondsToAnswer":0},"questions":["e2e_round_robin_eu_members"]}]}</emn:value>
+    </emn:event>
+    <emn:event id="Event_round_robin_setup_2" typeRef="PlayerJoinedGameEvent">
+      <emn:value>{"gameId":"game1","gamePlayerId":"player1","username":"Patrick"}</emn:value>
+    </emn:event>
+    <emn:event id="Event_round_robin_setup_3" typeRef="PlayerJoinedGameEvent">
+      <emn:value>{"gameId":"game1","gamePlayerId":"player2","username":"Simon"}</emn:value>
+    </emn:event>
+    <emn:event id="Event_round_robin_setup_4" typeRef="GameStartedEvent">
+      <emn:value>{"gameId":"game1"}</emn:value>
+    </emn:event>
+    <emn:event id="Event_round_robin_setup_5" typeRef="RoundStartedEvent">
+      <emn:value>{"gameId":"game1","gameRoundId":"round1","roundNumber":1,"roundName":"Reihum","roundConfig":{"useBuzzer":false,"secondsToAnswer":0},"questions":["e2e_round_robin_eu_members"]}</emn:value>
+    </emn:event>
+  </emn:eventSequenceDefinition>
+  <emn:timeline id="Timeline_round_robin" name="Round-robin Question">
+    <emn:laneSet id="LaneSet_round_robin_main">
+      <emn:triggerLaneSet id="TriggerLaneSet_round_robin_trigger">
+        <emn:triggerLane id="TriggerLane_round_robin_moderator" name="Moderator">
+          <emn:flowNodeRef>View_round_robin_game_view</emn:flowNodeRef>
+          <emn:flowNodeRef>View_round_robin_order_view</emn:flowNodeRef>
+          <emn:flowNodeRef>View_round_robin_answer_view</emn:flowNodeRef>
+          <emn:flowNodeRef>View_round_robin_used_view</emn:flowNodeRef>
+          <emn:flowNodeRef>View_round_robin_score_view</emn:flowNodeRef>
+        </emn:triggerLane>
+      </emn:triggerLaneSet>
+      <emn:interactionLane id="InteractionLane_round_robin_interaction" name="Interaction">
+        <emn:flowNodeRef>Query_round_robin_game</emn:flowNodeRef>
+        <emn:flowNodeRef>Command_round_robin_ask</emn:flowNodeRef>
+        <emn:flowNodeRef>Query_round_robin_open</emn:flowNodeRef>
+        <emn:flowNodeRef>Command_round_robin_start</emn:flowNodeRef>
+        <emn:flowNodeRef>Query_round_robin_answers</emn:flowNodeRef>
+        <emn:flowNodeRef>Command_round_robin_accept</emn:flowNodeRef>
+        <emn:flowNodeRef>Query_round_robin_used</emn:flowNodeRef>
+        <emn:flowNodeRef>Command_round_robin_eliminate</emn:flowNodeRef>
+        <emn:flowNodeRef>Query_round_robin_scoreboard</emn:flowNodeRef>
+      </emn:interactionLane>
+      <emn:conceptLaneSet id="ConceptLaneSet_round_robin_concept">
+        <emn:conceptLane id="ConceptLane_round_robin_concept" name="Game">
+          <emn:flowNodeRef>EventSequence_round_robin_setup</emn:flowNodeRef>
+          <emn:flowNodeRef>Event_round_robin_asked</emn:flowNodeRef>
+          <emn:flowNodeRef>Event_round_robin_started</emn:flowNodeRef>
+          <emn:flowNodeRef>Event_round_robin_accepted</emn:flowNodeRef>
+          <emn:flowNodeRef>Event_round_robin_eliminated</emn:flowNodeRef>
+          <emn:flowNodeRef>Event_round_robin_closed</emn:flowNodeRef>
+          <emn:flowNodeRef>Event_round_robin_scored</emn:flowNodeRef>
+        </emn:conceptLane>
+      </emn:conceptLaneSet>
+    </emn:laneSet>
+    <emn:sliceSet id="SliceSet_round_robin_main">
+      <emn:slice id="Slice_round_robin_game" name="View started game">
+        <emn:flowNodeRef>EventSequence_round_robin_setup</emn:flowNodeRef>
+        <emn:flowNodeRef>Query_round_robin_game</emn:flowNodeRef>
+        <emn:flowNodeRef>View_round_robin_game_view</emn:flowNodeRef>
+      </emn:slice>
+      <emn:slice id="Slice_round_robin_ask" name="Ask round-robin question">
+        <emn:flowNodeRef>Command_round_robin_ask</emn:flowNodeRef>
+        <emn:flowNodeRef>Event_round_robin_asked</emn:flowNodeRef>
+      </emn:slice>
+      <emn:slice id="Slice_round_robin_order" name="View the round-robin question">
+        <emn:flowNodeRef>Query_round_robin_open</emn:flowNodeRef>
+        <emn:flowNodeRef>View_round_robin_order_view</emn:flowNodeRef>
+      </emn:slice>
+      <emn:slice id="Slice_round_robin_start" name="Set round-robin player order">
+        <emn:flowNodeRef>Command_round_robin_start</emn:flowNodeRef>
+        <emn:flowNodeRef>Event_round_robin_started</emn:flowNodeRef>
+      </emn:slice>
+      <emn:slice id="Slice_round_robin_answers" name="Find available answers">
+        <emn:flowNodeRef>Query_round_robin_answers</emn:flowNodeRef>
+        <emn:flowNodeRef>View_round_robin_answer_view</emn:flowNodeRef>
+      </emn:slice>
+      <emn:slice id="Slice_round_robin_accept" name="Accept a round-robin answer">
+        <emn:flowNodeRef>Command_round_robin_accept</emn:flowNodeRef>
+        <emn:flowNodeRef>Event_round_robin_accepted</emn:flowNodeRef>
+      </emn:slice>
+      <emn:slice id="Slice_round_robin_used" name="Refresh used answers">
+        <emn:flowNodeRef>Query_round_robin_used</emn:flowNodeRef>
+        <emn:flowNodeRef>View_round_robin_used_view</emn:flowNodeRef>
+      </emn:slice>
+      <emn:slice id="Slice_round_robin_eliminate" name="Eliminate a player and score the question">
+        <emn:flowNodeRef>Command_round_robin_eliminate</emn:flowNodeRef>
+        <emn:flowNodeRef>Event_round_robin_eliminated</emn:flowNodeRef>
+        <emn:flowNodeRef>Event_round_robin_closed</emn:flowNodeRef>
+        <emn:flowNodeRef>Event_round_robin_scored</emn:flowNodeRef>
+      </emn:slice>
+      <emn:slice id="Slice_round_robin_scoreboard" name="View round-robin results">
+        <emn:flowNodeRef>Query_round_robin_scoreboard</emn:flowNodeRef>
+        <emn:flowNodeRef>View_round_robin_score_view</emn:flowNodeRef>
+      </emn:slice>
+    </emn:sliceSet>
+    <emn:eventSequence id="EventSequence_round_robin_setup" definitionRef="EventSequenceDefinition_round_robin_setup" />
+    <emn:query id="Query_round_robin_game" typeRef="GameState">
+      <emn:value>{"id":"game1","name":"Round-robin game","maxPlayers":10,"numQuestions":1,"creator":"Christian","moderator":"Christian","status":"STARTED","players":[{"id":"player1","name":"Patrick"},{"id":"player2","name":"Simon"}]}</emn:value>
+    </emn:query>
+    <emn:view id="View_round_robin_game_view" typeRef="ViewType_moderator" />
+    <emn:command id="Command_round_robin_ask" typeRef="AskNextQuestionCommand">
+      <emn:value>{"gameId":"game1"}</emn:value>
+    </emn:command>
+    <emn:event id="Event_round_robin_asked" typeRef="QuestionAskedEvent">
+      <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","roundNumber":1,"roundQuestionNumber":1,"questionMode":"ROUND_ROBIN","timeToAnswer":0,"gameRoundId":"round1","eligiblePlayerIds":["player1","player2"],"questionTimestamp":"2026-01-01T10:00:00Z","question":{"id":"e2e_round_robin_eu_members","type":"ROUND_ROBIN","phrase":"Nenne einen Mitgliedstaat der Europäischen Union","correctAnswers":["Belgien","Deutschland","Frankreich","Italien","Niederlande","Österreich","Spanien"]}}</emn:value>
+    </emn:event>
+    <emn:query id="Query_round_robin_open" typeRef="OpenQuestion">
+      <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","roundNumber":1,"roundQuestionNumber":1,"questionMode":"ROUND_ROBIN","timeToAnswer":0,"question":{"id":"e2e_round_robin_eu_members","type":"ROUND_ROBIN","phrase":"Nenne einen Mitgliedstaat der Europäischen Union","correctAnswers":["Belgien","Deutschland","Frankreich","Italien","Niederlande","Österreich","Spanien"]}}</emn:value>
+    </emn:query>
+    <emn:view id="View_round_robin_order_view" typeRef="ViewType_moderator" />
+    <emn:command id="Command_round_robin_start" typeRef="StartRoundRobinQuestionCommand">
+      <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","moderatorUsername":"Christian","playerOrder":["player1","player2"]}</emn:value>
+    </emn:command>
+    <emn:event id="Event_round_robin_started" typeRef="RoundRobinQuestionStartedEvent">
+      <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","playerOrder":["player1","player2"]}</emn:value>
+    </emn:event>
+    <emn:query id="Query_round_robin_answers" typeRef="RoundRobinAnswers">
+      <emn:value>[{"id":"Belgien","label":"Belgien","used":false},{"id":"Deutschland","label":"Deutschland","used":false},{"id":"Frankreich","label":"Frankreich","used":false},{"id":"Italien","label":"Italien","used":false},{"id":"Niederlande","label":"Niederlande","used":false},{"id":"Österreich","label":"Österreich","used":false},{"id":"Spanien","label":"Spanien","used":false}]</emn:value>
+    </emn:query>
+    <emn:view id="View_round_robin_answer_view" typeRef="ViewType_moderator" />
+    <emn:command id="Command_round_robin_accept" typeRef="ResolveRoundRobinTurnCommand">
+      <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","moderatorUsername":"Christian","turnNumber":1,"outcome":"ACCEPT_ANSWER","answerId":"Belgien"}</emn:value>
+    </emn:command>
+    <emn:event id="Event_round_robin_accepted" typeRef="QuestionAnsweredEvent">
+      <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","gamePlayerId":"player1","playerAnswerId":"answer1.1","answer":"Belgien","timeToAnswer":0}</emn:value>
+    </emn:event>
+    <emn:query id="Query_round_robin_used" typeRef="RoundRobinAnswers">
+      <emn:value>[{"id":"Belgien","label":"Belgien","used":true},{"id":"Deutschland","label":"Deutschland","used":false},{"id":"Frankreich","label":"Frankreich","used":false},{"id":"Italien","label":"Italien","used":false},{"id":"Niederlande","label":"Niederlande","used":false},{"id":"Österreich","label":"Österreich","used":false},{"id":"Spanien","label":"Spanien","used":false}]</emn:value>
+    </emn:query>
+    <emn:view id="View_round_robin_used_view" typeRef="ViewType_moderator" />
+    <emn:command id="Command_round_robin_eliminate" typeRef="ResolveRoundRobinTurnCommand">
+      <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","moderatorUsername":"Christian","turnNumber":2,"outcome":"ELIMINATE"}</emn:value>
+    </emn:command>
+    <emn:event id="Event_round_robin_eliminated" typeRef="RoundRobinPlayerEliminatedEvent">
+      <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","gamePlayerId":"player2","turnNumber":2}</emn:value>
+    </emn:event>
+    <emn:event id="Event_round_robin_closed" typeRef="QuestionClosedEvent">
+      <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1"}</emn:value>
+    </emn:event>
+    <emn:event id="Event_round_robin_scored" typeRef="QuestionScoredEvent">
+      <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","points":{"player1":15}}</emn:value>
+    </emn:event>
+    <emn:query id="Query_round_robin_scoreboard" typeRef="QuestionScoreboardQuery">
+      <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","question":{"id":"e2e_round_robin_eu_members","type":"ROUND_ROBIN","phrase":"Nenne einen Mitgliedstaat der Europäischen Union","correctAnswers":["Belgien","Deutschland","Frankreich","Italien","Niederlande","Österreich","Spanien"]},"playerAnswers":[{"gamePlayerId":"player1","answer":"Belgien","points":15}]}</emn:value>
+    </emn:query>
+    <emn:view id="View_round_robin_score_view" typeRef="ViewType_1oa7o7p" />
+    <emn:informationFlow id="Flow_round_robin_setup_to_game" typeRef="InformationFlowType_0odk3dt" sourceRef="EventSequence_round_robin_setup" targetRef="Query_round_robin_game" />
+    <emn:informationFlow id="Flow_round_robin_game_to_game_view" typeRef="InformationFlowType_0d9fqjz" sourceRef="Query_round_robin_game" targetRef="View_round_robin_game_view" />
+    <emn:informationFlow id="Flow_round_robin_game_view_to_ask" typeRef="InformationFlowType_08mzx67" sourceRef="View_round_robin_game_view" targetRef="Command_round_robin_ask" />
+    <emn:informationFlow id="Flow_round_robin_ask_to_asked" typeRef="InformationFlowType_0yh6cmn" sourceRef="Command_round_robin_ask" targetRef="Event_round_robin_asked" />
+    <emn:informationFlow id="Flow_round_robin_asked_to_open" typeRef="InformationFlowType_0imjbct" sourceRef="Event_round_robin_asked" targetRef="Query_round_robin_open" />
+    <emn:informationFlow id="Flow_round_robin_open_to_order_view" typeRef="InformationFlowType_round_robin_open_to_order_view" sourceRef="Query_round_robin_open" targetRef="View_round_robin_order_view" />
+    <emn:informationFlow id="Flow_round_robin_order_view_to_start" typeRef="InformationFlowType_round_robin_order_view_to_start" sourceRef="View_round_robin_order_view" targetRef="Command_round_robin_start" />
+    <emn:informationFlow id="Flow_round_robin_start_to_started" typeRef="InformationFlowType_round_robin_start_to_started" sourceRef="Command_round_robin_start" targetRef="Event_round_robin_started" />
+    <emn:informationFlow id="Flow_round_robin_asked_to_answers" typeRef="InformationFlowType_round_robin_asked_to_answers" sourceRef="Event_round_robin_asked" targetRef="Query_round_robin_answers" />
+    <emn:informationFlow id="Flow_round_robin_answers_to_answer_view" typeRef="InformationFlowType_round_robin_answers_to_answer_view" sourceRef="Query_round_robin_answers" targetRef="View_round_robin_answer_view" />
+    <emn:informationFlow id="Flow_round_robin_started_to_answer_view" typeRef="InformationFlowType_round_robin_started_to_answer_view" sourceRef="Event_round_robin_started" targetRef="View_round_robin_answer_view" />
+    <emn:informationFlow id="Flow_round_robin_answer_view_to_accept" typeRef="InformationFlowType_round_robin_answer_view_to_accept" sourceRef="View_round_robin_answer_view" targetRef="Command_round_robin_accept" />
+    <emn:informationFlow id="Flow_round_robin_accept_to_accepted" typeRef="InformationFlowType_round_robin_accept_to_accepted" sourceRef="Command_round_robin_accept" targetRef="Event_round_robin_accepted" />
+    <emn:informationFlow id="Flow_round_robin_asked_to_used" typeRef="InformationFlowType_round_robin_asked_to_answers" sourceRef="Event_round_robin_asked" targetRef="Query_round_robin_used" />
+    <emn:informationFlow id="Flow_round_robin_accepted_to_used" typeRef="InformationFlowType_round_robin_accepted_to_used" sourceRef="Event_round_robin_accepted" targetRef="Query_round_robin_used" />
+    <emn:informationFlow id="Flow_round_robin_used_to_used_view" typeRef="InformationFlowType_round_robin_used_to_used_view" sourceRef="Query_round_robin_used" targetRef="View_round_robin_used_view" />
+    <emn:informationFlow id="Flow_round_robin_used_view_to_eliminate" typeRef="InformationFlowType_round_robin_used_view_to_eliminate" sourceRef="View_round_robin_used_view" targetRef="Command_round_robin_eliminate" />
+    <emn:informationFlow id="Flow_round_robin_eliminate_to_eliminated" typeRef="InformationFlowType_round_robin_eliminate_to_eliminated" sourceRef="Command_round_robin_eliminate" targetRef="Event_round_robin_eliminated" />
+    <emn:informationFlow id="Flow_round_robin_eliminate_to_closed" typeRef="InformationFlowType_round_robin_eliminate_to_closed" sourceRef="Command_round_robin_eliminate" targetRef="Event_round_robin_closed" />
+    <emn:informationFlow id="Flow_round_robin_eliminate_to_scored" typeRef="InformationFlowType_round_robin_eliminate_to_scored" sourceRef="Command_round_robin_eliminate" targetRef="Event_round_robin_scored" />
+    <emn:informationFlow id="Flow_round_robin_scored_to_scoreboard" typeRef="InformationFlowType_0jn881s" sourceRef="Event_round_robin_scored" targetRef="Query_round_robin_scoreboard" />
+    <emn:informationFlow id="Flow_round_robin_accepted_to_scoreboard" typeRef="InformationFlowType_0nlk1i7" sourceRef="Event_round_robin_accepted" targetRef="Query_round_robin_scoreboard" />
+    <emn:informationFlow id="Flow_round_robin_asked_to_scoreboard" typeRef="InformationFlowType_1a6vw1t" sourceRef="Event_round_robin_asked" targetRef="Query_round_robin_scoreboard" />
+    <emn:informationFlow id="Flow_round_robin_scoreboard_to_score_view" typeRef="InformationFlowType_14pb3i5" sourceRef="Query_round_robin_scoreboard" targetRef="View_round_robin_score_view" />
+  </emn:timeline>
+  <emn:specification id="Specification_round_robin_ask" name="Ask the first round-robin question" sliceRef="Slice_round_robin_ask">
+    <emn:given id="Specification_round_robin_ask_given" stateName="Started game with two players">
+      <emn:eventSequence id="Specification_round_robin_ask_given_1" definitionRef="EventSequenceDefinition_round_robin_setup" />
+    </emn:given>
+    <emn:when id="Specification_round_robin_ask_when">
+      <emn:command id="Specification_round_robin_ask_when_1" typeRef="AskNextQuestionCommand">
+        <emn:value>{"gameId":"game1"}</emn:value>
+      </emn:command>
+    </emn:when>
+    <emn:then id="Specification_round_robin_ask_then">
+      <emn:event id="Specification_round_robin_ask_then_1" typeRef="QuestionAskedEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","roundNumber":1,"roundQuestionNumber":1,"questionMode":"ROUND_ROBIN","timeToAnswer":0,"gameRoundId":"round1","eligiblePlayerIds":["player1","player2"],"questionTimestamp":"2026-01-01T10:00:00Z","question":{"id":"e2e_round_robin_eu_members","type":"ROUND_ROBIN","phrase":"Nenne einen Mitgliedstaat der Europäischen Union","correctAnswers":["Belgien","Deutschland","Frankreich","Italien","Niederlande","Österreich","Spanien"]}}</emn:value>
+      </emn:event>
+    </emn:then>
+  </emn:specification>
+  <emn:specification id="Specification_round_robin_start" name="Save the moderator’s player order" sliceRef="Slice_round_robin_start">
+    <emn:given id="Specification_round_robin_start_given" stateName="Round-robin question open">
+      <emn:eventSequence id="Specification_round_robin_start_given_1" definitionRef="EventSequenceDefinition_round_robin_setup" />
+      <emn:event id="Specification_round_robin_start_given_2" typeRef="QuestionAskedEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","roundNumber":1,"roundQuestionNumber":1,"questionMode":"ROUND_ROBIN","timeToAnswer":0,"gameRoundId":"round1","eligiblePlayerIds":["player1","player2"],"questionTimestamp":"2026-01-01T10:00:00Z","question":{"id":"e2e_round_robin_eu_members","type":"ROUND_ROBIN","phrase":"Nenne einen Mitgliedstaat der Europäischen Union","correctAnswers":["Belgien","Deutschland","Frankreich","Italien","Niederlande","Österreich","Spanien"]}}</emn:value>
+      </emn:event>
+    </emn:given>
+    <emn:when id="Specification_round_robin_start_when">
+      <emn:command id="Specification_round_robin_start_when_1" typeRef="StartRoundRobinQuestionCommand">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","moderatorUsername":"Christian","playerOrder":["player1","player2"]}</emn:value>
+      </emn:command>
+    </emn:when>
+    <emn:then id="Specification_round_robin_start_then">
+      <emn:event id="Specification_round_robin_start_then_1" typeRef="RoundRobinQuestionStartedEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","playerOrder":["player1","player2"]}</emn:value>
+      </emn:event>
+    </emn:then>
+  </emn:specification>
+  <emn:specification id="Specification_round_robin_answers" name="List the question’s answer pool" sliceRef="Slice_round_robin_answers" scenario="Project an unused entry for each correct answer when the question is asked.">
+    <emn:given id="Specification_round_robin_answers_given" stateName="Answer pool not yet projected">
+      <emn:query id="Specification_round_robin_answers_given_1" typeRef="RoundRobinAnswers">
+        <emn:value>[]</emn:value>
+      </emn:query>
+    </emn:given>
+    <emn:when id="Specification_round_robin_answers_when">
+      <emn:event id="Specification_round_robin_answers_when_1" typeRef="QuestionAskedEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","roundNumber":1,"roundQuestionNumber":1,"questionMode":"ROUND_ROBIN","timeToAnswer":0,"gameRoundId":"round1","eligiblePlayerIds":["player1","player2"],"questionTimestamp":"2026-01-01T10:00:00Z","question":{"id":"e2e_round_robin_eu_members","type":"ROUND_ROBIN","phrase":"Nenne einen Mitgliedstaat der Europäischen Union","correctAnswers":["Belgien","Deutschland","Frankreich","Italien","Niederlande","Österreich","Spanien"]}}</emn:value>
+      </emn:event>
+    </emn:when>
+    <emn:then id="Specification_round_robin_answers_then">
+      <emn:query id="Specification_round_robin_answers_then_1" typeRef="RoundRobinAnswers">
+        <emn:value>[{"id":"Belgien","label":"Belgien","used":false},{"id":"Deutschland","label":"Deutschland","used":false},{"id":"Frankreich","label":"Frankreich","used":false},{"id":"Italien","label":"Italien","used":false},{"id":"Niederlande","label":"Niederlande","used":false},{"id":"Österreich","label":"Österreich","used":false},{"id":"Spanien","label":"Spanien","used":false}]</emn:value>
+      </emn:query>
+    </emn:then>
+  </emn:specification>
+  <emn:specification id="Specification_round_robin_accept" name="Record the active player’s answer" sliceRef="Slice_round_robin_accept">
+    <emn:given id="Specification_round_robin_accept_given" stateName="Player order selected">
+      <emn:eventSequence id="Specification_round_robin_accept_given_1" definitionRef="EventSequenceDefinition_round_robin_setup" />
+      <emn:event id="Specification_round_robin_accept_given_2" typeRef="QuestionAskedEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","roundNumber":1,"roundQuestionNumber":1,"questionMode":"ROUND_ROBIN","timeToAnswer":0,"gameRoundId":"round1","eligiblePlayerIds":["player1","player2"],"questionTimestamp":"2026-01-01T10:00:00Z","question":{"id":"e2e_round_robin_eu_members","type":"ROUND_ROBIN","phrase":"Nenne einen Mitgliedstaat der Europäischen Union","correctAnswers":["Belgien","Deutschland","Frankreich","Italien","Niederlande","Österreich","Spanien"]}}</emn:value>
+      </emn:event>
+      <emn:event id="Specification_round_robin_accept_given_3" typeRef="RoundRobinQuestionStartedEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","playerOrder":["player1","player2"]}</emn:value>
+      </emn:event>
+    </emn:given>
+    <emn:when id="Specification_round_robin_accept_when">
+      <emn:command id="Specification_round_robin_accept_when_1" typeRef="ResolveRoundRobinTurnCommand">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","moderatorUsername":"Christian","turnNumber":1,"outcome":"ACCEPT_ANSWER","answerId":"Belgien"}</emn:value>
+      </emn:command>
+    </emn:when>
+    <emn:then id="Specification_round_robin_accept_then">
+      <emn:event id="Specification_round_robin_accept_then_1" typeRef="QuestionAnsweredEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","gamePlayerId":"player1","playerAnswerId":"answer1.1","answer":"Belgien","timeToAnswer":0}</emn:value>
+      </emn:event>
+    </emn:then>
+  </emn:specification>
+  <emn:specification id="Specification_round_robin_duplicate" name="Reject an already used answer" sliceRef="Slice_round_robin_accept">
+    <emn:given id="Specification_round_robin_duplicate_given" stateName="Belgien already accepted">
+      <emn:eventSequence id="Specification_round_robin_duplicate_given_1" definitionRef="EventSequenceDefinition_round_robin_setup" />
+      <emn:event id="Specification_round_robin_duplicate_given_2" typeRef="QuestionAskedEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","roundNumber":1,"roundQuestionNumber":1,"questionMode":"ROUND_ROBIN","timeToAnswer":0,"gameRoundId":"round1","eligiblePlayerIds":["player1","player2"],"questionTimestamp":"2026-01-01T10:00:00Z","question":{"id":"e2e_round_robin_eu_members","type":"ROUND_ROBIN","phrase":"Nenne einen Mitgliedstaat der Europäischen Union","correctAnswers":["Belgien","Deutschland","Frankreich","Italien","Niederlande","Österreich","Spanien"]}}</emn:value>
+      </emn:event>
+      <emn:event id="Specification_round_robin_duplicate_given_3" typeRef="RoundRobinQuestionStartedEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","playerOrder":["player1","player2"]}</emn:value>
+      </emn:event>
+      <emn:event id="Specification_round_robin_duplicate_given_4" typeRef="QuestionAnsweredEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","gamePlayerId":"player1","playerAnswerId":"answer1.1","answer":"Belgien","timeToAnswer":0}</emn:value>
+      </emn:event>
+    </emn:given>
+    <emn:when id="Specification_round_robin_duplicate_when">
+      <emn:command id="Specification_round_robin_duplicate_when_1" typeRef="ResolveRoundRobinTurnCommand">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","moderatorUsername":"Christian","turnNumber":2,"outcome":"ACCEPT_ANSWER","answerId":"Belgien"}</emn:value>
+      </emn:command>
+    </emn:when>
+    <emn:then id="Specification_round_robin_duplicate_then">
+      <emn:error id="Specification_round_robin_duplicate_then_1" typeRef="RoundRobinProblem">
+        <emn:value>{"type":"urn:quizmania:question:roundRobin","category":"BUSINESS_INVALID_COMMAND","title":"Invalid round-robin operation","detail":"The answer was already used","context":{"gameId":"game1","gameQuestionId":"gameQuestion1"}}</emn:value>
+      </emn:error>
+    </emn:then>
+  </emn:specification>
+  <emn:specification id="Specification_round_robin_used" name="Mark an accepted answer as used" sliceRef="Slice_round_robin_used">
+    <emn:given id="Specification_round_robin_used_given" stateName="Every answer available">
+      <emn:query id="Specification_round_robin_used_given_1" typeRef="RoundRobinAnswers">
+        <emn:value>[{"id":"Belgien","label":"Belgien","used":false},{"id":"Deutschland","label":"Deutschland","used":false},{"id":"Frankreich","label":"Frankreich","used":false},{"id":"Italien","label":"Italien","used":false},{"id":"Niederlande","label":"Niederlande","used":false},{"id":"Österreich","label":"Österreich","used":false},{"id":"Spanien","label":"Spanien","used":false}]</emn:value>
+      </emn:query>
+    </emn:given>
+    <emn:when id="Specification_round_robin_used_when">
+      <emn:event id="Specification_round_robin_used_when_1" typeRef="QuestionAnsweredEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","gamePlayerId":"player1","playerAnswerId":"answer1.1","answer":"Belgien","timeToAnswer":0}</emn:value>
+      </emn:event>
+    </emn:when>
+    <emn:then id="Specification_round_robin_used_then">
+      <emn:query id="Specification_round_robin_used_then_1" typeRef="RoundRobinAnswers">
+        <emn:value>[{"id":"Belgien","label":"Belgien","used":true},{"id":"Deutschland","label":"Deutschland","used":false},{"id":"Frankreich","label":"Frankreich","used":false},{"id":"Italien","label":"Italien","used":false},{"id":"Niederlande","label":"Niederlande","used":false},{"id":"Österreich","label":"Österreich","used":false},{"id":"Spanien","label":"Spanien","used":false}]</emn:value>
+      </emn:query>
+    </emn:then>
+  </emn:specification>
+  <emn:specification id="Specification_round_robin_eliminate" name="Score when the remaining player leads" sliceRef="Slice_round_robin_eliminate">
+    <emn:given id="Specification_round_robin_eliminate_given" stateName="Patrick has one accepted answer">
+      <emn:eventSequence id="Specification_round_robin_eliminate_given_1" definitionRef="EventSequenceDefinition_round_robin_setup" />
+      <emn:event id="Specification_round_robin_eliminate_given_2" typeRef="QuestionAskedEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","roundNumber":1,"roundQuestionNumber":1,"questionMode":"ROUND_ROBIN","timeToAnswer":0,"gameRoundId":"round1","eligiblePlayerIds":["player1","player2"],"questionTimestamp":"2026-01-01T10:00:00Z","question":{"id":"e2e_round_robin_eu_members","type":"ROUND_ROBIN","phrase":"Nenne einen Mitgliedstaat der Europäischen Union","correctAnswers":["Belgien","Deutschland","Frankreich","Italien","Niederlande","Österreich","Spanien"]}}</emn:value>
+      </emn:event>
+      <emn:event id="Specification_round_robin_eliminate_given_3" typeRef="RoundRobinQuestionStartedEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","playerOrder":["player1","player2"]}</emn:value>
+      </emn:event>
+      <emn:event id="Specification_round_robin_eliminate_given_4" typeRef="QuestionAnsweredEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","gamePlayerId":"player1","playerAnswerId":"answer1.1","answer":"Belgien","timeToAnswer":0}</emn:value>
+      </emn:event>
+    </emn:given>
+    <emn:when id="Specification_round_robin_eliminate_when">
+      <emn:command id="Specification_round_robin_eliminate_when_1" typeRef="ResolveRoundRobinTurnCommand">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","moderatorUsername":"Christian","turnNumber":2,"outcome":"ELIMINATE"}</emn:value>
+      </emn:command>
+    </emn:when>
+    <emn:then id="Specification_round_robin_eliminate_then">
+      <emn:event id="Specification_round_robin_eliminate_then_1" typeRef="RoundRobinPlayerEliminatedEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","gamePlayerId":"player2","turnNumber":2}</emn:value>
+      </emn:event>
+      <emn:event id="Specification_round_robin_eliminate_then_2" typeRef="QuestionClosedEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1"}</emn:value>
+      </emn:event>
+      <emn:event id="Specification_round_robin_eliminate_then_3" typeRef="QuestionScoredEvent">
+        <emn:value>{"gameId":"game1","gameQuestionId":"gameQuestion1","points":{"player1":15}}</emn:value>
+      </emn:event>
+    </emn:then>
+  </emn:specification>
   <emndi:EMNDiagram id="EMNDiagram_1">
     <emndi:EMNPlane id="EMNPlane_1" emnElement="timeline_1">
       <emndi:EMNShape id="ConceptLane_0h6eawq_di" emnElement="ConceptLane_0h6eawq" isHorizontal="true">
@@ -4513,6 +4847,287 @@
       <emndi:EMNEdge id="Flow_1cffikw_di" emnElement="Flow_1cffikw">
         <di:waypoint x="1500" y="310" />
         <di:waypoint x="1500" y="40" />
+      </emndi:EMNEdge>
+    </emndi:EMNPlane>
+  </emndi:EMNDiagram>
+  <emndi:EMNDiagram id="EMNDiagram_round_robin">
+    <emndi:EMNPlane id="EMNPlane_round_robin" emnElement="Timeline_round_robin">
+      <emndi:EMNShape id="TriggerLane_round_robin_moderator_di" emnElement="TriggerLane_round_robin_moderator" isHorizontal="true">
+        <dc:Bounds x="70" y="45" width="3570" height="145" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="InteractionLane_round_robin_interaction_di" emnElement="InteractionLane_round_robin_interaction" isHorizontal="true">
+        <dc:Bounds x="70" y="190" width="3570" height="210" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="ConceptLane_round_robin_concept_di" emnElement="ConceptLane_round_robin_concept" isHorizontal="true">
+        <dc:Bounds x="70" y="400" width="3570" height="460" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_round_robin_game_di" emnElement="Slice_round_robin_game">
+        <dc:Bounds x="105" y="20" width="310" height="860" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_round_robin_ask_di" emnElement="Slice_round_robin_ask">
+        <dc:Bounds x="445" y="20" width="310" height="860" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_round_robin_order_di" emnElement="Slice_round_robin_order">
+        <dc:Bounds x="785" y="20" width="310" height="860" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_round_robin_start_di" emnElement="Slice_round_robin_start">
+        <dc:Bounds x="1125" y="20" width="310" height="860" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_round_robin_answers_di" emnElement="Slice_round_robin_answers">
+        <dc:Bounds x="1465" y="20" width="310" height="860" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_round_robin_accept_di" emnElement="Slice_round_robin_accept">
+        <dc:Bounds x="1805" y="20" width="310" height="860" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_round_robin_used_di" emnElement="Slice_round_robin_used">
+        <dc:Bounds x="2145" y="20" width="310" height="860" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_round_robin_eliminate_di" emnElement="Slice_round_robin_eliminate">
+        <dc:Bounds x="2485" y="20" width="790" height="860" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Slice_round_robin_scoreboard_di" emnElement="Slice_round_robin_scoreboard">
+        <dc:Bounds x="3305" y="20" width="310" height="860" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="EventSequence_round_robin_setup_di" emnElement="EventSequence_round_robin_setup">
+        <dc:Bounds x="160" y="420" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Query_round_robin_game_di" emnElement="Query_round_robin_game">
+        <dc:Bounds x="160" y="220" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="View_round_robin_game_view_di" emnElement="View_round_robin_game_view">
+        <dc:Bounds x="240" y="80" width="40" height="40" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_round_robin_ask_di" emnElement="Command_round_robin_ask">
+        <dc:Bounds x="500" y="220" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_round_robin_asked_di" emnElement="Event_round_robin_asked">
+        <dc:Bounds x="500" y="420" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Query_round_robin_open_di" emnElement="Query_round_robin_open">
+        <dc:Bounds x="840" y="220" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="View_round_robin_order_view_di" emnElement="View_round_robin_order_view">
+        <dc:Bounds x="920" y="80" width="40" height="40" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_round_robin_start_di" emnElement="Command_round_robin_start">
+        <dc:Bounds x="1180" y="220" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_round_robin_started_di" emnElement="Event_round_robin_started">
+        <dc:Bounds x="1180" y="420" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Query_round_robin_answers_di" emnElement="Query_round_robin_answers">
+        <dc:Bounds x="1520" y="220" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="View_round_robin_answer_view_di" emnElement="View_round_robin_answer_view">
+        <dc:Bounds x="1600" y="80" width="40" height="40" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_round_robin_accept_di" emnElement="Command_round_robin_accept">
+        <dc:Bounds x="1860" y="220" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_round_robin_accepted_di" emnElement="Event_round_robin_accepted">
+        <dc:Bounds x="1860" y="420" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Query_round_robin_used_di" emnElement="Query_round_robin_used">
+        <dc:Bounds x="2200" y="220" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="View_round_robin_used_view_di" emnElement="View_round_robin_used_view">
+        <dc:Bounds x="2280" y="80" width="40" height="40" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Command_round_robin_eliminate_di" emnElement="Command_round_robin_eliminate">
+        <dc:Bounds x="2540" y="220" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_round_robin_eliminated_di" emnElement="Event_round_robin_eliminated">
+        <dc:Bounds x="2540" y="420" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_round_robin_closed_di" emnElement="Event_round_robin_closed">
+        <dc:Bounds x="2780" y="420" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Event_round_robin_scored_di" emnElement="Event_round_robin_scored">
+        <dc:Bounds x="3020" y="420" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Query_round_robin_scoreboard_di" emnElement="Query_round_robin_scoreboard">
+        <dc:Bounds x="3360" y="220" width="200" height="120" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="View_round_robin_score_view_di" emnElement="View_round_robin_score_view">
+        <dc:Bounds x="3440" y="80" width="40" height="40" />
+        <emndi:EMNLabel />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_round_robin_ask_di" emnElement="Specification_round_robin_ask">
+        <dc:Bounds x="445" y="920" width="310" height="150" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_round_robin_start_di" emnElement="Specification_round_robin_start">
+        <dc:Bounds x="1125" y="920" width="310" height="150" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_round_robin_answers_di" emnElement="Specification_round_robin_answers">
+        <dc:Bounds x="1465" y="920" width="310" height="150" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_round_robin_accept_di" emnElement="Specification_round_robin_accept">
+        <dc:Bounds x="1805" y="920" width="310" height="150" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_round_robin_duplicate_di" emnElement="Specification_round_robin_duplicate">
+        <dc:Bounds x="1805" y="1095" width="310" height="150" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_round_robin_used_di" emnElement="Specification_round_robin_used">
+        <dc:Bounds x="2145" y="920" width="310" height="150" />
+      </emndi:EMNShape>
+      <emndi:EMNShape id="Specification_round_robin_eliminate_di" emnElement="Specification_round_robin_eliminate">
+        <dc:Bounds x="2485" y="920" width="310" height="150" />
+      </emndi:EMNShape>
+      <emndi:EMNEdge id="Flow_round_robin_setup_to_game_di" emnElement="Flow_round_robin_setup_to_game">
+        <di:waypoint x="260" y="420" />
+        <di:waypoint x="260" y="340" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_game_to_game_view_di" emnElement="Flow_round_robin_game_to_game_view">
+        <di:waypoint x="260" y="220" />
+        <di:waypoint x="260" y="120" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_game_view_to_ask_di" emnElement="Flow_round_robin_game_view_to_ask">
+        <di:waypoint x="260" y="120" />
+        <di:waypoint x="260" y="170" />
+        <di:waypoint x="600" y="170" />
+        <di:waypoint x="600" y="220" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_ask_to_asked_di" emnElement="Flow_round_robin_ask_to_asked">
+        <di:waypoint x="600" y="340" />
+        <di:waypoint x="600" y="420" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_asked_to_open_di" emnElement="Flow_round_robin_asked_to_open">
+        <di:waypoint x="600" y="420" />
+        <di:waypoint x="600" y="378" />
+        <di:waypoint x="940" y="378" />
+        <di:waypoint x="940" y="340" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_open_to_order_view_di" emnElement="Flow_round_robin_open_to_order_view">
+        <di:waypoint x="940" y="220" />
+        <di:waypoint x="940" y="120" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_order_view_to_start_di" emnElement="Flow_round_robin_order_view_to_start">
+        <di:waypoint x="940" y="120" />
+        <di:waypoint x="940" y="170" />
+        <di:waypoint x="1280" y="170" />
+        <di:waypoint x="1280" y="220" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_start_to_started_di" emnElement="Flow_round_robin_start_to_started">
+        <di:waypoint x="1280" y="340" />
+        <di:waypoint x="1280" y="420" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_asked_to_answers_di" emnElement="Flow_round_robin_asked_to_answers">
+        <di:waypoint x="600" y="420" />
+        <di:waypoint x="600" y="378" />
+        <di:waypoint x="1620" y="378" />
+        <di:waypoint x="1620" y="340" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_answers_to_answer_view_di" emnElement="Flow_round_robin_answers_to_answer_view">
+        <di:waypoint x="1620" y="220" />
+        <di:waypoint x="1620" y="120" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_started_to_answer_view_di" emnElement="Flow_round_robin_started_to_answer_view">
+        <di:waypoint x="1380" y="480" />
+        <di:waypoint x="1450" y="480" />
+        <di:waypoint x="1450" y="100" />
+        <di:waypoint x="1600" y="100" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_answer_view_to_accept_di" emnElement="Flow_round_robin_answer_view_to_accept">
+        <di:waypoint x="1620" y="120" />
+        <di:waypoint x="1620" y="170" />
+        <di:waypoint x="1960" y="170" />
+        <di:waypoint x="1960" y="220" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_accept_to_accepted_di" emnElement="Flow_round_robin_accept_to_accepted">
+        <di:waypoint x="1960" y="340" />
+        <di:waypoint x="1960" y="420" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_asked_to_used_di" emnElement="Flow_round_robin_asked_to_used">
+        <di:waypoint x="600" y="420" />
+        <di:waypoint x="600" y="378" />
+        <di:waypoint x="2300" y="378" />
+        <di:waypoint x="2300" y="340" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_accepted_to_used_di" emnElement="Flow_round_robin_accepted_to_used">
+        <di:waypoint x="1960" y="420" />
+        <di:waypoint x="1960" y="360" />
+        <di:waypoint x="2300" y="360" />
+        <di:waypoint x="2300" y="340" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_used_to_used_view_di" emnElement="Flow_round_robin_used_to_used_view">
+        <di:waypoint x="2300" y="220" />
+        <di:waypoint x="2300" y="120" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_used_view_to_eliminate_di" emnElement="Flow_round_robin_used_view_to_eliminate">
+        <di:waypoint x="2300" y="120" />
+        <di:waypoint x="2300" y="170" />
+        <di:waypoint x="2640" y="170" />
+        <di:waypoint x="2640" y="220" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_eliminate_to_eliminated_di" emnElement="Flow_round_robin_eliminate_to_eliminated">
+        <di:waypoint x="2640" y="340" />
+        <di:waypoint x="2640" y="420" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_eliminate_to_closed_di" emnElement="Flow_round_robin_eliminate_to_closed">
+        <di:waypoint x="2670" y="340" />
+        <di:waypoint x="2670" y="357" />
+        <di:waypoint x="2880" y="357" />
+        <di:waypoint x="2880" y="420" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_eliminate_to_scored_di" emnElement="Flow_round_robin_eliminate_to_scored">
+        <di:waypoint x="2700" y="340" />
+        <di:waypoint x="2700" y="369" />
+        <di:waypoint x="3120" y="369" />
+        <di:waypoint x="3120" y="420" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_scored_to_scoreboard_di" emnElement="Flow_round_robin_scored_to_scoreboard">
+        <di:waypoint x="3150" y="420" />
+        <di:waypoint x="3150" y="379" />
+        <di:waypoint x="3415" y="379" />
+        <di:waypoint x="3415" y="340" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_accepted_to_scoreboard_di" emnElement="Flow_round_robin_accepted_to_scoreboard">
+        <di:waypoint x="1960" y="420" />
+        <di:waypoint x="1960" y="389" />
+        <di:waypoint x="3460" y="389" />
+        <di:waypoint x="3460" y="340" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_asked_to_scoreboard_di" emnElement="Flow_round_robin_asked_to_scoreboard">
+        <di:waypoint x="600" y="420" />
+        <di:waypoint x="600" y="402" />
+        <di:waypoint x="3505" y="402" />
+        <di:waypoint x="3505" y="340" />
+      </emndi:EMNEdge>
+      <emndi:EMNEdge id="Flow_round_robin_scoreboard_to_score_view_di" emnElement="Flow_round_robin_scoreboard_to_score_view">
+        <di:waypoint x="3460" y="220" />
+        <di:waypoint x="3460" y="120" />
       </emndi:EMNEdge>
     </emndi:EMNPlane>
   </emndi:EMNDiagram>
