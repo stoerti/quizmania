@@ -157,6 +157,8 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
   return <Stack spacing={2} alignItems={isSpectatorView ? 'center' : undefined}
                 sx={{width: '100%', maxWidth: isSpectatorView ? 1200 : 520}}>
     <QuestionPhrasePanel gameQuestion={question}/>
+    {moderator && inProgress &&
+      <RoundRobinTimer key={`${question.gameQuestionId}:${question.roundRobinTurnNumber()}:${currentPlayerId}`}/>}
     {question.roundRobinPlayerOrder.length > 0 && <Paper sx={{
       p: 2,
       textAlign: 'center',
@@ -175,6 +177,22 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
       : <RoundRobinAnswerTable game={game} question={question} playerIds={question.roundRobinPlayerOrder}
                                activePlayerIds={activePlayerIds}/>)}
   </Stack>
+}
+
+const RoundRobinTimer = () => {
+  const [startedAt] = useState(() => performance.now())
+  const [seconds, setSeconds] = useState(0)
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setSeconds(Math.floor((performance.now() - startedAt) / 1000))
+    }, 1000)
+    return () => window.clearInterval(interval)
+  }, [startedAt])
+
+  return <Typography variant="body2" sx={{alignSelf: 'flex-end', fontVariantNumeric: 'tabular-nums'}}>
+    Elapsed: {seconds}s
+  </Typography>
 }
 
 const POINTS_PER_ANSWER = 5
