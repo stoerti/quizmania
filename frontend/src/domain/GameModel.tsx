@@ -380,18 +380,12 @@ export class GameQuestion {
     })
   }
 
-  public roundRobinCurrentPlayerId(currentlyActivePlayerIds: string[] = this.roundRobinPlayerOrder): string | undefined {
-    const active = this.roundRobinPlayerOrder.filter(id =>
-      currentlyActivePlayerIds.includes(id) && !this.roundRobinEliminatedPlayerIds.includes(id))
-    if (active.length === 0) return undefined
-    const last = this.roundRobinResolvedPlayerIds[this.roundRobinResolvedPlayerIds.length - 1]
-    if (last === undefined) return active[0]
-    const lastIndex = this.roundRobinPlayerOrder.indexOf(last)
-    for (let offset = 1; offset <= this.roundRobinPlayerOrder.length; offset++) {
-      const candidate = this.roundRobinPlayerOrder[(lastIndex + offset) % this.roundRobinPlayerOrder.length]
-      if (active.includes(candidate)) return candidate
-    }
-    return undefined
+  public roundRobinTurnOrder(joinedPlayerIds: string[]): string[] {
+    const order = this.roundRobinPlayerOrder
+    const lastResolved = this.roundRobinResolvedPlayerIds[this.roundRobinResolvedPlayerIds.length - 1]
+    const start = order.indexOf(lastResolved) + 1
+    return [...order.slice(start), ...order.slice(0, start)].filter(id =>
+      joinedPlayerIds.includes(id) && !this.roundRobinEliminatedPlayerIds.includes(id))
   }
 
   public roundRobinTurnNumber(): number {

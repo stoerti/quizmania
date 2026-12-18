@@ -72,10 +72,10 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
   }
 
   const joinedPlayerIds = game.players.map(player => player.id)
-  const currentPlayerId = question.roundRobinCurrentPlayerId(joinedPlayerIds)
+  const activePlayerIds = question.roundRobinTurnOrder(joinedPlayerIds)
+  const [currentPlayerId, nextPlayerId] = activePlayerIds
   const currentPlayer = currentPlayerId === undefined ? undefined : game.findPlayerName(currentPlayerId)
-  const activePlayerIds = question.roundRobinPlayerOrder.filter(id =>
-    joinedPlayerIds.includes(id) && !question.roundRobinEliminatedPlayerIds.includes(id))
+  const inProgress = question.status === QuestionStatus.OPEN
   const isPlayerView = playerId !== undefined
   const isSpectatorView = !moderator && !isPlayerView
 
@@ -136,6 +136,7 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
 
   if (isPlayerView) {
     const ruledOut = question.roundRobinEliminatedPlayerIds.includes(playerId)
+    const turnsUntilPlayer = activePlayerIds.indexOf(playerId)
     return <Stack spacing={2} sx={{width: '100%', maxWidth: 420}}>
       <Paper sx={{p: 3, textAlign: 'center'}}>
         <Typography variant="overline">Question points</Typography>
@@ -145,6 +146,10 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
         <Typography id="roundRobinPlayerStatus" variant="h5" color={ruledOut ? 'error' : 'success.main'}>
           {ruledOut ? 'Ruled out' : 'Still in the game'}
         </Typography>
+        {inProgress && turnsUntilPlayer > 0 && <Box sx={{mt: 2}}>
+          <Typography variant="body1">Current player: {currentPlayer}</Typography>
+          <Typography variant="body2">your turn in {turnsUntilPlayer}</Typography>
+        </Box>}
       </Paper>
     </Stack>
   }
@@ -160,6 +165,8 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
     }}>
       <Typography variant="body1">Current player</Typography>
       <Typography id="roundRobinCurrentPlayer" variant="h3">{currentPlayer}</Typography>
+      {inProgress && nextPlayerId !== undefined &&
+        <Typography variant="body2">Next: {game.findPlayerName(nextPlayerId)}</Typography>}
     </Paper>}
     {moderatorControls}
     {question.roundRobinPlayerOrder.length > 0 && (moderator

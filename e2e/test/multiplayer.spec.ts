@@ -177,7 +177,13 @@ test.describe('moderated multiplayer games', () => {
       });
       await moderator.page.locator('#startRoundRobin').click();
       await expect(moderator.page.locator('#roundRobinCurrentPlayer')).toHaveText('Max');
+      await expect(moderator.page.getByText('Next: Paul', {exact: true})).toBeVisible();
+      await expect(spectator.page.locator('#roundRobinCurrentPlayer')).toHaveText('Max');
+      await expect(spectator.page.getByText('Next: Paul', {exact: true})).toBeVisible();
+      await expect(john.page.getByText('Current player: Max', {exact: true})).toBeVisible();
+      await expect(john.page.getByText('your turn in 2', {exact: true})).toBeVisible();
       await expect(max.page.locator('#roundRobinPlayerStatus')).toHaveText('Still in the game');
+      await expect(max.page.getByText('your turn in')).toHaveCount(0);
       await initialAnswersRequested;
       const answerInput = moderator.page.getByRole('combobox', {name: 'Correct answer'});
       const acceptAnswerButton = moderator.page.locator('#acceptRoundRobinAnswer');
@@ -209,6 +215,8 @@ test.describe('moderated multiplayer games', () => {
       await expect(answerInput).toBeFocused();
       await answerInput.press('Enter');
       await expect(moderator.page.locator('#roundRobinCurrentPlayer')).toHaveText('Paul');
+      await expect(john.page.getByText('Current player: Paul', {exact: true})).toBeVisible();
+      await expect(john.page.getByText('your turn in 1', {exact: true})).toBeVisible();
       await expect(answerInput).toBeFocused();
 
       const accept = async (answer: string, nextPlayer: string) => {
@@ -221,12 +229,18 @@ test.describe('moderated multiplayer games', () => {
       };
 
       await accept('Frankreich', 'John');
+      await expect(spectator.page.getByText('Next: Max', {exact: true})).toBeVisible();
       await accept('Spanien', 'Max');
+      await expect(moderator.page.getByText('Next: Paul', {exact: true})).toBeVisible();
+      await expect(spectator.page.getByText('Next: Paul', {exact: true})).toBeVisible();
+      await expect(john.page.getByText('your turn in 2', {exact: true})).toBeVisible();
       await accept('Niederlande', 'Paul');
       await moderator.page.locator('#eliminateRoundRobinPlayer').click();
       await expect(moderator.page.locator('#roundRobinCurrentPlayer')).toHaveText('John');
+      await expect(moderator.page.getByText('Next: Max', {exact: true})).toBeVisible();
       await expect(answerInput).toBeFocused();
       await expect(paul.page.locator('#roundRobinPlayerStatus')).toHaveText('Ruled out');
+      await expect(paul.page.getByText('your turn in')).toHaveCount(0);
       const secondAnswerRow = spectator.page.getByRole('row').filter({hasText: 'Niederlande'});
       await expect(secondAnswerRow.getByLabel('Paul eliminated')).toBeVisible();
       await accept('Belgien', 'Max');
@@ -234,6 +248,7 @@ test.describe('moderated multiplayer games', () => {
       await moderator.page.locator('#eliminateRoundRobinPlayer').click();
 
       await expect(moderator.page.locator('#nextQuestion')).toBeVisible();
+      await expect(moderator.page.getByText(/^Next:/)).toHaveCount(0);
       await expect(moderator.page.getByRole('row').filter({hasText: 'Max'})).toContainText('25');
       await expect(moderator.page.getByRole('row').filter({hasText: 'John'})).toContainText('10');
       await expect(moderator.page.getByRole('row').filter({hasText: 'Paul'})).toContainText('5');
