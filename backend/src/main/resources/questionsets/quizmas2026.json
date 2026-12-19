@@ -1,0 +1,46 @@
+{
+  "id": "quizmas2026",
+  "name": "Weihnachtsquiz 2026",
+  "rounds": [
+    {
+      "name": "2026",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 15
+      },
+      "questions": [
+        "quizmas2026_01",
+        "quizmas2026_02",
+        "quizmas2026_03",
+        "quizmas2026_04",
+        "quizmas2026_05",
+        "quizmas2026_06"
+      ]
+    },
+    {
+      "name": "Gut geschüttelt, nicht gerührt",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 60
+      },
+      "questions": [
+        "quizmas-sort-marvel",
+        "quizmas-sort-bundestag-begriffe",
+        "quizmas-sort-durations"
+      ]
+    },
+    {
+      "name": "Wer weiß mehr?",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 15
+      },
+      "questions": [
+        "round_robin_us_presidents",
+        "round_robin_german_number_one_album_artists",
+        "round_robin_currencies_by_country",
+        "round_robin_bundestag_members"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "quizmas2026_01",
+    "type": "CHOICE",
+    "phrase": "Was ist das Wort des Jahres 2026?",
+    "correctAnswers": ["Anpassungskrise"],
+    "answerOptions": ["Brandmauer", "Gesamtkunstwerk","Anpassungskrise", "Tankrabatt"]
+  },
+  {
+    "id": "quizmas2026_02",
+    "type": "CHOICE",
+    "phrase": "Welches Land gewann im Mai 2026 in Wien zum ersten Mal den Eurovision Song Contest?",
+    "correctAnswers": ["Bulgarien"],
+    "answerOptions": ["Bulgarien", "Rumänien", "Ukraine", "Albanien"]
+  },
+  {
+    "id": "quizmas2026_03",
+    "type": "CHOICE",
+    "phrase": "In welcher Stadt fand das Eröffnungsspiel der Fußball WM 2026 statt?",
+    "correctAnswers": ["Mexico City"],
+    "answerOptions": ["Los Angeles", "New York", "Toronto", "Mexico City"]
+  },
+  {
+    "id": "quizmas2026_04",
+    "type": "CHOICE",
+    "phrase": "Im Dezember 2026 bekam Hamburg eine Millionenförderung vom Bund, um ein altes unterirdisches Bauwerk in „Planten un Blomen“ umzubauen. Was war es ursprünglich und was wird es jetzt?",
+    "correctAnswers": ["alter Bunker wird zum Regenwasserspeicher"],
+    "answerOptions": [
+      "alter U-Bahn-Tunnel wird zur Champignon-Zucht",
+      "Weinkeller wird zum Rechenzentrum",
+      "alte Zisterne wird zur unterirdischen Kunstgalerie",
+      "alter Bunker wird zum Regenwasserspeicher"]
+  },
+  {
+    "id": "quizmas2026_05",
+    "type": "CHOICE",
+    "phrase": "Zum 25-jährigen Jubiläum des Miniatur Wunderlandes taufte die Deutsche Bahn im Bahnhof Altona einen neuen ICE auf den Namen einer Stadt aus der Modellwelt. Wie heißt der Zug?",
+    "correctAnswers": ["Knuffingen"],
+    "answerOptions": [
+      "Knuffingen",
+      "St. Max",
+      "Kiruna",
+      "Bergheim"]
+  },
+  {
+    "id": "quizmas2026_06",
+    "type": "CHOICE",
+    "phrase": "Welches ungewöhnliche Tier streifte 2026 medienwirksam durch Hamburgs Straßen?",
+    "correctAnswers": ["Wolf"],
+    "answerOptions": [
+      "Wolf",
+      "Luchs",
+      "Elch",
+      "Wisent"]
+  },
+
+
+  {
+    "id": "quizmas-sort-marvel",
+    "type": "SORT",
+    "phrase": "Sortiere diese Marvel Charaktere nach der Anzahl ihrer Auftritte im MCU von den wenigsten zu den meisten (nur Filme, ohne Cameos).",
+    "correctAnswers": ["Kate Bishop", "Ms. Marvel", "Hawkeye", "Star-Lord", "Bucky Barnes", "Iron Man", "Nick Fury"],
+    "answerOptions": ["Hawkeye", "Star-Lord", "Kate Bishop", "Nick Fury", "Bucky Barnes", "Iron Man", "Ms. Marvel"]
+  },
+  {
+    "id": "quizmas-sort-bundestag-begriffe",
+    "type": "SORT",
+    "phrase": "Sortiere diese Begriffe nach ihrer Häufigkeit in Bundestagsreden von den wenigsten zu den meisten.",
+    "correctAnswers": ["Wehrpflicht", "Wohnungsbau", "Bürgergeld", "Migration", "Rente", "Klimaschutz", "Ukraine"],
+    "answerOptions": ["Migration", "Bürgergeld","Wohnungsbau", "Rente", "Klimaschutz", "Ukraine", "Wehrpflicht", "Rente"]
+  },
+  {
+    "id": "quizmas-sort-durations",
+    "type": "SORT",
+    "phrase": "Sortiere diese Dinge nach ihrer Dauer von den kürzesten zu den längsten.",
+    "correctAnswers": ["WR 1000m Lauf (M)", "Westerland (Album)", "Speedrun Super Mario Bros", "1st Overtime Basketball", "Rekord Nordschleife", "Werner's Fußballspiel", "Licht Sonne => Erde"],
+    "answerOptions": ["Rekord Nordschleife", "Speedrun Super Mario Bros", "Werner's Fußballspiel", "Westerland (Album)", "1st Overtime Basketball", "WR 1000m Lauf (M)", "Licht Sonne => Erde"]
+  }
+]
