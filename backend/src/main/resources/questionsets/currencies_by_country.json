@@ -1,0 +1,14 @@
+{
+  "id": "currencies_by_country",
+  "name": "Währungen und ihre Länder",
+  "rounds": [
+    {
+      "name": "Reihum",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 0
+      },
+      "questions": ["round_robin_currencies_by_country"]
+    }
+  ]
+}
