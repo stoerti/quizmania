@@ -1,0 +1,14 @@
+{
+  "id": "currency_names",
+  "name": "Währungen der Welt",
+  "rounds": [
+    {
+      "name": "Reihum",
+      "roundConfig": {
+        "useBuzzer": false,
+        "secondsToAnswer": 0
+      },
+      "questions": ["round_robin_currency_names"]
+    }
+  ]
+}
