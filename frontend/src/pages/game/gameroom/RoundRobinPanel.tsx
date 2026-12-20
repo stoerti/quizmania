@@ -3,8 +3,10 @@ import ArrowDownward from '@mui/icons-material/ArrowDownward'
 import ArrowUpward from '@mui/icons-material/ArrowUpward'
 import Cancel from '@mui/icons-material/Cancel'
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import Countdown from 'react-countdown'
 import {Game, GameQuestion, QuestionStatus} from '../../../domain/GameModel'
 import {gameCommandService, RoundRobinAnswer} from '../../../services/GameCommandService'
+import {QuestionCountdownBar} from '../question/QuestionCountdownBar'
 import {QuestionPhrasePanel} from '../question/QuestionPhrasePanel'
 import {reconcileRoundRobinPlayerOrder} from './RoundRobinPlayerOrder'
 
@@ -78,6 +80,9 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
   const inProgress = question.status === QuestionStatus.OPEN
   const isPlayerView = playerId !== undefined
   const isSpectatorView = !moderator && !isPlayerView
+  const countdown = inProgress && currentPlayerId !== undefined && question.questionTimeout > 0 &&
+    <RoundRobinCountdown key={`${question.gameQuestionId}:${question.roundRobinTurnNumber()}:${currentPlayerId}`}
+                         duration={question.questionTimeout}/>
 
   let moderatorControls
   if (moderator && question.roundRobinPlayerOrder.length === 0) {
@@ -138,6 +143,7 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
     const ruledOut = question.roundRobinEliminatedPlayerIds.includes(playerId)
     const turnsUntilPlayer = activePlayerIds.indexOf(playerId)
     return <Stack spacing={2} sx={{width: '100%', maxWidth: 420}}>
+      {playerId === currentPlayerId && countdown}
       <Paper sx={{p: 3, textAlign: 'center'}}>
         <Typography variant="overline">Question points</Typography>
         <Typography id="roundRobinPlayerPoints" variant="h2">
@@ -156,9 +162,10 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
 
   return <Stack spacing={2} alignItems={isSpectatorView ? 'center' : undefined}
                 sx={{width: '100%', maxWidth: isSpectatorView ? 1200 : 520}}>
-    <QuestionPhrasePanel gameQuestion={question}/>
-    {moderator && inProgress &&
-      <RoundRobinTimer key={`${question.gameQuestionId}:${question.roundRobinTurnNumber()}:${currentPlayerId}`}/>}
+    <Box sx={{width: '100%', maxWidth: 650}}>
+      <QuestionPhrasePanel gameQuestion={question}/>
+      {countdown}
+    </Box>
     {question.roundRobinPlayerOrder.length > 0 && <Paper sx={{
       p: 2,
       textAlign: 'center',
@@ -179,20 +186,14 @@ export const RoundRobinPanel = ({game, question, moderator = false, playerId}: R
   </Stack>
 }
 
-const RoundRobinTimer = () => {
-  const [startedAt] = useState(() => performance.now())
-  const [seconds, setSeconds] = useState(0)
-
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setSeconds(Math.floor((performance.now() - startedAt) / 1000))
-    }, 1000)
-    return () => window.clearInterval(interval)
-  }, [startedAt])
-
-  return <Typography variant="body2" sx={{alignSelf: 'flex-end', fontVariantNumeric: 'tabular-nums'}}>
-    Elapsed: {seconds}s
-  </Typography>
+const RoundRobinCountdown = ({duration}: {duration: number}) => {
+  const [deadline] = useState(() => Date.now() + duration)
+  return <Countdown
+    date={deadline}
+    intervalDelay={0}
+    precision={3}
+    renderer={({total}) => <QuestionCountdownBar timeLeft={total} totalTime={duration}/>}
+  />
 }
 
 const POINTS_PER_ANSWER = 5

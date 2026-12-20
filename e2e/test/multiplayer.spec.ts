@@ -1,4 +1,5 @@
-import {expect, test, type Browser, type BrowserContext} from '@playwright/test';
+import {setTimeout as delay} from 'node:timers/promises';
+import {expect, test, type Browser, type BrowserContext, type Page} from '@playwright/test';
 import {GameClient} from './game-client';
 
 type MultiplayerGame = {
@@ -44,6 +45,24 @@ async function closeContexts(contexts: BrowserContext[]) {
   await Promise.all(contexts.map(context => context.close()));
 }
 
+async function startGame(page: Page): Promise<boolean> {
+  const startButton = page.locator('#startGame');
+  if (process.env.QUIZMANIA_UAT !== 'true') {
+    await startButton.click();
+    return true;
+  }
+
+  await expect(startButton).toBeVisible();
+  await expect(startButton).toBeEnabled();
+  await page.bringToFront();
+
+  const inspectionTimeMs = 60 * 60 * 1000;
+  test.setTimeout(test.info().timeout + inspectionTimeMs);
+  console.log('UAT ready. Click Start Game in the moderator window to play. The session closes after one hour or Ctrl+C.');
+  await delay(inspectionTimeMs);
+  return false;
+}
+
 async function expectQuestionPoints(game: MultiplayerGame, alicePoints: number, bobPoints: number) {
   const {page} = game.moderator;
   await expect(page.locator('#nextQuestion')).toBeVisible();
@@ -54,11 +73,11 @@ async function expectQuestionPoints(game: MultiplayerGame, alicePoints: number, 
 }
 
 test.describe('moderated multiplayer games', () => {
-  test('multiple choice scores correct and incorrect selections', async ({browser}) => {
+  test('multiple choice scores correct and incorrect selections', {tag: '@scenario-multiplechoice'}, async ({browser}) => {
     const game = await createMultiplayerGame(browser, 'e2e_multiple_choice', 'Multiple Choice E2E');
 
     try {
-      await game.moderator.page.locator('#startGame').click();
+      if (!await startGame(game.moderator.page)) return;
       await expect(game.alice.page.getByText('What of these is a prime number?', {exact: true})).toBeVisible();
 
       await game.alice.answerMultipleChoice(['3', '7']);
@@ -71,11 +90,11 @@ test.describe('moderated multiplayer games', () => {
     }
   });
 
-  test('free input accepts a normalized answer after moderator review', async ({browser}) => {
+  test('free input accepts a normalized answer after moderator review', {tag: '@scenario-freeinput'}, async ({browser}) => {
     const game = await createMultiplayerGame(browser, 'e2e_free_input', 'Free Input E2E');
 
     try {
-      await game.moderator.page.locator('#startGame').click();
+      if (!await startGame(game.moderator.page)) return;
       await expect(game.alice.page.getByText('Wo findet das originale Oktoberfest statt?', {exact: true})).toBeVisible();
 
       await game.alice.page.locator('#freeChoiceAnswer').fill('Muenchen');
@@ -91,11 +110,11 @@ test.describe('moderated multiplayer games', () => {
     }
   });
 
-  test('estimate awards more points to the closer guess', async ({browser}) => {
+  test('estimate awards more points to the closer guess', {tag: '@scenario-estimate'}, async ({browser}) => {
     const game = await createMultiplayerGame(browser, 'e2e_estimate', 'Estimate E2E');
 
     try {
-      await game.moderator.page.locator('#startGame').click();
+      if (!await startGame(game.moderator.page)) return;
       await expect(game.alice.page.getByText('Wie viele Tore fielen in der Bundesligasaison 2021/22?', {exact: true})).toBeVisible();
 
       await game.alice.page.getByRole('spinbutton', {name: 'Answer'}).fill('1000');
@@ -110,11 +129,11 @@ test.describe('moderated multiplayer games', () => {
     }
   });
 
-  test('sort scores a perfect order and an order with one swap', async ({browser}) => {
+  test('sort scores a perfect order and an order with one swap', {tag: '@scenario-sort'}, async ({browser}) => {
     const game = await createMultiplayerGame(browser, 'test_sort_e2e', 'Sort E2E');
 
     try {
-      await game.moderator.page.locator('#startGame').click();
+      if (!await startGame(game.moderator.page)) return;
       await expect(game.alice.page.getByText('Sort these planets by their distance from the Sun (closest to farthest)', {exact: true})).toBeVisible();
 
       // Initial order is Earth, Mars, Mercury, Venus.
@@ -128,7 +147,7 @@ test.describe('moderated multiplayer games', () => {
     }
   });
 
-  test('round robin follows the issue example', async ({browser}) => {
+  test('round robin follows the issue example', {tag: '@scenario-roundrobin'}, async ({browser}) => {
     const contexts = await Promise.all([
       browser.newContext({viewport: {width: 390, height: 844}}),
       browser.newContext(), browser.newContext(), browser.newContext(),
@@ -155,7 +174,7 @@ test.describe('moderated multiplayer games', () => {
       const spectatorGameRow = spectator.page.getByRole('row').filter({hasText: gameName});
       await spectatorGameRow.locator('button[name="spectator"]').click();
 
-      await moderator.page.locator('#startGame').click();
+      if (!await startGame(moderator.page)) return;
       await expect(moderator.page.getByText('Nenne einen Mitgliedstaat der Europäischen Union', {exact: true})).toBeVisible();
       await leaver.page.getByRole('button', {name: 'Leave game'}).click();
       await leaver.page.getByRole('dialog').getByRole('button', {name: 'Leave game'}).click();
@@ -260,11 +279,11 @@ test.describe('moderated multiplayer games', () => {
     }
   });
 
-  test('collective questions close after everyone answers and after the deadline', async ({browser}) => {
+  test('collective questions close after everyone answers and after the deadline', {tag: '@scenario-collective'}, async ({browser}) => {
     const game = await createMultiplayerGame(browser, 'e2e_collective', 'Collective E2E');
 
     try {
-      await game.moderator.page.locator('#startGame').click();
+      if (!await startGame(game.moderator.page)) return;
 
       await expect(game.alice.page.getByText('How many Nazgul are there?', {exact: true})).toBeVisible();
       await game.alice.answerChoice('9');
@@ -291,11 +310,11 @@ test.describe('moderated multiplayer games', () => {
     }
   });
 
-  test('buzzer questions cover a sole winner, reopening, and a queued second winner', async ({browser}) => {
+  test('buzzer questions cover a sole winner, reopening, and a queued second winner', {tag: '@scenario-buzzer'}, async ({browser}) => {
     const game = await createMultiplayerGame(browser, 'e2e_buzzer', 'Buzzer E2E');
 
     try {
-      await game.moderator.page.locator('#startGame').click();
+      if (!await startGame(game.moderator.page)) return;
 
       // Question 1: Alice is the only player to buzz and wins.
       await expect(game.alice.page.getByText('Was ist der größte Planet des Sonnensystems?', {exact: true})).toBeVisible();

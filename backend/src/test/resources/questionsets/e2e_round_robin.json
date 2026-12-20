@@ -6,7 +6,7 @@
       "name": "Reihum",
       "roundConfig": {
         "useBuzzer": false,
-        "secondsToAnswer": 0
+        "secondsToAnswer": 15
       },
       "questions": ["e2e_round_robin_eu_members"]
     }
