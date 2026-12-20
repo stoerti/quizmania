@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+usage() {
+  echo "Usage: ./scripts/uat <scenario>"
+  echo "Scenarios: roundrobin, collective, buzzer, multiplechoice, freeinput, estimate, sort"
+}
+
+if [[ $# -eq 1 && ( "$1" == "--help" || "$1" == "-h" ) ]]; then
+  usage
+  exit 0
+fi
+
+if [[ $# -ne 1 ]]; then
+  usage >&2
+  exit 2
+fi
+
+case "$1" in
+  roundrobin|collective|buzzer|multiplechoice|freeinput|estimate|sort) ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+export QUIZMANIA_UAT=true
+export QUIZMANIA_E2E_PROJECT="${QUIZMANIA_E2E_PROJECT:-quizmania-uat}"
+export QUIZMANIA_E2E_DB_PORT="${QUIZMANIA_E2E_DB_PORT:-55433}"
+export QUIZMANIA_E2E_AXON_HTTP_PORT="${QUIZMANIA_E2E_AXON_HTTP_PORT:-58025}"
+export QUIZMANIA_E2E_AXON_GRPC_PORT="${QUIZMANIA_E2E_AXON_GRPC_PORT:-58125}"
+export QUIZMANIA_E2E_AXON_INTERNAL_PORT="${QUIZMANIA_E2E_AXON_INTERNAL_PORT:-58225}"
+export QUIZMANIA_E2E_APP_PORT="${QUIZMANIA_E2E_APP_PORT:-58081}"
+
+exec "$SCRIPT_DIR/e2e-test" --headed --grep "@scenario-$1$" --retries=0

@@ -227,3 +227,13 @@ Docker, Java 21, Node.js 22 or newer, and `curl` must be available. Reports, tra
 The browser and backend integration tests share dedicated questions and question sets in `backend/src/test/resources`. The E2E script adds that directory to the application's classpath when it launches the server. Production artifacts come from the main source set.
 
 CI runs the Gradle build and the Playwright E2E suite as separate jobs for pull requests. A push to `main` also publishes the application image.
+
+### Manual acceptance testing
+
+```shell
+./scripts/uat roundrobin
+```
+
+The script opens the selected scenario in visible Chromium windows and joins its players before the first question. When the terminal prints `UAT ready`, click **Start Game** in the moderator window to play manually. The browser and test services close after one hour, or earlier when you press **Ctrl+C** in the terminal.
+
+Run `./scripts/uat --help` for the available scenarios, including `collective` and `buzzer`.
