@@ -6,7 +6,7 @@
       "name": "2026",
       "roundConfig": {
         "useBuzzer": false,
-        "secondsToAnswer": 15
+        "secondsToAnswer": 30
       },
       "questions": [
         "quizmas2026_01",
@@ -21,7 +21,7 @@
       "name": "Gut geschüttelt, nicht gerührt",
       "roundConfig": {
         "useBuzzer": false,
-        "secondsToAnswer": 60
+        "secondsToAnswer": 75
       },
       "questions": [
         "quizmas-sort-marvel",
