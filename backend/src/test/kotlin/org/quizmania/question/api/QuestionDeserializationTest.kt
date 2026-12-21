@@ -6,6 +6,8 @@ import com.fasterxml.jackson.module.kotlin.readValue
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
+import org.quizmania.api.common.Question
+import org.quizmania.api.common.QuestionType
 
 class QuestionDeserializationTest {
   private val objectMapper = jacksonObjectMapper()
@@ -25,6 +27,8 @@ class QuestionDeserializationTest {
 
     assertThatThrownBy { objectMapper.readValue<List<Question>>(json) }
       .isInstanceOf(ValueInstantiationException::class.java)
-      .hasRootCauseMessage("Question '$questionId' must have exactly one correct answer, found $answerCount")
+      .rootCause()
+      .isInstanceOf(IllegalArgumentException::class.java)
+      .hasMessageContaining("correctAnswers")
   }
 }

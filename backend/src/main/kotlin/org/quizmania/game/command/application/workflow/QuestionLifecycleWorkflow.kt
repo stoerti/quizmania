@@ -9,14 +9,15 @@ import io.axoniq.framework.workflow.runtime.association.PayloadPropertyValueRetr
 import org.axonframework.messaging.commandhandling.gateway.CommandGateway
 import org.axonframework.messaging.core.QualifiedName
 import org.axonframework.messaging.eventhandling.conversion.EventConverter
-import org.quizmania.game.api.CompleteQuestionIfReadyCommand
-import org.quizmania.game.api.ExpireQuestionCommand
-import org.quizmania.game.api.GameCanceledEvent
-import org.quizmania.game.api.PlayerLeftGameEvent
-import org.quizmania.game.api.QuestionAnsweredEvent
-import org.quizmania.game.api.QuestionAskedEvent
-import org.quizmania.game.api.QuestionClosedEvent
+import org.quizmania.api.command.CompleteQuestionIfReadyCommand
+import org.quizmania.api.command.ExpireQuestionCommand
+import org.quizmania.api.event.GameCanceledEvent
+import org.quizmania.api.event.PlayerLeftGameEvent
+import org.quizmania.api.event.QuestionAnsweredEvent
+import org.quizmania.api.event.QuestionAskedEvent
+import org.quizmania.api.event.QuestionClosedEvent
 import java.time.Clock
+import java.time.ZoneOffset
 import java.util.function.Predicate
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
@@ -59,8 +60,9 @@ class QuestionLifecycleWorkflow(
     }
 
     val deadline = if (timeToAnswer > 0) {
-      val deadlineAt = questionTimestamp.plusMillis(timeToAnswer)
-      java.time.Duration.between(clock.instant(), deadlineAt).toMillis().coerceAtLeast(0).milliseconds
+      val deadlineAt = questionTimestamp.plus(java.time.Duration.ofMillis(timeToAnswer))
+      val now = clock.instant().atOffset(ZoneOffset.UTC)
+      java.time.Duration.between(now, deadlineAt).toMillis().coerceAtLeast(0).milliseconds
     } else {
       100.days
     }
